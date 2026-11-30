@@ -2,6 +2,7 @@
 // PROJECT THAI — STANDALONE NOTES PAGE (notes.html)
 // Extracted from notes.html inline <script>
 // ==========================================
+import "../core/icons.js";
 import "../core/utils.js";
 import { initTheme } from "../core/theme.js";
 import { initPwa } from "../core/pwa.js";

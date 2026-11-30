@@ -135,62 +135,82 @@
             }
         }
 
+        svgIcon(name, size = 14) {
+            return (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                ? window.cmIcon(name, size)
+                : '';
+        }
+
         render() {
             if (!this.overlay || !this.currentProject) return;
 
             const p = this.currentProject;
 
-            // Centralized Category Metadata & Status Badge Styling
+            const catIconMap = {
+                vision: 'eye',
+                audio: 'mic',
+                iot: 'radio',
+                dsp: 'zap',
+                imu: 'activity'
+            };
+
             const categoryMeta = (root.PortfolioData && typeof root.PortfolioData.getCategoryMeta === 'function')
                 ? root.PortfolioData.getCategoryMeta(p.category)
                 : (root.PortfolioData && root.PortfolioData.categoryMeta && root.PortfolioData.categoryMeta[p.category])
-                || { icon: '⚡', label: p.category };
+                || { label: p.category || 'Embedded' };
 
-            const statusStyle = (root.PortfolioData && typeof root.PortfolioData.getStatusStyle === 'function')
-                ? root.PortfolioData.getStatusStyle(p.status)
-                : (root.PortfolioData && root.PortfolioData.statusStyle && root.PortfolioData.statusStyle[p.status])
-                || { bg: 'rgba(0, 240, 255, 0.12)', border: '#00f0ff', text: '#00f0ff', dot: '#00f0ff' };
+            const catIconName = catIconMap[p.category] || 'cpu';
+
+            const statusBadgeClass = p.status === 'In Progress'
+                ? 'cm-badge cm-badge--warning'
+                : (p.status === 'Architecture Design' ? 'cm-badge cm-badge--accent' : 'cm-badge cm-badge--success');
 
             this.overlay.innerHTML = `
                 <div class="deepdive-hud-modal">
                     <!-- HUD Top Header -->
                     <div class="hud-modal-header">
                         <div class="hud-modal-header-left">
-                            <div class="hud-cat-pill">
-                                <span>${categoryMeta.icon}</span>
-                                <span>${categoryMeta.label}</span>
+                            <div class="hud-modal-meta-row">
+                                <span class="cm-badge cm-badge--mono">
+                                    ${this.svgIcon(catIconName, 13)}
+                                    <span>${categoryMeta.label}</span>
+                                </span>
+                                <span class="${statusBadgeClass}">
+                                    <span class="cm-status-dot" aria-hidden="true"></span>
+                                    <span>${p.status}</span>
+                                </span>
                             </div>
-                            <div class="hud-title-group">
-                                <h2 class="hud-project-title">${p.title}</h2>
-                                <div class="hud-project-summary">${p.summary}</div>
-                            </div>
+                            <h2 class="hud-project-title">${p.title}</h2>
+                            <div class="hud-project-summary">${p.summary}</div>
                         </div>
 
-                        <div class="hud-modal-header-right">
-                            <div class="hud-status-badge" style="background: ${statusStyle.bg}; border: 1px solid ${statusStyle.border}; color: ${statusStyle.text};">
-                                <span class="status-pulse-dot" style="background: ${statusStyle.dot};"></span>
-                                <span>${p.status}</span>
-                            </div>
-                            <button type="button" class="btn-hud-close" onclick="PortfolioHUD.close()" title="Đóng HUD (ESC)">
-                                ✕ Đóng <kbd>(ESC)</kbd>
-                            </button>
-                        </div>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="PortfolioHUD.close()" title="Đóng HUD (ESC)" aria-label="Đóng Deep-Dive HUD">
+                            ${this.svgIcon('close', 14)}
+                            <span>Đóng</span>
+                            <kbd>ESC</kbd>
+                        </button>
                     </div>
 
                     <!-- 4-Tab Navigation Bar -->
-                    <div class="hud-tab-nav">
-                        <button type="button" class="hud-tab-btn ${this.activeTab === 'arch' ? 'active' : ''}" onclick="PortfolioHUD.switchTab('arch')">
-                            📐 1. Kiến Trúc &amp; Bài Toán
-                        </button>
-                        <button type="button" class="hud-tab-btn ${this.activeTab === 'uart' ? 'active' : ''}" onclick="PortfolioHUD.switchTab('uart')">
-                            📟 2. UART Serial Console &amp; Demo
-                        </button>
-                        <button type="button" class="hud-tab-btn ${this.activeTab === 'code' ? 'active' : ''}" onclick="PortfolioHUD.switchTab('code')">
-                            💻 3. Source Code C/C++
-                        </button>
-                        <button type="button" class="hud-tab-btn ${this.activeTab === 'bench' ? 'active' : ''}" onclick="PortfolioHUD.switchTab('bench')">
-                            📊 4. Benchmarks &amp; Hardware BOM
-                        </button>
+                    <div class="hud-tab-bar">
+                        <div class="cm-tabs" role="tablist">
+                            <button type="button" class="cm-tab ${this.activeTab === 'arch' ? 'is-active' : ''}" role="tab" aria-selected="${this.activeTab === 'arch'}" onclick="PortfolioHUD.switchTab('arch')">
+                                ${this.svgIcon('layers', 14)}
+                                <span>1. Kiến Trúc &amp; Bài Toán</span>
+                            </button>
+                            <button type="button" class="cm-tab ${this.activeTab === 'uart' ? 'is-active' : ''}" role="tab" aria-selected="${this.activeTab === 'uart'}" onclick="PortfolioHUD.switchTab('uart')">
+                                ${this.svgIcon('terminal', 14)}
+                                <span>2. UART Serial Console &amp; Demo</span>
+                            </button>
+                            <button type="button" class="cm-tab ${this.activeTab === 'code' ? 'is-active' : ''}" role="tab" aria-selected="${this.activeTab === 'code'}" onclick="PortfolioHUD.switchTab('code')">
+                                ${this.svgIcon('code', 14)}
+                                <span>3. Source Code C/C++</span>
+                            </button>
+                            <button type="button" class="cm-tab ${this.activeTab === 'bench' ? 'is-active' : ''}" role="tab" aria-selected="${this.activeTab === 'bench'}" onclick="PortfolioHUD.switchTab('bench')">
+                                ${this.svgIcon('gauge', 14)}
+                                <span>4. Benchmarks &amp; Hardware BOM</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Tab Content Area -->
@@ -200,7 +220,6 @@
                 </div>
             `;
 
-            // If on UART tab, ensure terminal scroll position is at the bottom
             if (this.activeTab === 'uart') {
                 const screen = document.getElementById('uart-terminal-screen');
                 if (screen) screen.scrollTop = screen.scrollHeight;
@@ -219,45 +238,43 @@
 
         renderArchTab() {
             const arch = this.currentProject.architecture || {};
-            const tags = (this.currentProject.tags || []).map(t => `<span class="grid-tag-pill">${t}</span>`).join('');
+            const tags = (this.currentProject.tags || []).map(t => `<span class="cm-tag">${t}</span>`).join('');
 
             return `
-                <div class="hud-tab-pane pane-arch">
-                    <div class="arch-col-main">
-                        <!-- Problem & Solution Cards -->
-                        <div class="hud-card">
-                            <div class="hud-card-label">🎯 BÀI TOÁN THỰC TIỄN (PROBLEM STATEMENT)</div>
-                            <div class="hud-card-content problem-text">
+                <div class="pane-arch">
+                    <div class="hud-stack">
+                        <div class="cm-card">
+                            <div class="cm-page-eyebrow" style="margin-bottom: var(--space-2);">BÀI TOÁN THỰC TIỄN (PROBLEM STATEMENT)</div>
+                            <p style="font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-relaxed);">
                                 ${arch.problem || 'Chưa cập nhật chi tiết bài toán.'}
-                            </div>
+                            </p>
                         </div>
 
-                        <div class="hud-card">
-                            <div class="hud-card-label">⚡ GIẢI PHÁP KỸ THUẬT (ENGINEERING SOLUTION)</div>
-                            <div class="hud-card-content solution-text">
+                        <div class="cm-card">
+                            <div class="cm-page-eyebrow" style="margin-bottom: var(--space-2);">GIẢI PHÁP KỸ THUẬT (ENGINEERING SOLUTION)</div>
+                            <p style="font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-relaxed);">
                                 ${arch.solution || 'Chưa cập nhật giải pháp kỹ thuật.'}
-                            </div>
+                            </p>
                         </div>
 
-                        <!-- System Block Diagram -->
-                        <div class="hud-card">
-                            <div class="hud-card-label">📐 SƠ ĐỒ DÒNG DỮ LIỆU &amp; PHẦN CỨNG (SYSTEM DATA PIPELINE)</div>
+                        <div class="cm-card">
+                            <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">SƠ ĐỒ DÒNG DỮ LIỆU &amp; PHẦN CỨNG (SYSTEM DATA PIPELINE)</div>
                             <div class="arch-diagram-box">
                                 <pre class="arch-diagram-code"><code>${arch.diagram || 'Khối xử lý: Input -> DMA Buffer -> Inference -> Output'}</code></pre>
                             </div>
                         </div>
                     </div>
 
-                    <div class="arch-col-side">
-                        <div class="hud-card">
-                            <div class="hud-card-label">🏷️ TECH STACK &amp; KHÁI NIỆM</div>
-                            <div class="hud-tags-cloud">
+                    <div class="hud-stack">
+                        <div class="cm-card">
+                            <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">TECH STACK &amp; KHÁI NIỆM</div>
+                            <div class="cm-project-tags" style="margin-bottom: 0;">
                                 ${tags}
                             </div>
                         </div>
 
-                        <div class="hud-card">
-                            <div class="hud-card-label">🛡️ NGUYÊN TẮC THIẾT KẾ</div>
+                        <div class="cm-card">
+                            <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">NGUYÊN TẮC THIẾT KẾ</div>
                             <ul class="hud-principles-list">
                                 <li><strong>Zero Dynamic Alloc:</strong> Toàn bộ tensor buffers được cấp phát tĩnh.</li>
                                 <li><strong>Hardware DMA:</strong> Giảm tải cho CPU trong quá trình nạp dữ liệu ngoại vi.</li>
@@ -273,52 +290,50 @@
             const isPlaying = this.uartStreaming;
             const logLinesHtml = (this.renderedLogs.length > 0)
                 ? this.renderedLogs.map(line => `<div class="uart-log-line">${this.formatUartLine(line)}</div>`).join('')
-                : `<div class="uart-idle-notice">// Nhấn "▶ Run Firmware Boot" để bắt đầu phát stream UART telemetry thực tế...</div>`;
+                : `<div class="uart-idle-notice">// Nhấn "Run Firmware Boot" để bắt đầu phát stream UART telemetry thực tế...</div>`;
 
             return `
-                <div class="hud-tab-pane pane-uart">
-                    <div class="uart-wrapper">
-                        <!-- Toolbar Controls -->
-                        <div class="uart-toolbar">
-                            <div class="uart-toolbar-left">
-                                <button type="button" class="btn-uart-action ${isPlaying ? 'disabled' : 'primary'}" onclick="PortfolioHUD.startUartStream()">
-                                    ▶ Run Firmware Boot
-                                </button>
-                                <button type="button" class="btn-uart-action" onclick="PortfolioHUD.pauseUartStream()">
-                                    ⏹ Pause
-                                </button>
-                                <button type="button" class="btn-uart-action" onclick="PortfolioHUD.replayUartStream()">
-                                    🔄 Replay
-                                </button>
-                                <button type="button" class="btn-uart-action" onclick="PortfolioHUD.clearUartConsole()">
-                                    🧹 Clear
-                                </button>
-                            </div>
-
-                            <div class="uart-toolbar-right">
-                                <span class="uart-baud-badge">BAUD: 115200 8-N-1</span>
-                                <span class="uart-port-badge">PORT: /dev/ttyUSB0 (ESP32-S3 UART0)</span>
-                                <span class="uart-status-dot ${isPlaying ? 'online' : 'paused'}"></span>
-                            </div>
+                <div class="uart-wrapper">
+                    <div class="uart-toolbar">
+                        <div class="uart-toolbar-left">
+                            <button type="button" class="btn-uart-action ${isPlaying ? 'disabled' : 'primary'}" onclick="PortfolioHUD.startUartStream()">
+                                ${this.svgIcon('play', 13)}
+                                <span>Run Firmware Boot</span>
+                            </button>
+                            <button type="button" class="btn-uart-action" onclick="PortfolioHUD.pauseUartStream()">
+                                ${this.svgIcon('pause', 13)}
+                                <span>Pause</span>
+                            </button>
+                            <button type="button" class="btn-uart-action" onclick="PortfolioHUD.replayUartStream()">
+                                ${this.svgIcon('rotate', 13)}
+                                <span>Replay</span>
+                            </button>
+                            <button type="button" class="btn-uart-action" onclick="PortfolioHUD.clearUartConsole()">
+                                ${this.svgIcon('trash', 13)}
+                                <span>Clear</span>
+                            </button>
                         </div>
 
-                        <!-- Terminal Screen -->
-                        <div class="uart-terminal-container" id="uart-terminal-screen">
-                            ${logLinesHtml}
+                        <div class="uart-toolbar-right">
+                            <span class="uart-baud-badge">BAUD: 115200 8-N-1</span>
+                            <span class="uart-port-badge">PORT: /dev/ttyUSB0 (ESP32-S3 UART0)</span>
+                            <span class="uart-status-dot ${isPlaying ? 'online' : 'paused'}"></span>
                         </div>
+                    </div>
 
-                        <!-- Footer Telemetry -->
-                        <div class="uart-footer-bar">
-                            <span>Dòng đã xuất: <strong>${this.renderedLogs.length}</strong></span>
-                            <span>Trạng thái: <strong>${isPlaying ? 'ĐANG PHÁT TELEMETRY...' : 'TẠM DỪNG / HOÀN THÀNH'}</strong></span>
-                        </div>
+                    <div class="uart-terminal-container" id="uart-terminal-screen">
+                        ${logLinesHtml}
+                    </div>
+
+                    <div class="uart-footer-bar">
+                        <span>Dòng đã xuất: <strong>${this.renderedLogs.length}</strong></span>
+                        <span>Trạng thái: <strong>${isPlaying ? 'ĐANG PHÁT TELEMETRY...' : 'TẠM DỪNG / HOÀN THÀNH'}</strong></span>
                     </div>
                 </div>
             `;
         }
 
         formatUartLine(line) {
-            // Highlighting timestamps and tags like [BOOT], [TINY], [CHIP], [INFR]
             return line
                 .replace(/^(\[\d{2}:\d{2}:\d{2}\.\d{3}\])/, '<span class="log-ts">$1</span>')
                 .replace(/\[(BOOT|CHIP|CAM|AUDIO|BLE|LORA|TINY|INFR|FREE|IMU|SIMD|SYS)\]/g, '<span class="log-tag tag-$1">[$1]</span>')
@@ -330,19 +345,20 @@
             const codeText = cs.code || '// Source code snippet đang được cập nhật.';
 
             return `
-                <div class="hud-tab-pane pane-code">
+                <div>
+                    ${cs.explanation ? `<div class="code-explanation-card">${cs.explanation}</div>` : ''}
+
                     <div class="code-header-bar">
                         <div class="code-title-left">
-                            <span class="code-file-icon">📄</span>
-                            <span class="code-file-name">${cs.title || 'main_inference.c'}</span>
-                            <span class="code-lang-badge">${(cs.language || 'c').toUpperCase()} ESP-IDF</span>
+                            ${this.svgIcon('code', 14)}
+                            <span>${cs.title || 'main_inference.c'}</span>
+                            <span class="uart-baud-badge">${(cs.language || 'c').toUpperCase()} ESP-IDF</span>
                         </div>
-                        <button type="button" class="btn-copy-code" onclick="PortfolioHUD.copyCodeToClipboard()">
-                            📋 Copy Mã Nguồn
+                        <button type="button" class="btn-uart-action" onclick="PortfolioHUD.copyCodeToClipboard()">
+                            ${this.svgIcon('copy', 13)}
+                            <span>Copy Mã Nguồn</span>
                         </button>
                     </div>
-
-                    ${cs.explanation ? `<div class="code-explanation-card">${cs.explanation}</div>` : ''}
 
                     <div class="code-viewer-container">
                         <pre class="code-pre-block"><code class="code-content">${this.escapeHtml(codeText)}</code></pre>
@@ -356,34 +372,36 @@
             const bom = this.currentProject.hardwareBOM || [];
 
             const metricCards = Object.keys(b).map(k => {
-                const title = k.replace(/([A-Z])/g, ' $1').toUpperCase();
+                const title = k.replace(/([A-Z])/g, ' $1').trim();
                 return `
-                    <div class="bench-metric-card">
-                        <div class="bench-metric-label">${title}</div>
-                        <div class="bench-metric-value">${b[k]}</div>
+                    <div class="cm-stat">
+                        <span class="cm-stat-label">${title}</span>
+                        <span class="cm-stat-value">${b[k]}</span>
                     </div>
                 `;
             }).join('');
 
             const bomItems = bom.map(item => `
-                <li class="bom-item">
-                    <span class="bom-icon">⚡</span>
-                    <span class="bom-text">${item}</span>
+                <li class="cm-list-item">
+                    <span style="display: inline-flex; align-items: center; gap: var(--space-2);">
+                        ${this.svgIcon('cpu', 14)}
+                        <span>${item}</span>
+                    </span>
                 </li>
             `).join('');
 
             return `
-                <div class="hud-tab-pane pane-bench">
-                    <div class="bench-section">
-                        <div class="hud-card-label">📊 BẢNG ĐO LƯỜNG HIỆU NĂNG THỰC TẾ (ON-CHIP BENCHMARKS)</div>
+                <div class="hud-stack">
+                    <div>
+                        <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">BẢNG ĐO LƯỜNG HIỆU NĂNG THỰC TẾ (ON-CHIP BENCHMARKS)</div>
                         <div class="bench-grid">
                             ${metricCards}
                         </div>
                     </div>
 
-                    <div class="bom-section">
-                        <div class="hud-card-label">🛠️ DANH SÁCH LINH KIỆN PHẦN CỨNG (BILL OF MATERIALS - BOM)</div>
-                        <ul class="bom-list">
+                    <div>
+                        <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">DANH SÁCH LINH KIỆN PHẦN CỨNG (BILL OF MATERIALS - BOM)</div>
+                        <ul class="cm-list">
                             ${bomItems}
                         </ul>
                     </div>

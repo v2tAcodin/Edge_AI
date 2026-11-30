@@ -168,13 +168,20 @@
         });
     }
 
+    function svgIcon(name, size = 14) {
+        return (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+            ? window.cmIcon(name, size)
+            : '';
+    }
+
     function toggleNewPin() {
         isPinned = !isPinned;
         if (typeof document === 'undefined') return;
         const btn = document.getElementById("qn-new-pin-btn");
         if (btn) {
             btn.classList.toggle("active", isPinned);
-            btn.innerHTML = isPinned ? "⭐ Đã ghim" : "☆ Ghim";
+            btn.classList.toggle("cm-btn--primary", isPinned);
+            btn.innerHTML = `${svgIcon('pin', 13)}<span>${isPinned ? 'Đã ghim' : 'Ghim'}</span>`;
         }
     }
 
@@ -219,13 +226,13 @@
         isPinned = false;
         const pinBtn = document.getElementById("qn-new-pin-btn");
         if (pinBtn) {
-            pinBtn.classList.remove("active");
-            pinBtn.innerHTML = "☆ Ghim";
+            pinBtn.classList.remove("active", "cm-btn--primary");
+            pinBtn.innerHTML = `${svgIcon('pin', 13)}<span>Ghim</span>`;
         }
         selectCategory("general");
 
         if (typeof showToast === "function") {
-            showToast("💾 Đã lưu ghi chú thành công!");
+            showToast("Đã lưu ghi chú thành công!");
         }
     }
 
@@ -441,11 +448,11 @@
 
     function getCategoryLabel(cat) {
         switch (cat) {
-            case "urgent": return { text: "⚡ Gấp", class: "urgent" };
-            case "todo": return { text: "📋 Việc cần làm", class: "todo" };
-            case "idea": return { text: "💡 Ý tưởng", class: "idea" };
-            case "code": return { text: "💻 Lệnh / Code", class: "code" };
-            default: return { text: "📌 Chung", class: "general" };
+            case "urgent": return { text: "Gấp", badgeClass: "cm-badge cm-badge--danger" };
+            case "todo": return { text: "Việc cần làm", badgeClass: "cm-badge cm-badge--success" };
+            case "idea": return { text: "Ý tưởng", badgeClass: "cm-badge cm-badge--warning" };
+            case "code": return { text: "Lệnh / Code", badgeClass: "cm-badge cm-badge--purple" };
+            default: return { text: "Chung", badgeClass: "cm-badge" };
         }
     }
 
@@ -477,12 +484,12 @@
 
         if (filtered.length === 0) {
             container.innerHTML = `
-                <div class="qn-empty-state">
-                    <div class="qn-empty-icon">📝</div>
-                    <div class="qn-empty-title">
+                <div class="cm-empty">
+                    <div class="cm-empty-icon">${svgIcon('notes', 20)}</div>
+                    <div class="cm-empty-title">
                         ${searchQuery ? `Không tìm thấy ghi chú nào khớp với "${escapeHtml(searchQuery)}"` : 'Chưa có ghi chú nào ở mục này'}
                     </div>
-                    <div class="qn-empty-desc">
+                    <div class="cm-empty-desc">
                         ${searchQuery ? 'Thử tìm với từ khóa khác hoặc xóa bộ lọc tìm kiếm.' : 'Nhập nội dung vào khung bên trên để ghi nhớ tất cả những gì quan trọng!'}
                     </div>
                 </div>
@@ -499,19 +506,22 @@
                 return `
                     <div class="qn-card ${note.pinned ? 'pinned' : ''}" data-cat="${note.category || 'general'}">
                         <div class="qn-inline-edit">
-                            <input type="text" class="qn-inline-input" id="qn-edit-title-${note.id}" value="${escapeHtml(note.title)}" placeholder="Tiêu đề...">
-                            <textarea class="qn-inline-textarea" id="qn-edit-content-${note.id}" rows="5" placeholder="Nội dung...">${escapeHtml(note.content)}</textarea>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-                                <select id="qn-edit-cat-${note.id}" class="qn-inline-input" style="padding: 4px 8px; font-size: 11px;">
-                                    <option value="general" ${note.category === 'general' ? 'selected' : ''}>📌 Chung</option>
-                                    <option value="urgent" ${note.category === 'urgent' ? 'selected' : ''}>⚡ Cần nhớ gấp</option>
-                                    <option value="todo" ${note.category === 'todo' ? 'selected' : ''}>📋 Việc cần làm</option>
-                                    <option value="idea" ${note.category === 'idea' ? 'selected' : ''}>💡 Ý tưởng</option>
-                                    <option value="code" ${note.category === 'code' ? 'selected' : ''}>💻 Lệnh / Code</option>
+                            <input type="text" class="cm-input" id="qn-edit-title-${note.id}" value="${escapeHtml(note.title)}" placeholder="Tiêu đề...">
+                            <textarea class="cm-textarea" id="qn-edit-content-${note.id}" rows="5" placeholder="Nội dung...">${escapeHtml(note.content)}</textarea>
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+                                <select id="qn-edit-cat-${note.id}" class="cm-select" style="width: auto; min-height: 32px; font-size: var(--text-xs);">
+                                    <option value="general" ${note.category === 'general' ? 'selected' : ''}>Chung</option>
+                                    <option value="urgent" ${note.category === 'urgent' ? 'selected' : ''}>Cần nhớ gấp</option>
+                                    <option value="todo" ${note.category === 'todo' ? 'selected' : ''}>Việc cần làm</option>
+                                    <option value="idea" ${note.category === 'idea' ? 'selected' : ''}>Ý tưởng</option>
+                                    <option value="code" ${note.category === 'code' ? 'selected' : ''}>Lệnh / Code</option>
                                 </select>
                                 <div class="qn-inline-actions">
-                                    <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" onclick="QuickNotes.cancelEdit()">Hủy</button>
-                                    <button type="button" class="btn btn-accent" style="font-size: 11px; padding: 4px 10px;" onclick="QuickNotes.saveEdit('${note.id}')">💾 Lưu</button>
+                                    <button type="button" class="cm-btn cm-btn--sm" onclick="QuickNotes.cancelEdit()">Hủy</button>
+                                    <button type="button" class="cm-btn cm-btn--sm cm-btn--primary" onclick="QuickNotes.saveEdit('${note.id}')">
+                                        ${svgIcon('check', 13)}
+                                        <span>Lưu</span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -523,22 +533,22 @@
                 <div class="qn-card ${note.pinned ? 'pinned' : ''}" data-cat="${note.category || 'general'}">
                     <div class="qn-card-top">
                         <div class="qn-card-meta">
-                            <span class="qn-badge-tag ${catInfo.class}">${catInfo.text}</span>
+                            <span class="${catInfo.badgeClass}">${catInfo.text}</span>
                             <span class="qn-card-date">${dateStr}</span>
-                            ${note.pinned ? '<span style="color: var(--warning); font-size: 11px;" title="Ghi chú được ghim">★ Ghim</span>' : ''}
+                            ${note.pinned ? `<span class="cm-badge cm-badge--warning" title="Ghi chú được ghim">${svgIcon('pin', 11)}<span>Ghim</span></span>` : ''}
                         </div>
                         <div class="qn-card-btns">
-                            <button type="button" class="qn-card-btn pin-btn ${note.pinned ? 'active' : ''}" onclick="QuickNotes.togglePin('${note.id}')" title="${note.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}">
-                                ${note.pinned ? '★' : '☆'}
+                            <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm ${note.pinned ? 'cm-badge--warning' : ''}" onclick="QuickNotes.togglePin('${note.id}')" title="${note.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}" aria-label="${note.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}">
+                                ${svgIcon('pin', 14)}
                             </button>
-                            <button type="button" class="qn-card-btn" onclick="QuickNotes.copyNote('${note.id}')" title="Sao chép nội dung">
-                                📋
+                            <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.copyNote('${note.id}')" title="Sao chép nội dung" aria-label="Sao chép nội dung">
+                                ${svgIcon('copy', 14)}
                             </button>
-                            <button type="button" class="qn-card-btn" onclick="QuickNotes.startEdit('${note.id}')" title="Chỉnh sửa">
-                                ✏️
+                            <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.startEdit('${note.id}')" title="Chỉnh sửa" aria-label="Chỉnh sửa">
+                                ${svgIcon('edit', 14)}
                             </button>
-                            <button type="button" class="qn-card-btn delete-btn" onclick="QuickNotes.deleteNote('${note.id}')" title="Xóa ghi chú">
-                                🗑️
+                            <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.deleteNote('${note.id}')" title="Xóa ghi chú" aria-label="Xóa ghi chú">
+                                ${svgIcon('trash', 14)}
                             </button>
                         </div>
                     </div>

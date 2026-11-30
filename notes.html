@@ -5,116 +5,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sổ Ghi Chú // Project Thai - Edge AI &amp; Personal Mastery</title>
-
     <meta name="description" content="Sổ ghi chú nhanh ngoại tuyến cá nhân dành cho kỹ sư hệ thống nhúng ESP32-S3 và Edge AI.">
-    <meta name="theme-color" content="#090d16">
+
+    <meta name="theme-color" content="#fafafa">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Design System & Modular CSS -->
-    <link rel="stylesheet" href="css/base/tokens.css">
-    <link rel="stylesheet" href="css/base/reset.css">
-    <link rel="stylesheet" href="css/base/layout.css">
-    <link rel="stylesheet" href="css/components/buttons.css">
-    <link rel="stylesheet" href="css/components/cards.css">
-    <link rel="stylesheet" href="css/components/nav.css">
-    <link rel="stylesheet" href="css/components/modal-toast.css">
-    <link rel="stylesheet" href="css/components/forms.css">
-    <link rel="stylesheet" href="css/components/quick-notes.css">
-    <link rel="stylesheet" href="css/pages/notes-page.css">
+    <!-- Calm Minimal Design System -->
+    <link rel="stylesheet" href="css/ds/tokens.css">
+    <link rel="stylesheet" href="css/ds/base.css">
+    <link rel="stylesheet" href="css/ds/components.css">
+    <link rel="stylesheet" href="css/ds/screens.css">
 </head>
 
-<body class="notes-standalone-body">
+<body>
     <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
-    <div class="notes-app-container">
-        <!-- Top Nav -->
-        <header class="notes-nav-header">
-            <div class="notes-brand">
-                <div class="notes-brand-logo" aria-hidden="true">📝</div>
-                <div class="notes-brand-text">
-                    <h1>SỔ GHI CHÚ NHANH // SCRATCHPAD</h1>
-                    <div class="notes-brand-sub">TỰ ĐỘNG LƯU TRỮ OFFLINE • DÀNH CHO KỸ SƯ EDGE AI</div>
+
+    <!-- Shared Slim Sticky Top Bar -->
+    <header class="cm-topbar">
+        <div class="cm-container cm-topbar-inner">
+            <a href="index.html" class="cm-brand">
+                <span class="cm-brand-mark" aria-hidden="true">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                </span>
+                <span class="cm-brand-name">Project Thai</span>
+            </a>
+
+            <nav class="cm-nav-links" aria-label="Điều hướng chính">
+                <a href="index.html#tree3d" class="cm-nav-link">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 5M12 12l5.5 5"/></svg>
+                    <span>3D Skill Tree</span>
+                </a>
+                <a href="index.html#grid" class="cm-nav-link">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span>Projects Grid</span>
+                </a>
+                <a href="index.html#profile" class="cm-nav-link">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                    <span>Kỹ Sư Thai</span>
+                </a>
+                <a href="notes.html" class="cm-nav-link is-active" aria-current="page">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                    <span>Sổ Ghi Chú</span>
+                </a>
+            </nav>
+
+            <div class="cm-topbar-actions">
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="index.html" class="cm-btn cm-btn--sm">Về Project Thai ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cm-container cm-main">
+        <div class="cm-page-header">
+            <div class="cm-toolbar" style="align-items: flex-end;">
+                <div class="cm-page-title-row">
+                    <div class="cm-page-eyebrow">TỰ ĐỘNG LƯU TRỮ OFFLINE • DÀNH CHO KỸ SƯ EDGE AI</div>
+                    <h1 class="cm-page-title">Sổ Ghi Chú Nhanh</h1>
+                </div>
+
+                <div class="cm-btn-group">
+                    <button type="button" class="cm-btn cm-btn--sm" onclick="QuickNotes.exportMarkdown()" title="Tải file Markdown (.md)">
+                        <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Xuất Markdown</span>
+                    </button>
+                    <button type="button" class="cm-btn cm-btn--sm" onclick="QuickNotes.exportJson()" title="Tải file sao lưu JSON">
+                        <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Sao Lưu JSON</span>
+                    </button>
+                    <button type="button" class="cm-btn cm-btn--sm" onclick="QuickNotes.triggerImportJson()" title="Nhập file JSON">
+                        <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Nhập File</span>
+                    </button>
                 </div>
             </div>
-            <div class="notes-top-actions">
-                <button type="button" class="btn btn-secondary" onclick="QuickNotes.exportMarkdown()" title="Tải file Markdown (.md)">
-                    📥 Xuất Markdown
-                </button>
-                <button type="button" class="btn btn-secondary" onclick="QuickNotes.exportJson()" title="Tải file sao lưu JSON">
-                    💾 Sao Lưu JSON
-                </button>
-                <button type="button" class="btn btn-secondary" onclick="QuickNotes.triggerImportJson()" title="Nhập file JSON">
-                    📤 Nhập File
-                </button>
-                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
-                    🌙
-                </button>
-                <a href="index.html" class="btn-hud-return" title="Quay lại giao diện chính Project Thai">
-                    ⚡ Về Project Thai HUD ↗
-                </a>
-            </div>
-        </header>
+        </div>
 
-        <!-- Shared Navigation Bar (consistent with index.html) -->
-        <nav class="tab-nav" aria-label="Điều hướng chính">
-            <a href="index.html#tree3d" class="tab-btn">
-                <span>🌌 3D Skill Tree</span>
-                <span class="tab-badge tab-badge--accent">Universe</span>
-            </a>
-            <a href="index.html#grid" class="tab-btn">
-                <span>🏆 Projects Grid</span>
-                <span class="tab-badge tab-badge-gold">6 Dự Án</span>
-            </a>
-            <a href="index.html#profile" class="tab-btn">
-                <span>👤 Kỹ Sư Thai</span>
-                <span class="tab-badge tab-badge--success">CV 3.0</span>
-            </a>
-            <a href="notes.html" class="tab-btn active" aria-current="page">
-                <span>📝 Sổ Ghi Chú</span>
-                <span class="tab-badge">Offline</span>
-            </a>
-        </nav>
-
-        <!-- Hidden input for JSON import -->
         <input type="file" id="qn-file-import" class="sr-only" aria-label="Nhập file sao lưu JSON" accept=".json" onchange="QuickNotes.handleFileImport(event)">
 
-        <div class="standalone-grid">
+        <div class="cm-notes-grid">
             <!-- Sidebar -->
-            <aside class="sidebar-panel" aria-label="Danh mục ghi chú">
-                <div class="sidebar-title">Danh Mục Ghi Chú</div>
-                <div class="sidebar-menu-list">
-                    <button type="button" class="sidebar-menu-item active" onclick="setStandaloneFilter('all', this)">
-                        <span>📌 Tất Cả Ghi Chú</span>
-                        <span class="sidebar-pill-badge" id="side-count-all">0</span>
-                    </button>
-                    <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('pinned', this)">
-                        <span>⭐ Đã Ghim Ưu Tiên</span>
-                        <span class="sidebar-pill-badge" id="side-count-pinned">0</span>
-                    </button>
-                    <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('urgent', this)">
-                        <span>⚡ Cần Nhớ Gấp</span>
-                        <span class="sidebar-pill-badge" id="side-count-urgent">0</span>
-                    </button>
-                    <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('todo', this)">
-                        <span>📋 Việc Cần Làm (Todo)</span>
-                        <span class="sidebar-pill-badge" id="side-count-todo">0</span>
-                    </button>
-                    <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('idea', this)">
-                        <span>💡 Ý Tưởng &amp; Dự Án</span>
-                        <span class="sidebar-pill-badge" id="side-count-idea">0</span>
-                    </button>
-                    <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('code', this)">
-                        <span>💻 Lệnh / Đoạn Mã</span>
-                        <span class="sidebar-pill-badge" id="side-count-code">0</span>
-                    </button>
+            <aside class="cm-notes-sidebar" aria-label="Danh mục ghi chú">
+                <div class="cm-card" style="padding: var(--space-4);">
+                    <div class="cm-page-eyebrow" style="margin-bottom: var(--space-3);">Danh Mục Ghi Chú</div>
+                    <div class="cm-sidebar-nav">
+                        <button type="button" class="sidebar-menu-item active" onclick="setStandaloneFilter('all', this)">
+                            <span class="sidebar-menu-label">Tất Cả Ghi Chú</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-all">0</span>
+                        </button>
+                        <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('pinned', this)">
+                            <span class="sidebar-menu-label">Đã Ghim Ưu Tiên</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-pinned">0</span>
+                        </button>
+                        <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('urgent', this)">
+                            <span class="sidebar-menu-label">Cần Nhớ Gấp</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-urgent">0</span>
+                        </button>
+                        <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('todo', this)">
+                            <span class="sidebar-menu-label">Việc Cần Làm (Todo)</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-todo">0</span>
+                        </button>
+                        <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('idea', this)">
+                            <span class="sidebar-menu-label">Ý Tưởng &amp; Dự Án</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-idea">0</span>
+                        </button>
+                        <button type="button" class="sidebar-menu-item" onclick="setStandaloneFilter('code', this)">
+                            <span class="sidebar-menu-label">Lệnh / Đoạn Mã</span>
+                            <span class="cm-badge cm-badge--mono" id="side-count-code">0</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="sidebar-tips-box">
-                    <div class="sidebar-title">Mẹo Nhanh</div>
-                    <div class="sidebar-tips-text">
+                <div class="cm-card cm-card--subtle" style="padding: var(--space-4);">
+                    <div class="cm-page-eyebrow" style="margin-bottom: var(--space-2);">Mẹo Nhanh</div>
+                    <div style="font-size: var(--text-xs); color: var(--text-secondary); line-height: var(--leading-relaxed);">
                         • Bấm <strong>Ctrl + Enter</strong> để lưu nhanh.<br>
                         • Viết <code>- [ ] Việc cần làm</code> để tạo checklist bấm tick trực tiếp.<br>
                         • Mọi dữ liệu tự động lưu trong trình duyệt của bạn.
@@ -122,60 +132,69 @@
                 </div>
             </aside>
 
-            <!-- Main Content Area -->
-            <main id="main-content" class="standalone-notes-view">
-                <div class="quick-notes-drawer">
-                    <!-- Compose Box -->
-                    <div class="qn-compose-section">
-                        <div class="qn-compose-box">
-                            <label for="qn-compose-title" class="sr-only">Tiêu đề ghi chú</label>
-                            <input type="text" class="qn-input-title" id="qn-compose-title" placeholder="Tiêu đề ghi chú (VD: Lệnh nạp ESP32, Checklist bảo vệ đồ án...)" autocomplete="off">
-                            <label for="qn-compose-content" class="sr-only">Nội dung ghi chú</label>
-                            <textarea class="qn-textarea" id="qn-compose-content" placeholder="Nhập nội dung cần ghi nhớ vào đây... (Hỗ trợ checklist - [ ], link web, mã code C, phím tắt... Bấm Ctrl+Enter để lưu)" onkeydown="if(event.ctrlKey && event.key === 'Enter') QuickNotes.addNote()"></textarea>
+            <!-- Main Notes Workspace -->
+            <div class="cm-notes-surface">
+                <div class="qn-compose-section">
+                    <div class="qn-compose-box">
+                        <label for="qn-compose-title" class="sr-only">Tiêu đề ghi chú</label>
+                        <input type="text" class="qn-input-title" id="qn-compose-title" placeholder="Tiêu đề ghi chú (VD: Lệnh nạp ESP32, Checklist bảo vệ đồ án...)" autocomplete="off">
+                        <label for="qn-compose-content" class="sr-only">Nội dung ghi chú</label>
+                        <textarea class="qn-textarea" id="qn-compose-content" placeholder="Nhập nội dung cần ghi nhớ vào đây... (Hỗ trợ checklist - [ ], link web, mã code C, phím tắt... Bấm Ctrl+Enter để lưu)" onkeydown="if(event.ctrlKey && event.key === 'Enter') QuickNotes.addNote()"></textarea>
 
-                            <div class="qn-compose-footer">
-                                <div class="qn-category-selector">
-                                    <button type="button" class="qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">📌 Chung</button>
-                                    <button type="button" class="qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">⚡ Cần nhớ gấp</button>
-                                    <button type="button" class="qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">📋 Việc cần làm</button>
-                                    <button type="button" class="qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">💡 Ý tưởng</button>
-                                    <button type="button" class="qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">💻 Lệnh / Code</button>
-                                </div>
-                                <div class="qn-compose-actions">
-                                    <button type="button" class="qn-pin-toggle" id="qn-new-pin-btn" onclick="QuickNotes.toggleNewPin()">
-                                        ☆ Ghim
-                                    </button>
-                                    <button type="button" class="qn-btn-save" onclick="QuickNotes.addNote()">
-                                        💾 Lưu Ghi Chú
-                                    </button>
-                                </div>
+                        <div class="qn-compose-footer">
+                            <div class="qn-category-selector">
+                                <button type="button" class="cm-chip qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">Chung</button>
+                                <button type="button" class="cm-chip qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">Cần nhớ gấp</button>
+                                <button type="button" class="cm-chip qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">Việc cần làm</button>
+                                <button type="button" class="cm-chip qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">Ý tưởng</button>
+                                <button type="button" class="cm-chip qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">Lệnh / Code</button>
+                            </div>
+                            <div class="qn-compose-actions">
+                                <button type="button" class="cm-btn cm-btn--sm qn-pin-toggle" id="qn-new-pin-btn" onclick="QuickNotes.toggleNewPin()">Ghim</button>
+                                <button type="button" class="cm-btn cm-btn--sm cm-btn--primary" onclick="QuickNotes.addNote()">Lưu Ghi Chú</button>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Search & Filter Bar -->
-                    <div class="qn-filter-section">
-                        <div class="qn-search-wrapper">
-                            <span class="qn-search-icon" aria-hidden="true">🔍</span>
-                            <label for="qn-search-input" class="sr-only">Tìm kiếm trong các ghi chú</label>
-                            <input type="text" class="qn-search-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
-                            <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">✕</button>
-                        </div>
-                    </div>
-
-                    <!-- Notes List Cards -->
-                    <div class="qn-notes-list" id="qn-notes-list">
-                        <!-- Rendered by js/features/quick-notes.js -->
+                <div class="qn-filter-section">
+                    <div class="cm-search-box">
+                        <svg class="cm-icon cm-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <label for="qn-search-input" class="sr-only">Tìm kiếm trong các ghi chú</label>
+                        <input type="text" class="cm-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
+                        <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm cm-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">
+                            <svg class="cm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                     </div>
                 </div>
-            </main>
+
+                <div class="qn-notes-list" id="qn-notes-list"></div>
+            </div>
         </div>
-    </div>
+    </main>
+
+    <!-- Mobile Thumb-Friendly Bottom Navigation Bar -->
+    <nav class="cm-bottom-nav" aria-label="Điều hướng di động">
+        <a href="index.html#tree3d" class="cm-bottom-nav-item">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 5M12 12l5.5 5"/></svg>
+            <span>Skill Tree</span>
+        </a>
+        <a href="index.html#grid" class="cm-bottom-nav-item">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dự Án</span>
+        </a>
+        <a href="index.html#profile" class="cm-bottom-nav-item">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            <span>CV 3.0</span>
+        </a>
+        <a href="notes.html" class="cm-bottom-nav-item is-active" aria-current="page">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Ghi Chú</span>
+        </a>
+    </nav>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true">
-        <span>✓ Đã lưu thành công!</span>
-    </div>
+    <div class="cm-toast toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <!-- Standalone Notes ES Module Entry Point -->
     <script type="module" src="js/pages/notes.js"></script>

@@ -4,68 +4,364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Thai // Living Portfolio & 3D Engineering Showcase - ESP32-S3 & Edge AI</title>
-    <meta name="description" content="Living Portfolio & 3D Interactive Engineering Showcase của Kỹ sư Thai chuyên sâu về Embedded Systems, ESP32-S3, FreeRTOS và Edge AI / TinyML.">
+    <title>Project Thai // Living Portfolio &amp; 3D Engineering Showcase - ESP32-S3 &amp; Edge AI</title>
+    <meta name="description" content="Living Portfolio &amp; 3D Interactive Engineering Showcase của Kỹ sư Thai chuyên sâu về Embedded Systems, ESP32-S3, FreeRTOS và Edge AI / TinyML.">
 
     <!-- PWA & Mobile Meta Tags -->
-    <meta name="theme-color" content="#090d16">
+    <meta name="theme-color" content="#fafafa">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Critical Above-the-Fold CSS -->
-    <link rel="stylesheet" href="css/base/tokens.css">
-    <link rel="stylesheet" href="css/base/reset.css">
-    <link rel="stylesheet" href="css/base/layout.css">
-    <link rel="stylesheet" href="css/components/buttons.css">
-    <link rel="stylesheet" href="css/components/cards.css">
-    <link rel="stylesheet" href="css/components/nav.css">
-    <link rel="stylesheet" href="css/pages/skill-tree.css">
-
-    <!-- Deferred Non-Critical / Secondary View & Modal CSS -->
-    <link rel="stylesheet" href="css/components/modal-toast.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/components/forms.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/components/search.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/components/audio.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/components/quick-notes.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/pages/projects-grid.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/pages/deep-dive-hud.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/pages/profile.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/pages/admin.css" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="css/components/modal-toast.css">
-        <link rel="stylesheet" href="css/components/forms.css">
-        <link rel="stylesheet" href="css/components/search.css">
-        <link rel="stylesheet" href="css/components/audio.css">
-        <link rel="stylesheet" href="css/components/quick-notes.css">
-        <link rel="stylesheet" href="css/pages/projects-grid.css">
-        <link rel="stylesheet" href="css/pages/deep-dive-hud.css">
-        <link rel="stylesheet" href="css/pages/profile.css">
-        <link rel="stylesheet" href="css/pages/admin.css">
-    </noscript>
+    <!-- Calm Minimal Design System -->
+    <link rel="stylesheet" href="css/ds/tokens.css">
+    <link rel="stylesheet" href="css/ds/base.css">
+    <link rel="stylesheet" href="css/ds/components.css">
+    <link rel="stylesheet" href="css/ds/screens.css">
 </head>
 
 <body>
-    <!-- Skip Link for Keyboard Navigation -->
     <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+    <div class="cm-progress" id="scroll-progress-bar" aria-hidden="true" style="width: 0%;"></div>
 
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress" id="scroll-progress-bar" aria-hidden="true" style="width: 0%;"></div>
+    <!-- ================================================================== -->
+    <!-- SLIM STICKY TOP BAR (DESKTOP NAV + GLOBAL UTILITIES)               -->
+    <!-- ================================================================== -->
+    <header class="cm-topbar">
+        <div class="cm-container cm-topbar-inner">
+            <a href="#tree3d" class="cm-brand" onclick="switchTab('tree3d'); return false;">
+                <span class="cm-brand-mark" aria-hidden="true">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                </span>
+                <span class="cm-brand-name">Project Thai</span>
+            </a>
 
-    <!-- Global Search Overlay (Ctrl+K) -->
+            <nav class="cm-nav-links" role="tablist" aria-label="Điều hướng chính">
+                <button type="button" class="cm-nav-link tab-btn active" id="tab-tree3d" role="tab" aria-selected="true" aria-controls="view-tree3d" onclick="switchTab('tree3d')">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 5M12 12l5.5 5"/></svg>
+                    <span>3D Skill Tree</span>
+                </button>
+                <button type="button" class="cm-nav-link tab-btn" id="tab-grid" role="tab" aria-selected="false" aria-controls="view-grid" onclick="switchTab('grid')">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span>Projects Grid</span>
+                    <span class="cm-badge cm-badge--mono" id="tab-grid-count">6</span>
+                </button>
+                <button type="button" class="cm-nav-link tab-btn" id="tab-profile" role="tab" aria-selected="false" aria-controls="view-profile" onclick="switchTab('profile')">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                    <span>Kỹ Sư Thai</span>
+                </button>
+                <a href="notes.html" class="cm-nav-link">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                    <span>Sổ Ghi Chú</span>
+                </a>
+            </nav>
+
+            <div class="cm-topbar-actions">
+                <button type="button" class="cm-btn cm-btn--sm cm-btn--primary" id="btn-install-pwa" style="display: none;" onclick="installPwaApp()" title="Cài đặt ứng dụng PWA" aria-label="Cài đặt ứng dụng PWA">
+                    <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span class="cm-hide-mobile">Cài App</span>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--sm" onclick="openGlobalSearch()" title="Tìm kiếm toàn cục (Ctrl+K)" aria-label="Tìm kiếm toàn cục">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <kbd>Ctrl+K</kbd>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--sm" id="dock-btn-quick-notes" onclick="QuickNotes.open()" title="Sổ Ghi Chú Nhanh (Alt+N)" aria-label="Mở Sổ Ghi Chú Nhanh">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span class="cm-badge cm-badge--mono" id="notes-header-counter" style="display: none;">0</span>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm btn-audio-header" id="btn-audio-header" onclick="if(typeof AudioEngine !== 'undefined') AudioEngine.togglePanel()" title="Bảng điều khiển Lo-Fi Audio" aria-label="Bảng điều khiển nhạc nền Lo-Fi" aria-expanded="false" aria-controls="audio-control-panel">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm cm-hide-sm" id="dock-btn-admin" onclick="PortfolioAdmin.open()" title="Admin Project Editor (Ctrl+Shift+E)" aria-label="Mở Admin Project Editor">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- MAIN WORKSPACE CONTAINER                                           -->
+    <!-- ================================================================== -->
+    <main id="main-content" class="cm-container cm-main">
+
+        <!-- ============================================================== -->
+        <!-- VIEW 1: 3D CYBERNETIC SKILL TREE                               -->
+        <!-- ============================================================== -->
+        <section id="view-tree3d" class="view-tree3d-container" role="tabpanel" aria-labelledby="tab-tree3d" style="display: block;">
+            <div id="view-galaxy" style="display: block;">
+                <div class="cm-page-header">
+                    <div class="cm-page-title-row">
+                        <div class="cm-page-eyebrow">
+                            <span>LIVING PORTFOLIO • EMBEDDED SYSTEMS &amp; EDGE AI • KỸ SƯ THAI</span>
+                        </div>
+                        <h1 class="cm-page-title">3D Cybernetic Skill Tree</h1>
+                    </div>
+
+                    <div class="cm-toolbar">
+                        <div class="cm-chip-group galaxy-track-filters" role="group" aria-label="Lọc nhánh kỹ năng">
+                            <button type="button" class="cm-chip galaxy-filter-pill active" data-track="all" onclick="PortfolioController.filterCategory('all')">Toàn Vũ Trụ</button>
+                            <button type="button" class="cm-chip galaxy-filter-pill" data-track="vision" onclick="PortfolioController.filterCategory('vision')">Computer Vision</button>
+                            <button type="button" class="cm-chip galaxy-filter-pill" data-track="audio" onclick="PortfolioController.filterCategory('audio')">Audio &amp; Voice AI</button>
+                            <button type="button" class="cm-chip galaxy-filter-pill" data-track="iot" onclick="PortfolioController.filterCategory('iot')">FreeRTOS &amp; IoT</button>
+                            <button type="button" class="cm-chip galaxy-filter-pill" data-track="dsp" onclick="PortfolioController.filterCategory('dsp')">SIMD &amp; Optimization</button>
+                        </div>
+
+                        <div class="cm-btn-group">
+                            <button type="button" class="cm-btn cm-btn--sm" id="btn-toggle-orbit" onclick="cyberTree3D.toggleAutoOrbit()">
+                                <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span>Auto-Orbit: ON</span>
+                            </button>
+                            <button type="button" class="cm-btn cm-btn--sm" onclick="cyberTree3D.resetCameraFocus()">
+                                <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                                <span>Reset Góc Nhìn</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cm-tree-stage">
+                    <div class="galaxy-viewport-container" id="galaxy-viewport-container">
+                        <canvas id="galaxy-3d-canvas"></canvas>
+                        <div class="galaxy-node-inspector" id="galaxy-node-inspector" style="display: none;"></div>
+                        <div class="galaxy-node-tooltip" id="galaxy-node-tooltip"></div>
+                    </div>
+
+                    <div class="galaxy-2d-fallback" id="galaxy-2d-fallback">
+                        <div class="cm-page-eyebrow">BẢN ĐỒ CHÒM SAO KỸ NĂNG 2D (CHẾ ĐỘ TỐC ĐỘ CAO)</div>
+                        <div class="galaxy-2d-grid" id="galaxy-2d-grid"></div>
+                    </div>
+
+                    <div class="cm-tree-footer">
+                        <div class="cm-tree-telemetry">
+                            <span class="cm-badge cm-badge--success"><span class="cm-status-dot"></span> <span id="telem-galaxy-count">6 / 6 Đồ Án</span> (<span id="telem-galaxy-pct">100%</span>)</span>
+                            <span>Three.js WebGL • 60 FPS</span>
+                        </div>
+                        <div class="cm-tree-hints">
+                            <span><strong>Kéo chuột:</strong> Xoay 360°</span>
+                            <span><strong>Lăn chuột:</strong> Zoom</span>
+                            <span><strong>Nhấp Node:</strong> Thanh Tra Năng Lực &amp; Deep-Dive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 2: PROJECTS GRID                                          -->
+        <!-- ============================================================== -->
+        <section id="view-grid" class="view-grid-container" role="tabpanel" aria-labelledby="tab-grid" style="display: none;">
+            <div id="view-projects">
+                <div class="cm-page-header">
+                    <div class="cm-toolbar" style="align-items: flex-start;">
+                        <div class="cm-page-title-row">
+                            <div class="cm-page-eyebrow">SHOWCASE &amp; VERIFICATION • 6 ĐỒ ÁN THỰC CHIẾN ESP32-S3</div>
+                            <h2 class="cm-page-title">Dự Án &amp; Thành Tựu Thực Chiến Edge AI</h2>
+                            <p class="cm-page-desc">
+                                Bộ sưu tập các dự án và giải pháp kỹ thuật nhúng cao cấp chạy trên vi điều khiển ESP32-S3. Mỗi dự án bao gồm phân tích kiến trúc hệ thống, mã nguồn C/C++ chuẩn sản xuất, đo lường benchmark thực tế và trình phát Serial UART Log.
+                            </p>
+                        </div>
+
+                        <div class="cm-stats-row">
+                            <div class="cm-stat">
+                                <span class="cm-stat-label">Dự Án Trưng Bày</span>
+                                <span class="cm-stat-value" id="projects-stat-completed">6/6</span>
+                            </div>
+                            <div class="cm-stat">
+                                <span class="cm-stat-label">Framework Chuẩn</span>
+                                <span class="cm-stat-value" id="projects-stat-xp">ESP-IDF</span>
+                            </div>
+                            <div class="cm-stat">
+                                <span class="cm-stat-label">Xtensa PIE SIMD</span>
+                                <span class="cm-stat-value">ESP32-S3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cm-toolbar">
+                        <div class="cm-chip-group grid-filter-pills" role="group" aria-label="Lọc dự án theo danh mục">
+                            <button type="button" class="cm-chip grid-filter-pill active" data-cat="all" onclick="PortfolioGrid.filterCategory('all')">Tất Cả Dự Án</button>
+                            <button type="button" class="cm-chip grid-filter-pill" data-cat="vision" onclick="PortfolioGrid.filterCategory('vision')">Computer Vision</button>
+                            <button type="button" class="cm-chip grid-filter-pill" data-cat="audio" onclick="PortfolioGrid.filterCategory('audio')">Audio &amp; Voice AI</button>
+                            <button type="button" class="cm-chip grid-filter-pill" data-cat="iot" onclick="PortfolioGrid.filterCategory('iot')">FreeRTOS &amp; IoT</button>
+                            <button type="button" class="cm-chip grid-filter-pill" data-cat="dsp" onclick="PortfolioGrid.filterCategory('dsp')">SIMD &amp; DSP</button>
+                            <button type="button" class="cm-chip grid-filter-pill" data-cat="imu" onclick="PortfolioGrid.filterCategory('imu')">Motion &amp; IMU</button>
+                        </div>
+
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="switchTab('tree3d')">
+                            <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 5M12 12l5.5 5"/></svg>
+                            <span>Xem Chế Độ 3D Skill Tree</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cm-projects-grid" id="projects-grid-container">
+                    <!-- Rendered dynamically by js/features/portfolio-grid.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 3: HỒ SƠ NĂNG LỰC & CV 3.0 (KỸ SƯ THAI)                  -->
+        <!-- ============================================================== -->
+        <section id="view-profile" role="tabpanel" aria-labelledby="tab-profile" style="display: none;">
+            <div class="cm-profile-stack">
+                <!-- Hero Profile Card -->
+                <div class="cm-card">
+                    <div class="cm-profile-hero">
+                        <div class="cm-profile-identity">
+                            <div class="cm-profile-head">
+                                <div class="cm-avatar" id="profile-avatar-icon" aria-hidden="true">
+                                    <svg class="cm-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                                </div>
+                                <div>
+                                    <div class="cm-profile-name-row">
+                                        <h2 class="cm-profile-name" id="hero-name-display">Kỹ Sư Thai</h2>
+                                        <span class="cm-badge cm-badge--success" id="hero-badge-status">
+                                            <span class="cm-status-dot"></span> Open for Engineering Challenges
+                                        </span>
+                                    </div>
+                                    <div class="cm-profile-role" id="hero-role-display">
+                                        Embedded Systems &amp; Edge AI Engineer (ESP32-S3 / TinyML)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="cm-profile-bio" id="hero-bio-display">
+                                Nghiên cứu và triển khai các hệ thống nhúng thông minh, tối ưu hóa suy luận mô hình Deep Learning trực tiếp trên vi điều khiển ESP32-S3 với tập lệnh SIMD, RTOS đa nhiệm và lượng tử hóa INT8.
+                            </p>
+
+                            <div class="cm-connect-row" id="profile-connect-links">
+                                <!-- Rendered by js/features/profile.js -->
+                            </div>
+                        </div>
+
+                        <div class="cm-profile-actions">
+                            <button type="button" class="cm-btn cm-btn--primary" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ sư chuẩn tuyển dụng">
+                                <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                <span>Tải CV Bản Đẹp (PDF)</span>
+                            </button>
+                            <button type="button" class="cm-btn" onclick="copyAutoIntroduction()" title="Sao chép tóm tắt năng lực dạng Markdown">
+                                <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Sao chép CV Bio</span>
+                            </button>
+                            <button type="button" class="cm-btn" onclick="copyPortfolioLink()" title="Sao chép link Portfolio để gửi HR/Nhà tuyển dụng">
+                                <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                <span>Link Portfolio</span>
+                            </button>
+                            <button type="button" class="cm-btn" onclick="switchTab('grid')" title="Xem chi tiết 6 đồ án thực chiến">
+                                <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                                <span>Xem 6 Dự Án</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Engineering Principles -->
+                <div>
+                    <div class="cm-card-header" style="margin-bottom: var(--space-3);">
+                        <h3 class="cm-card-title">Nguyên tắc thiết kế hệ thống của Kỹ Sư Thai</h3>
+                    </div>
+                    <div class="cm-principles-grid" id="profile-principles-container">
+                        <!-- Rendered by js/features/profile.js -->
+                    </div>
+                </div>
+
+                <!-- Skills Radar Matrix -->
+                <div class="cm-card">
+                    <div class="cm-card-header">
+                        <div>
+                            <h3 class="cm-card-title">Ma Trận Năng Lực Cốt Lõi (Skills Radar Matrix)</h3>
+                            <p class="cm-card-subtitle">4 Trụ Cột: Firmware • Edge AI • Hardware • SIMD Optimization</p>
+                        </div>
+                    </div>
+                    <div id="skills-radar-container">
+                        <!-- Rendered dynamically by js/features/profile.js -->
+                    </div>
+                </div>
+
+                <!-- Production Showcase Projects Summary -->
+                <div class="cm-card">
+                    <div class="cm-card-header">
+                        <div>
+                            <h3 class="cm-card-title">Tổng Quan 6 Đồ Án Sản Xuất Tiêu Biểu</h3>
+                            <p class="cm-card-subtitle">Nhấp vào bất kỳ dự án nào để mở Deep-Dive HUD &amp; UART Telemetry</p>
+                        </div>
+                    </div>
+                    <div class="profile-projects-grid" id="profile-projects-summary">
+                        <!-- Rendered by js/features/profile.js -->
+                    </div>
+                </div>
+
+                <!-- Recruiter-Ready Markdown CV -->
+                <div class="cm-card">
+                    <div class="cm-card-header">
+                        <h3 class="cm-card-title">Hồ Sơ Ứng Viên Bản Văn Bản (Recruiter-Ready CV)</h3>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="copyAutoIntroduction()">
+                            <svg class="cm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Sao chép Markdown</span>
+                        </button>
+                    </div>
+                    <div class="cv-intro-box">
+                        <div class="cv-text" id="auto-cv-text">Đang tải đoạn giới thiệu...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Recruiter Footer Strip -->
+        <footer class="cm-footer" id="recruiter-quick-dock" aria-label="Liên kết nhanh nhà tuyển dụng">
+            <div class="cm-footer-brand">
+                Project Thai • Living Portfolio &amp; Engineering Showcase (ESP32-S3 / Edge AI)
+            </div>
+            <div class="cm-footer-links">
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--sm" onclick="switchTab('profile')">Hồ Sơ CV</button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--sm" onclick="window.print()">Tải PDF</button>
+                <a href="mailto:v2t.embedded@gmail.com?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI%20-%20Project%20Thai" class="cm-btn cm-btn--ghost cm-btn--sm">Liên Hệ</a>
+                <a href="https://github.com/v2tAcodin" target="_blank" rel="noopener noreferrer" class="cm-btn cm-btn--ghost cm-btn--sm">GitHub ↗</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- MOBILE THUMB-FRIENDLY BOTTOM NAVIGATION BAR (< 768px)              -->
+    <!-- ================================================================== -->
+    <nav class="cm-bottom-nav" aria-label="Điều hướng di động">
+        <button type="button" class="cm-bottom-nav-item is-active" data-mobile-tab="tree3d" aria-selected="true" onclick="switchTab('tree3d')">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 5M12 12l5.5 5"/></svg>
+            <span>Skill Tree</span>
+        </button>
+        <button type="button" class="cm-bottom-nav-item" data-mobile-tab="grid" onclick="switchTab('grid')">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dự Án</span>
+        </button>
+        <button type="button" class="cm-bottom-nav-item" data-mobile-tab="profile" onclick="switchTab('profile')">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            <span>CV 3.0</span>
+        </button>
+        <a href="notes.html" class="cm-bottom-nav-item">
+            <svg class="cm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Ghi Chú</span>
+        </a>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- GLOBAL SPOTLIGHT SEARCH OVERLAY (Ctrl+K)                           -->
+    <!-- ================================================================== -->
     <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục">
         <div class="search-modal">
             <div class="search-header">
-                <span class="search-icon" aria-hidden="true">🔍</span>
+                <svg class="cm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <label for="search-input" class="sr-only">Tìm kiếm dự án, kỹ năng, ghi chú</label>
                 <input type="text" id="search-input" class="search-input" placeholder="Tìm kiếm dự án, kỹ năng, ghi chú... (Ctrl+K)" autocomplete="off">
-                <kbd class="search-kbd">ESC</kbd>
+                <kbd>ESC</kbd>
             </div>
             <div class="search-results" id="search-results" role="listbox" aria-label="Kết quả tìm kiếm">
-                <div class="search-empty" id="search-empty">
-                    <div class="search-empty-icon" aria-hidden="true">⌨️</div>
+                <div class="cm-empty" id="search-empty">
                     <div>Gõ để tìm kiếm dự án, năng lực hoặc mở ghi chú...</div>
                     <div class="search-shortcuts-hint">
                         <span><kbd>1</kbd>-<kbd>3</kbd> Chuyển tab</span>
@@ -77,462 +373,100 @@
         </div>
     </div>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Main App Header: Project Thai // Living Portfolio HUD -->
-        <header>
-            <div class="header-left">
-                <div class="brand-hud">
-                    <div class="hud-logo" title="Project Thai • Living Engineering Portfolio" aria-hidden="true">⚡</div>
-                    <div class="brand-title-wrap">
-                        <div class="brand-name">
-                            <h1 class="brand-name-heading">PROJECT THAI</h1>
-                            <span class="pulse-dot" aria-hidden="true"></span>
-                            <span class="badge badge-gold" id="header-xp-badge">ARCHITECT // THAI</span>
-                            <span class="badge badge-ai" id="header-level-badge">ESP32-S3 CORE</span>
-                        </div>
-                        <div class="brand-telemetry">LIVING PORTFOLIO • EMBEDDED SYSTEMS &amp; EDGE AI • KỸ SƯ THAI</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="header-actions">
-                <button type="button" class="btn btn-secondary" id="btn-install-pwa" style="display: none;" onclick="installPwaApp()">
-                    💻 Cài App
-                </button>
-                <button type="button" class="btn btn-secondary" onclick="openGlobalSearch()" title="Tìm kiếm toàn cục (Ctrl+K)" aria-label="Tìm kiếm toàn cục">
-                    🔍 Tìm <kbd class="header-kbd">Ctrl+K</kbd>
-                </button>
-                <button type="button" class="btn btn-secondary btn-quick-notes" onclick="QuickNotes.open()" title="Sổ Ghi Chú Nhanh (Alt+N)">
-                    📝 Ghi Chú <span class="notes-header-counter" id="notes-header-counter" style="display: none;">0</span>
-                </button>
-                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
-                    🌙
-                </button>
-            </div>
-        </header>
-
-        <!-- Minimalist Hi-Tech Navigation Dock (Living Portfolio) -->
-        <nav class="tab-nav" role="tablist" aria-label="Điều hướng chính">
-            <button type="button" class="tab-btn active" id="tab-tree3d" role="tab" aria-selected="true" aria-controls="view-tree3d" onclick="switchTab('tree3d')">
-                <span>🌌 3D Skill Tree</span>
-                <span class="tab-badge tab-badge--accent">Universe</span>
-            </button>
-            <button type="button" class="tab-btn" id="tab-grid" role="tab" aria-selected="false" aria-controls="view-grid" onclick="switchTab('grid')">
-                <span>🏆 Projects Grid</span>
-                <span class="tab-badge tab-badge-gold" id="tab-grid-count">6 Dự Án</span>
-            </button>
-            <button type="button" class="tab-btn" id="tab-profile" role="tab" aria-selected="false" aria-controls="view-profile" onclick="switchTab('profile')">
-                <span>👤 Kỹ Sư Thai</span>
-                <span class="tab-badge tab-badge--success">CV 3.0</span>
-            </button>
-        </nav>
-
-        <main id="main-content">
-        <!-- ============================================== -->
-        <!-- VIEW 1: 3D SKILL TREE (CYBERNETIC CONSTELLATION)-->
-        <!-- ============================================== -->
-        <div id="view-tree3d" class="view-tree3d-container" role="tabpanel" aria-labelledby="tab-tree3d" style="display: block;">
-            <div id="view-galaxy" style="display: block;">
-                <div class="galaxy-section-wrapper">
-                    <!-- Top HUD Controls -->
-                    <div class="galaxy-hud-top">
-                        <div class="galaxy-track-filters">
-                            <button type="button" class="galaxy-filter-pill active" data-track="all" onclick="PortfolioController.filterCategory('all')">
-                                🌌 Toàn Vũ Trụ
-                            </button>
-                            <button type="button" class="galaxy-filter-pill" data-track="vision" onclick="PortfolioController.filterCategory('vision')">
-                                👁️ Computer Vision
-                            </button>
-                            <button type="button" class="galaxy-filter-pill" data-track="audio" onclick="PortfolioController.filterCategory('audio')">
-                                🎙️ Audio &amp; Voice AI
-                            </button>
-                            <button type="button" class="galaxy-filter-pill" data-track="iot" onclick="PortfolioController.filterCategory('iot')">
-                                📡 FreeRTOS &amp; IoT
-                            </button>
-                            <button type="button" class="galaxy-filter-pill" data-track="dsp" onclick="PortfolioController.filterCategory('dsp')">
-                                ⚡ SIMD &amp; Optimization
-                            </button>
-                        </div>
-
-                        <div class="galaxy-hud-actions">
-                            <button type="button" class="galaxy-hud-btn" id="btn-toggle-orbit" onclick="cyberTree3D.toggleAutoOrbit()">
-                                🌀 Auto-Orbit: ON
-                            </button>
-                            <button type="button" class="galaxy-hud-btn" onclick="cyberTree3D.resetCameraFocus()">
-                                🎯 Reset Góc Nhìn
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Three.js 3D Viewport -->
-                    <div class="galaxy-viewport-container" id="galaxy-viewport-container">
-                        <canvas id="galaxy-3d-canvas"></canvas>
-
-                        <!-- Orbit Node Inspector HUD (Cybernetic Side Card) -->
-                        <div class="galaxy-node-inspector" id="galaxy-node-inspector" style="display: none;"></div>
-
-                        <!-- Floating Tooltip -->
-                        <div class="galaxy-node-tooltip" id="galaxy-node-tooltip"></div>
-                    </div>
-
-                    <!-- 2D Fallback Container -->
-                    <div class="galaxy-2d-fallback" id="galaxy-2d-fallback">
-                        <div class="galaxy-2d-title">
-                            🗺️ BẢN ĐỒ CHÒM SAO KỸ NĂNG 2D (CHẾ ĐỘ TỐC ĐỘ CAO)
-                        </div>
-                        <div class="galaxy-2d-grid" id="galaxy-2d-grid"></div>
-                    </div>
-
-                    <!-- Bottom Telemetry HUD -->
-                    <div class="galaxy-hud-bottom">
-                        <div class="galaxy-telemetry-card">
-                            <span class="galaxy-telemetry-title">⚡ TELEMETRY MẠNG LƯỚI SKILL TREE</span>
-                            <div>Làm Chủ: <strong id="telem-galaxy-count" class="galaxy-telemetry-count">6 / 6 Đồ Án</strong> (<span id="telem-galaxy-pct" class="galaxy-telemetry-pct">100%</span>)</div>
-                            <div class="galaxy-telemetry-meta">Render Engine: Three.js WebGL • 60 FPS • Particle Streams</div>
-                        </div>
-
-                        <div class="galaxy-instructions-card">
-                            <span>🖱️ <strong>Kéo chuột:</strong> Xoay 360°</span>
-                            <span>🔍 <strong>Lăn chuột:</strong> Zoom</span>
-                            <span>✨ <strong>Nhấp Node:</strong> Thanh Tra Năng Lực &amp; Deep-Dive</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ============================================== -->
-        <!-- VIEW 2: CAPSTONE PROJECTS GRID (LIVING PORTFOLIO) -->
-        <!-- ============================================== -->
-        <div id="view-grid" class="view-grid-container" role="tabpanel" aria-labelledby="tab-grid" style="display: none;">
-            <div id="view-projects">
-                <div class="projects-container">
-                    <!-- Hero Banner -->
-                    <div class="projects-hero-banner">
-                        <div class="projects-hero-content">
-                            <div class="projects-hero-tag">
-                                <span>🏆 SHOWCASE &amp; VERIFICATION</span>
-                                <span class="pulse-dot"></span>
-                                <span>6 ĐỒ ÁN THỰC CHIẾN ESP32-S3</span>
-                            </div>
-                            <h2 class="projects-hero-title">
-                                Dự Án &amp; Thành Tựu Thực Chiến Edge AI
-                            </h2>
-                            <p class="projects-hero-desc">
-                                Bộ sưu tập các dự án và giải pháp kỹ thuật nhúng cao cấp chạy trên vi điều khiển ESP32-S3. Mỗi dự án bao gồm phân tích kiến trúc hệ thống, mã nguồn C/C++ chuẩn sản xuất, đo lường benchmark thực tế và trình phát Serial UART Log.
-                            </p>
-                        </div>
-
-                        <!-- Progress Stats -->
-                        <div class="projects-stats-row">
-                            <div class="pstat-card">
-                                <div class="pstat-val" id="projects-stat-completed">6/6</div>
-                                <div class="pstat-lbl">Dự Án Trưng Bày</div>
-                            </div>
-                            <div class="pstat-card">
-                                <div class="pstat-val pstat-val--warning" id="projects-stat-xp">ESP-IDF</div>
-                                <div class="pstat-lbl">Framework Chuẩn</div>
-                            </div>
-                            <div class="pstat-card">
-                                <div class="pstat-val pstat-val--success">ESP32-S3</div>
-                                <div class="pstat-lbl">Xtensa PIE SIMD</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Quick View Switcher & Category Filter Bar -->
-                    <div class="grid-controls-bar">
-                        <div class="grid-filter-pills">
-                            <button type="button" class="grid-filter-pill active" data-cat="all" onclick="PortfolioGrid.filterCategory('all')">
-                                🌌 Tất Cả Dự Án
-                            </button>
-                            <button type="button" class="grid-filter-pill" data-cat="vision" onclick="PortfolioGrid.filterCategory('vision')">
-                                👁️ Computer Vision
-                            </button>
-                            <button type="button" class="grid-filter-pill" data-cat="audio" onclick="PortfolioGrid.filterCategory('audio')">
-                                🎙️ Audio &amp; Voice AI
-                            </button>
-                            <button type="button" class="grid-filter-pill" data-cat="iot" onclick="PortfolioGrid.filterCategory('iot')">
-                                📡 FreeRTOS &amp; IoT
-                            </button>
-                            <button type="button" class="grid-filter-pill" data-cat="dsp" onclick="PortfolioGrid.filterCategory('dsp')">
-                                ⚡ SIMD &amp; DSP
-                            </button>
-                            <button type="button" class="grid-filter-pill" data-cat="imu" onclick="PortfolioGrid.filterCategory('imu')">
-                                🖐️ Motion &amp; IMU
-                            </button>
-                        </div>
-                        <div class="grid-view-toggle">
-                            <button type="button" class="btn-toggle-view" onclick="switchTab('tree3d')" title="Chuyển sang 3D Universe Skill Tree">
-                                🌌 Xem Chế Độ 3D Skill Tree
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Projects Cards Grid -->
-                    <div class="projects-grid" id="projects-grid-container">
-                        <!-- Rendered dynamically by js/portfolio-grid.js -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ============================================== -->
-        <!-- VIEW 3: HỒ SƠ NĂNG LỰC & CV 3.0 (KỸ SƯ THAI)      -->
-        <!-- ============================================== -->
-        <div id="view-profile" role="tabpanel" aria-labelledby="tab-profile" style="display: none;">
-            <div class="profile-container">
-                <!-- Hero Profile Card -->
-                <div class="profile-hero">
-                    <div class="profile-hero-grid">
-                        <div class="avatar-wrap">
-                            <span id="profile-avatar-icon">🤖</span>
-                            <span class="avatar-rank-badge">CV 3.0</span>
-                        </div>
-                        <div class="profile-info">
-                            <h2>
-                                <span id="hero-name-display">Kỹ Sư Thai</span>
-                                <span class="badge badge-ai" id="hero-badge-status">
-                                    <span class="status-pulse-dot status-pulse-dot--success"></span> Open for Engineering Challenges
-                                </span>
-                            </h2>
-                            <div class="profile-role" id="hero-role-display">
-                                Embedded Systems &amp; Edge AI Engineer (ESP32-S3 / TinyML)
-                            </div>
-                            <p class="profile-bio" id="hero-bio-display">
-                                Nghiên cứu và triển khai các hệ thống nhúng thông minh, tối ưu hóa suy luận mô hình Deep Learning trực tiếp trên vi điều khiển ESP32-S3 với tập lệnh SIMD, RTOS đa nhiệm và lượng tử hóa INT8.
-                            </p>
-                            <div class="connect-chips-row" id="profile-connect-links">
-                                <!-- Rendered dynamically by js/features/profile.js -->
-                            </div>
-                        </div>
-                        <div class="profile-hero-actions">
-                            <button type="button" class="btn btn-accent" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ sư chuẩn tuyển dụng">
-                                📄 Tải CV Bản Đẹp (PDF)
-                            </button>
-                            <button type="button" class="btn btn-secondary" onclick="copyAutoIntroduction()" title="Sao chép tóm tắt năng lực dạng Markdown">
-                                📋 Sao chép CV Bio
-                            </button>
-                            <button type="button" class="btn btn-secondary" onclick="copyPortfolioLink()" title="Sao chép link Portfolio để gửi HR/Nhà tuyển dụng">
-                                🔗 Link Portfolio
-                            </button>
-                            <button type="button" class="btn btn-secondary" onclick="switchTab('grid')" title="Xem chi tiết 6 đồ án thực chiến">
-                                🏆 Xem 6 Dự Án
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Core Engineering Principles -->
-                <div>
-                    <h3 class="profile-section-heading">
-                        🛡️ NGUYÊN TẮC THIẾT KẾ HỆ THỐNG CỦA KỸ SƯ THAI
-                    </h3>
-                    <div class="principles-grid" id="profile-principles-container">
-                        <!-- Rendered by js/features/profile.js -->
-                    </div>
-                </div>
-
-                <!-- Skills Radar Matrix (4-Axis High-Precision SVG) -->
-                <div class="card">
-                    <div class="card-title">
-                        <span class="card-title-text">📊 MA TRẬN NĂNG LỰC CỐT LÕI (SKILLS RADAR MATRIX - 4 TRỤC CHUYÊN SÂU)</span>
-                        <span class="card-title-meta card-title-meta--accent">
-                            4 Trụ Cột: Firmware • Edge AI • Hardware • SIMD Optimization
-                        </span>
-                    </div>
-                    <div id="skills-radar-container">
-                        <!-- Rendered dynamically by js/features/profile.js via SVG -->
-                    </div>
-                </div>
-
-                <!-- Production Showcase Projects Summary -->
-                <div class="card">
-                    <div class="card-title">
-                        <span class="card-title-text">🏆 TỔNG QUAN 6 ĐỒ ÁN SẢN XUẤT TIÊU BIỂU (PRODUCTION SHOWCASE)</span>
-                        <span class="card-title-meta">
-                            Nhấp vào bất kỳ dự án nào để mở Deep-Dive HUD &amp; UART Telemetry
-                        </span>
-                    </div>
-                    <div class="profile-projects-grid" id="profile-projects-summary">
-                        <!-- Rendered by js/features/profile.js -->
-                    </div>
-                </div>
-
-                <!-- Auto-Generated Markdown CV (For Recruiters & Job Applications) -->
-                <div class="card">
-                    <div class="card-title">
-                        <span class="card-title-text">📝 HỒ SƠ ỨNG VIÊN BẢN VĂN BẢN (RECRUITER-READY CV SUMMARY)</span>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyAutoIntroduction()">
-                            📋 Sao chép Markdown
-                        </button>
-                    </div>
-                    <div class="cv-intro-box">
-                        <div class="cv-text" id="auto-cv-text">Đang tải đoạn giới thiệu...</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </main>
-    </div>
-
-    <!-- ============================================== -->
-    <!-- QUICK NOTES DRAWER & BACKDROP (SCRATCHPAD)     -->
-    <!-- ============================================== -->
-    <div class="qn-backdrop" id="qn-backdrop" aria-hidden="true" onclick="QuickNotes.close()"></div>
-    <aside class="quick-notes-drawer" id="quick-notes-drawer" role="dialog" aria-modal="true" aria-label="Sổ Ghi Chú Nhanh">
+    <!-- ================================================================== -->
+    <!-- QUICK NOTES SLIDE-OVER DRAWER (Alt+N)                              -->
+    <!-- ================================================================== -->
+    <div class="cm-drawer-backdrop qn-backdrop" id="qn-backdrop" aria-hidden="true" onclick="QuickNotes.close()"></div>
+    <aside class="cm-drawer quick-notes-drawer" id="quick-notes-drawer" role="dialog" aria-modal="true" aria-label="Sổ Ghi Chú Nhanh">
         <div class="qn-header">
             <div class="qn-title-wrap">
-                <div class="qn-icon" aria-hidden="true">📝</div>
                 <div>
                     <div class="qn-title-text">
-                        <span>SỔ GHI CHÚ NHANH</span>
-                        <span class="qn-count-pill" id="qn-header-count-pill">0 ghi chú</span>
+                        <span>Sổ Ghi Chú Nhanh</span>
+                        <span class="cm-badge cm-badge--mono" id="qn-header-count-pill">0 ghi chú</span>
                     </div>
                     <div class="qn-subtitle">Tự động lưu ngoại tuyến • Phím tắt Alt+N</div>
                 </div>
             </div>
             <div class="qn-header-actions">
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportMarkdown()" title="Xuất file Markdown (.md)" aria-label="Xuất file Markdown">📥</button>
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportJson()" title="Sao lưu file JSON" aria-label="Sao lưu file JSON">💾</button>
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.triggerImportJson()" title="Nhập file sao lưu JSON" aria-label="Nhập file sao lưu JSON">📤</button>
-                <a href="notes.html" target="_blank" rel="noopener noreferrer" class="qn-btn-icon" title="Mở trang ghi chú toàn màn hình" aria-label="Mở trang ghi chú toàn màn hình">⛶</a>
-                <button type="button" class="qn-btn-icon qn-btn-close" onclick="QuickNotes.close()" title="Đóng (ESC)" aria-label="Đóng sổ ghi chú">✕</button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.exportMarkdown()" title="Xuất file Markdown (.md)" aria-label="Xuất file Markdown">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.exportJson()" title="Sao lưu file JSON" aria-label="Sao lưu file JSON">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </button>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.triggerImportJson()" title="Nhập file sao lưu JSON" aria-label="Nhập file sao lưu JSON">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+                <a href="notes.html" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" title="Mở trang ghi chú toàn màn hình" aria-label="Mở trang ghi chú toàn màn hình">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </a>
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="QuickNotes.close()" title="Đóng (ESC)" aria-label="Đóng sổ ghi chú">
+                    <svg class="cm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </div>
         </div>
 
-        <!-- Hidden input for file import -->
         <input type="file" id="qn-file-import" class="sr-only" aria-label="Chọn file sao lưu JSON" accept=".json" onchange="QuickNotes.handleFileImport(event)">
 
-        <!-- Compose Box -->
         <div class="qn-compose-section">
             <div class="qn-compose-box">
                 <label for="qn-compose-title" class="sr-only">Tiêu đề ghi chú</label>
                 <input type="text" class="qn-input-title" id="qn-compose-title" placeholder="Tiêu đề ghi chú (VD: Lệnh nạp ESP32, Checklist đồ án...)" autocomplete="off">
                 <label for="qn-compose-content" class="sr-only">Nội dung ghi chú</label>
                 <textarea class="qn-textarea" id="qn-compose-content" placeholder="Nhập nội dung cần ghi nhớ vào đây... (Ctrl+Enter để lưu)" onkeydown="if(event.ctrlKey && event.key === 'Enter') QuickNotes.addNote()"></textarea>
-                
+
                 <div class="qn-compose-footer">
                     <div class="qn-category-selector">
-                        <button type="button" class="qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">📌 Chung</button>
-                        <button type="button" class="qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">⚡ Gấp</button>
-                        <button type="button" class="qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">📋 Việc cần làm</button>
-                        <button type="button" class="qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">💡 Ý tưởng</button>
-                        <button type="button" class="qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">💻 Code</button>
+                        <button type="button" class="cm-chip qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">Chung</button>
+                        <button type="button" class="cm-chip qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">Gấp</button>
+                        <button type="button" class="cm-chip qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">Việc cần làm</button>
+                        <button type="button" class="cm-chip qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">Ý tưởng</button>
+                        <button type="button" class="cm-chip qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">Code</button>
                     </div>
                     <div class="qn-compose-actions">
-                        <button type="button" class="qn-pin-toggle" id="qn-new-pin-btn" onclick="QuickNotes.toggleNewPin()">
-                            ☆ Ghim
-                        </button>
-                        <button type="button" class="qn-btn-save" onclick="QuickNotes.addNote()">
-                            💾 Lưu
-                        </button>
+                        <button type="button" class="cm-btn cm-btn--sm qn-pin-toggle" id="qn-new-pin-btn" onclick="QuickNotes.toggleNewPin()">Ghim</button>
+                        <button type="button" class="cm-btn cm-btn--sm cm-btn--primary" onclick="QuickNotes.addNote()">Lưu</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Search & Filter Bar -->
         <div class="qn-filter-section">
-            <div class="qn-search-wrapper">
-                <span class="qn-search-icon" aria-hidden="true">🔍</span>
+            <div class="cm-search-box">
+                <svg class="cm-icon cm-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <label for="qn-search-input" class="sr-only">Tìm kiếm trong các ghi chú</label>
-                <input type="text" class="qn-search-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
-                <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">✕</button>
+                <input type="text" class="cm-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
+                <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm cm-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">
+                    <svg class="cm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </div>
             <div class="qn-filter-tabs">
-                <button type="button" class="qn-filter-pill active" data-filter="all" onclick="QuickNotes.setFilter('all')">Tất cả</button>
-                <button type="button" class="qn-filter-pill" data-filter="pinned" onclick="QuickNotes.setFilter('pinned')">⭐ Đã ghim</button>
-                <button type="button" class="qn-filter-pill" data-filter="urgent" onclick="QuickNotes.setFilter('urgent')">⚡ Cần nhớ gấp</button>
-                <button type="button" class="qn-filter-pill" data-filter="todo" onclick="QuickNotes.setFilter('todo')">📋 Cần làm</button>
-                <button type="button" class="qn-filter-pill" data-filter="idea" onclick="QuickNotes.setFilter('idea')">💡 Ý tưởng</button>
-                <button type="button" class="qn-filter-pill" data-filter="code" onclick="QuickNotes.setFilter('code')">💻 Code</button>
+                <button type="button" class="cm-chip qn-filter-pill active" data-filter="all" onclick="QuickNotes.setFilter('all')">Tất cả</button>
+                <button type="button" class="cm-chip qn-filter-pill" data-filter="pinned" onclick="QuickNotes.setFilter('pinned')">Đã ghim</button>
+                <button type="button" class="cm-chip qn-filter-pill" data-filter="urgent" onclick="QuickNotes.setFilter('urgent')">Cần nhớ gấp</button>
+                <button type="button" class="cm-chip qn-filter-pill" data-filter="todo" onclick="QuickNotes.setFilter('todo')">Cần làm</button>
+                <button type="button" class="cm-chip qn-filter-pill" data-filter="idea" onclick="QuickNotes.setFilter('idea')">Ý tưởng</button>
+                <button type="button" class="cm-chip qn-filter-pill" data-filter="code" onclick="QuickNotes.setFilter('code')">Code</button>
             </div>
         </div>
 
-        <!-- Notes List Cards -->
-        <div class="qn-notes-list" id="qn-notes-list">
-            <!-- Rendered by js/quick-notes.js -->
-        </div>
+        <div class="qn-notes-list" id="qn-notes-list"></div>
 
-        <!-- Bottom Status Bar -->
         <div class="qn-bottom-bar">
             <span id="qn-bottom-status">0 ghi chú</span>
             <div class="qn-bottom-links">
                 <button type="button" class="qn-bottom-link" onclick="QuickNotes.clearAll()">Xóa tất cả</button>
                 <span aria-hidden="true">•</span>
-                <a href="notes.html" target="_blank" rel="noopener noreferrer" class="qn-bottom-link">Mở toàn màn hình ↗</a>
+                <a href="notes.html" class="qn-bottom-link">Mở toàn màn hình ↗</a>
             </div>
         </div>
     </aside>
 
-    <!-- ============================================== -->
-    <!-- RECRUITER QUICK DOCK (FLOATING BOTTOM DOCK)    -->
-    <!-- ============================================== -->
-    <div class="floating-toolkit-dock recruiter-quick-dock" id="recruiter-quick-dock" role="toolbar" aria-label="Thanh công cụ nhanh">
-        <!-- Lo-Fi Audio Toggle -->
-        <button type="button" class="dock-item" id="btn-audio-header" onclick="if(typeof AudioEngine !== 'undefined') AudioEngine.toggleMusic()" title="Bật/Tắt Nhạc Nền Lo-Fi (Web Audio API)" aria-label="Bật hoặc tắt nhạc nền Lo-Fi">
-            <span class="dock-icon" id="header-audio-icon" aria-hidden="true">🎵</span>
-            <span class="dock-label" id="header-audio-label">Lo-Fi</span>
-        </button>
-
-        <div class="dock-divider" aria-hidden="true"></div>
-
-        <!-- Quick Notes Drawer Button -->
-        <button type="button" class="dock-item" id="dock-btn-quick-notes" onclick="QuickNotes.open()" title="Mở Sổ Ghi Chú Nhanh (Alt+N)" aria-label="Mở Sổ Ghi Chú Nhanh">
-            <span class="dock-icon" aria-hidden="true">📝</span>
-            <span class="dock-label">Ghi Chú</span>
-            <span class="dock-note-badge" id="dock-notes-count-badge" style="display: none;">0</span>
-        </button>
-
-        <div class="dock-divider" aria-hidden="true"></div>
-
-        <!-- Theme Toggle -->
-        <button type="button" class="dock-item btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
-            <span class="dock-icon" aria-hidden="true">🌙</span>
-            <span class="dock-label">Theme</span>
-        </button>
-
-        <div class="dock-divider" aria-hidden="true"></div>
-
-        <!-- Quick CV / Profile View -->
-        <button type="button" class="dock-item" onclick="switchTab('profile')" title="Xem Hồ Sơ &amp; Năng Lực Kỹ Sư Thai (CV 3.0)" aria-label="Xem Hồ Sơ CV">
-            <span class="dock-icon" aria-hidden="true">👤</span>
-            <span class="dock-label">Hồ Sơ CV</span>
-        </button>
-
-        <!-- Print / Save PDF -->
-        <button type="button" class="dock-item" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ Sư" aria-label="In hoặc lưu file PDF CV">
-            <span class="dock-icon" aria-hidden="true">📄</span>
-            <span class="dock-label">Tải PDF</span>
-        </button>
-
-        <div class="dock-divider" aria-hidden="true"></div>
-
-        <!-- Quick Contact Button -->
-        <a href="mailto:v2t.embedded@gmail.com?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI%20-%20Project%20Thai" class="dock-item btn-dock-contact" title="Gửi Email trực tiếp tới Kỹ sư Thai" aria-label="Gửi Email liên hệ">
-            <span class="dock-icon" aria-hidden="true">✉️</span>
-            <span class="dock-label">Liên Hệ</span>
-        </a>
-
-        <!-- GitHub Profile -->
-        <a href="https://github.com/v2tAcodin" target="_blank" rel="noopener noreferrer" class="dock-item" title="Xem GitHub cá nhân của Thai" aria-label="Xem GitHub cá nhân của Thai">
-            <span class="dock-icon" aria-hidden="true">🐙</span>
-            <span class="dock-label">GitHub</span> ↗
-        </a>
-
-        <!-- Admin Project Editor Trigger (Ctrl+Shift+E) -->
-        <button type="button" class="dock-item dock-btn-admin" id="dock-btn-admin" onclick="PortfolioAdmin.open()" title="Admin Project Editor (Ctrl+Shift+E)" aria-label="Mở Admin Project Editor">
-            <span class="dock-icon" aria-hidden="true">⚙️</span>
-            <span class="dock-label">Admin</span>
-        </button>
-    </div>
-
     <!-- Toast Notification -->
-    <div class="toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="cm-toast toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Living Portfolio ES Module Entry Point (Three.js lazy-loaded on demand) -->
+    <!-- Living Portfolio ES Module Entry Point -->
     <script type="module" src="js/pages/main.js"></script>
 </body>
 

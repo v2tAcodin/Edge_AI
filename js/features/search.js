@@ -3,6 +3,7 @@
 // Living Portfolio 3.0: Fast search across projects, skills & notes
 // ==========================================
 import { escapeHtml } from "../core/utils.js";
+import { icon } from "../core/icons.js";
 
 let searchIndex = [];
 let searchSelectedIdx = -1;
@@ -15,9 +16,9 @@ function buildSearchIndex() {
 
     // 1. Core Tab navigation items
     const tabs = [
-        { icon: "🌌", title: "3D Cybernetic Skill Tree", tab: "tree3d", meta: "Không gian 3D • Universe Constellation" },
-        { icon: "🏆", title: "Projects Grid Showcase", tab: "grid", meta: "6 Dự án thực chiến ESP32-S3 & TinyML" },
-        { icon: "👤", title: "Hồ Sơ Năng Lực & CV 3.0", tab: "profile", meta: "Kỹ sư Thai • Radar Matrix & Tải PDF CV" }
+        { icon: icon("network", 16), title: "3D Cybernetic Skill Tree", tab: "tree3d", meta: "Không gian 3D • Universe Constellation" },
+        { icon: icon("grid", 16), title: "Projects Grid Showcase", tab: "grid", meta: "6 Dự án thực chiến ESP32-S3 & TinyML" },
+        { icon: icon("user", 16), title: "Hồ Sơ Năng Lực & CV 3.0", tab: "profile", meta: "Kỹ sư Thai • Radar Matrix & Tải PDF CV" }
     ];
     tabs.forEach(t => {
         searchIndex.push({
@@ -35,7 +36,7 @@ function buildSearchIndex() {
     // 2. Quick Notes Scratchpad action
     searchIndex.push({
         type: "action",
-        icon: "📝",
+        icon: icon("notes", 16),
         title: "Sổ Ghi Chú Nhanh (Quick Notes)",
         meta: "Ghi chú & nhắc việc cá nhân • Phím tắt Alt+N",
         actionType: "quicknotes",
@@ -52,7 +53,7 @@ function buildSearchIndex() {
             const cat = p.category || "";
             searchIndex.push({
                 type: "project",
-                icon: "⚡",
+                icon: icon("cpu", 16),
                 title: p.title,
                 meta: `[${p.status || 'Active'}] ${p.category ? p.category.toUpperCase() : 'PROJECT'} • Nhấp để mở Deep-Dive HUD`,
                 actionType: "project",
@@ -68,13 +69,13 @@ function buildSearchIndex() {
         pData.skillTreeNodes.forEach(node => {
             searchIndex.push({
                 type: "skill",
-                icon: "🌿",
-                title: node.title,
+                icon: icon("layers", 16),
+                title: node.title || node.name || node.label || node.id,
                 meta: `Kỹ năng: ${node.category ? node.category.toUpperCase() : 'CORE'} • Tọa độ 3D`,
                 actionType: "skill",
                 target: node.id,
                 tab: "tree3d",
-                searchText: `${node.title} ${node.description || ""} ${node.id}`.toLowerCase()
+                searchText: `${node.title || ""} ${node.name || ""} ${node.label || ""} ${node.description || ""} ${node.id}`.toLowerCase()
             });
         });
     }
@@ -136,9 +137,9 @@ function renderSearchResults(query) {
 
     if (results.length === 0) {
         container.innerHTML = `
-            <div class="search-no-results">
-                <div class="search-no-results-icon">🔍</div>
-                <div>Không tìm thấy kết quả cho "<strong>${escapeHtml(query)}</strong>"</div>
+            <div class="cm-empty">
+                <div class="cm-empty-icon">${icon("search", 20)}</div>
+                <div class="cm-empty-title">Không tìm thấy kết quả cho "${escapeHtml(query)}"</div>
             </div>
         `;
         searchSelectedIdx = -1;
@@ -182,11 +183,11 @@ function renderSearchResults(query) {
 
 function createEmptyState() {
     const div = document.createElement("div");
-    div.className = "search-empty";
+    div.className = "cm-empty";
     div.id = "search-empty";
     div.innerHTML = `
-        <div class="search-empty-icon">⌨️</div>
-        <div>Gõ để tìm kiếm trong danh mục đồ án, kỹ năng...</div>
+        <div class="cm-empty-icon">${icon("search", 20)}</div>
+        <div class="cm-empty-desc">Gõ để tìm kiếm trong danh mục đồ án, kỹ năng...</div>
         <div class="search-shortcuts-hint">
             <span><kbd>1</kbd>-<kbd>3</kbd> Chuyển tab</span>
             <span><kbd>T</kbd> Đổi theme</span>

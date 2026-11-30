@@ -50,12 +50,17 @@
                     : data.projects.filter(p => p.category === this.currentCategory);
             }
 
+            const svgIcon = (name, size = 14) =>
+                (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                    ? window.cmIcon(name, size)
+                    : '';
+
             if (projects.length === 0) {
                 this.container.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--text-secondary);">
-                        <div style="font-size: 32px; margin-bottom: 12px;">🔍</div>
-                        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Không tìm thấy dự án trong danh mục này</div>
-                        <div style="font-size: 13px; margin-top: 6px;">Vui lòng chọn danh mục khác trên thanh lọc.</div>
+                    <div class="cm-empty" style="grid-column: 1 / -1;">
+                        <div class="cm-empty-icon">${svgIcon('search', 20)}</div>
+                        <div class="cm-empty-title">Không tìm thấy dự án trong danh mục này</div>
+                        <div class="cm-empty-desc">Vui lòng chọn danh mục khác trên thanh lọc.</div>
                     </div>
                 `;
                 return;
@@ -65,58 +70,72 @@
         }
 
         renderProjectCard(p) {
-            // Centralized Category Metadata & Status Badge Styling
+            const svgIcon = (name, size = 14) =>
+                (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                    ? window.cmIcon(name, size)
+                    : '';
+
+            const catIconMap = {
+                vision: 'eye',
+                audio: 'mic',
+                iot: 'radio',
+                dsp: 'zap',
+                imu: 'activity'
+            };
+
             const categoryMeta = (root.PortfolioData && typeof root.PortfolioData.getCategoryMeta === 'function')
                 ? root.PortfolioData.getCategoryMeta(p.category)
                 : (root.PortfolioData && root.PortfolioData.categoryMeta && root.PortfolioData.categoryMeta[p.category])
-                || { icon: '⚡', label: p.category };
+                || { label: p.category || 'Embedded' };
 
-            const statusStyle = (root.PortfolioData && typeof root.PortfolioData.getStatusStyle === 'function')
-                ? root.PortfolioData.getStatusStyle(p.status)
-                : (root.PortfolioData && root.PortfolioData.statusStyle && root.PortfolioData.statusStyle[p.status])
-                || { bg: 'rgba(0, 240, 255, 0.12)', border: '#00f0ff', text: '#00f0ff', dot: '#00f0ff' };
+            const catIconName = catIconMap[p.category] || 'cpu';
 
-            // Benchmarks Summary Pills
+            const statusBadgeClass = p.status === 'In Progress'
+                ? 'cm-badge cm-badge--warning'
+                : (p.status === 'Architecture Design' ? 'cm-badge cm-badge--accent' : 'cm-badge cm-badge--success');
+
             const b = p.benchmarks || {};
-            const metricsPills = Object.keys(b).slice(0, 3).map(k => {
-                const label = k.replace(/([A-Z])/g, ' $1').toUpperCase();
-                return `<span class="grid-metric-pill"><strong>${label}:</strong> ${b[k]}</span>`;
+            const metricsCells = Object.keys(b).slice(0, 3).map(k => {
+                const label = k.replace(/([A-Z])/g, ' $1').trim();
+                return `
+                    <div class="cm-metric-cell">
+                        <span class="cm-metric-key">${label}</span>
+                        <span class="cm-metric-val">${b[k]}</span>
+                    </div>
+                `;
             }).join('');
 
-            // Tech Stack Tags
-            const tagPills = (p.tags || []).map(t => 
-                `<span class="grid-tag-pill">${t}</span>`
+            const tagPills = (p.tags || []).map(t =>
+                `<span class="cm-tag">${t}</span>`
             ).join('');
 
             return `
-                <article class="project-showcase-card" id="card-${p.id}" tabindex="0" role="button" onclick="PortfolioGrid.onCardClick('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PortfolioGrid.onCardClick('${p.id}')}">
-                    <div class="card-header-bar">
-                        <div class="card-cat-badge">
-                            <span>${categoryMeta.icon}</span>
+                <article class="cm-card cm-card--interactive cm-project-card" id="card-${p.id}" tabindex="0" role="button" onclick="PortfolioGrid.onCardClick('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PortfolioGrid.onCardClick('${p.id}')}">
+                    <div class="cm-project-card-top">
+                        <span class="cm-project-cat">
+                            ${svgIcon(catIconName, 14)}
                             <span>${categoryMeta.label}</span>
-                        </div>
-                        <div class="card-status-badge" style="background: ${statusStyle.bg}; border: 1px solid ${statusStyle.border}; color: ${statusStyle.text};">
-                            <span class="status-pulse-dot" style="background: ${statusStyle.dot};"></span>
+                        </span>
+                        <span class="${statusBadgeClass}">
+                            <span class="cm-status-dot" aria-hidden="true"></span>
                             <span>${p.status}</span>
-                        </div>
+                        </span>
                     </div>
 
-                    <h3 class="card-title">${p.title}</h3>
-                    <p class="card-summary">${p.summary}</p>
+                    <h3 class="cm-project-title">${p.title}</h3>
+                    <p class="cm-project-summary">${p.summary}</p>
 
-                    <div class="card-tags-row">
+                    <div class="cm-project-tags">
                         ${tagPills}
                     </div>
 
-                    <div class="card-metrics-grid">
-                        ${metricsPills}
+                    <div class="cm-project-metrics">
+                        ${metricsCells}
                     </div>
 
-                    <div class="card-action-bar">
-                        <button type="button" class="btn-card-inspect">
-                            <span>⚡ Khám Phá Kiến Trúc &amp; Telemetry</span>
-                            <span class="arrow-glyph">→</span>
-                        </button>
+                    <div class="cm-project-footer">
+                        <span>Khám Phá Kiến Trúc &amp; Telemetry</span>
+                        ${svgIcon('arrowRight', 15)}
                     </div>
                 </article>
             `;

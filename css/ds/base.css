@@ -164,6 +164,11 @@ a:focus:not(:focus-visible) {
 @media (min-width: 768px) {
     .cm-main {
         padding-top: var(--space-8);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cm-main {
         padding-bottom: var(--space-16);
     }
 }

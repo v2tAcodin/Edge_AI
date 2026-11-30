@@ -216,11 +216,11 @@
 
             // Live refresh Grid and 3D scene if present
             if (typeof window !== 'undefined') {
-                if (window.portfolioGrid && typeof window.portfolioGrid.render === 'function') {
-                    window.portfolioGrid.render();
+                const grid = window.PortfolioGrid || window.portfolioGrid;
+                if (grid && typeof grid.render === 'function') {
+                    grid.render();
                 }
-                if (window.cyberTree3D && typeof window.cyberTree3D.init === 'function') {
-                    // Re-sync nodesMap if in 3D
+                if (window.cyberTree3D && typeof window.cyberTree3D.buildCyberneticTree === 'function') {
                     window.cyberTree3D.buildCyberneticTree();
                 }
             }
@@ -346,6 +346,10 @@
 
         buildModalDOM() {
             if (typeof document === 'undefined') return;
+            const svgIcon = (name, size = 14) =>
+                (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                    ? window.cmIcon(name, size)
+                    : '';
 
             let modal = document.getElementById('portfolio-admin-modal');
             if (!modal) {
@@ -355,27 +359,30 @@
                 modal.style.display = 'none';
 
                 modal.innerHTML = `
-                    <div class="admin-modal-card">
+                    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-label="Admin Project Editor">
                         <!-- Header -->
                         <div class="admin-header">
                             <div class="admin-header-title">
-                                <span class="admin-header-icon">⚙️</span>
+                                <span class="cm-brand-mark" aria-hidden="true">${svgIcon('settings', 15)}</span>
                                 <div>
-                                    <h3>ADMIN PROJECT EDITOR</h3>
+                                    <h3>Admin Project Editor</h3>
                                     <div class="admin-header-sub">TRÌNH QUẢN TRỊ &amp; XUẤT BẢN ĐỒ ÁN CÔNG NGHỆ CAO // ZERO-BACKEND</div>
                                 </div>
                             </div>
-                            <button type="button" class="admin-close-btn" id="btn-admin-close" title="Đóng (Esc)">✕</button>
+                            <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" id="btn-admin-close" title="Đóng (Esc)" aria-label="Đóng Admin Project Editor">
+                                ${svgIcon('close', 16)}
+                            </button>
                         </div>
 
                         <!-- Content Layout -->
                         <div class="admin-body">
                             <!-- Sidebar: Project Selector -->
                             <div class="admin-sidebar">
-                                <button type="button" class="admin-btn-new" id="btn-admin-new-project">
-                                    ➕ Thêm Đồ Án Mới
+                                <button type="button" class="cm-btn cm-btn--primary cm-btn--sm cm-btn--block" id="btn-admin-new-project">
+                                    ${svgIcon('plus', 14)}
+                                    <span>Thêm Đồ Án Mới</span>
                                 </button>
-                                <div class="admin-project-list-label">DANH MỤC ĐỒ ÁN (${this.getData().projects?.length || 0})</div>
+                                <div class="cm-page-eyebrow" style="margin-top: var(--space-2);">DANH MỤC ĐỒ ÁN (${this.getData().projects?.length || 0})</div>
                                 <div class="admin-project-list" id="admin-project-items"></div>
                             </div>
 
@@ -385,11 +392,11 @@
                                     <!-- Row 1: ID, Title -->
                                     <div class="admin-form-row">
                                         <div class="admin-form-group">
-                                            <label>ID Đồ Án (Kebab-case, duy nhất)</label>
+                                            <label for="adm-p-id">ID Đồ Án (Kebab-case, duy nhất)</label>
                                             <input type="text" id="adm-p-id" required placeholder="vidu: smart-meter-iot" />
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>Tên Đồ Án Đầy Đủ</label>
+                                            <label for="adm-p-name">Tên Đồ Án Đầy Đủ</label>
                                             <input type="text" id="adm-p-name" required placeholder="vidu: Smart Grid IoT Power Meter" />
                                         </div>
                                     </div>
@@ -397,104 +404,108 @@
                                     <!-- Row 2: Category, Status, Parent Node -->
                                     <div class="admin-form-row">
                                         <div class="admin-form-group">
-                                            <label>Chuyên Ngành (Category)</label>
+                                            <label for="adm-p-category">Chuyên Ngành (Category)</label>
                                             <select id="adm-p-category">
-                                                <option value="vision">👁️ Computer Vision</option>
-                                                <option value="audio">🎙️ Audio & Voice AI</option>
-                                                <option value="iot">📡 FreeRTOS & IoT</option>
-                                                <option value="dsp">⚡ SIMD Optimization</option>
-                                                <option value="imu">🖐️ Motion & Gesture</option>
+                                                <option value="vision">Computer Vision</option>
+                                                <option value="audio">Audio &amp; Voice AI</option>
+                                                <option value="iot">FreeRTOS &amp; IoT</option>
+                                                <option value="dsp">SIMD Optimization</option>
+                                                <option value="imu">Motion &amp; Gesture</option>
                                             </select>
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>Trạng Thái R&D</label>
+                                            <label for="adm-p-status">Trạng Thái R&amp;D</label>
                                             <select id="adm-p-status">
-                                                <option value="Completed">✅ Completed</option>
-                                                <option value="In Progress">🚧 In Progress</option>
-                                                <option value="Architecture Design">📐 Architecture Design</option>
+                                                <option value="Completed">Completed</option>
+                                                <option value="In Progress">In Progress</option>
+                                                <option value="Architecture Design">Architecture Design</option>
                                             </select>
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>Nút Cha Trên Cây 3D (Parent)</label>
+                                            <label for="adm-p-parent">Nút Cha Trên Cây 3D (Parent)</label>
                                             <select id="adm-p-parent">
-                                                <option value="root-cpp">🏛️ Root C/C++ Bare-Metal</option>
-                                                <option value="branch-vision">🌿 Branch: Computer Vision</option>
-                                                <option value="branch-audio">🌿 Branch: Audio Voice AI</option>
-                                                <option value="branch-iot">🌿 Branch: FreeRTOS & IoT</option>
-                                                <option value="branch-hardware">🌿 Branch: SIMD DSP Optimization</option>
+                                                <option value="root-cpp">Root C/C++ Bare-Metal</option>
+                                                <option value="branch-vision">Branch: Computer Vision</option>
+                                                <option value="branch-audio">Branch: Audio Voice AI</option>
+                                                <option value="branch-iot">Branch: FreeRTOS &amp; IoT</option>
+                                                <option value="branch-hardware">Branch: SIMD DSP Optimization</option>
                                             </select>
                                         </div>
                                     </div>
 
                                     <!-- Row 3: Summary -->
                                     <div class="admin-form-group">
-                                        <label>Tóm Tắt Tổng Quan (Summary)</label>
+                                        <label for="adm-p-summary">Tóm Tắt Tổng Quan (Summary)</label>
                                         <textarea id="adm-p-summary" rows="2" placeholder="Tóm tắt ngắn gọn bài toán kỹ thuật và giải pháp tối ưu..."></textarea>
                                     </div>
 
                                     <!-- Row 4: Tags -->
                                     <div class="admin-form-group">
-                                        <label>Công Nghệ & Kỹ Năng Cốt Lõi (Cách nhau bằng dấu phẩy)</label>
+                                        <label for="adm-p-tags">Công Nghệ &amp; Kỹ Năng Cốt Lõi (Cách nhau bằng dấu phẩy)</label>
                                         <input type="text" id="adm-p-tags" placeholder="ESP32-S3, FreeRTOS, TinyML, INT8 Quantization" />
                                     </div>
 
                                     <!-- Row 5: Benchmarks Grid -->
-                                    <div class="admin-section-title">📊 THÔNG SỐ VẬN HÀNH THỰC TẾ (BENCHMARKS)</div>
+                                    <div class="admin-section-title">THÔNG SỐ VẬN HÀNH THỰC TẾ (BENCHMARKS)</div>
                                     <div class="admin-form-row">
                                         <div class="admin-form-group">
-                                            <label>Latency (ms)</label>
+                                            <label for="adm-b-latency">Latency (ms)</label>
                                             <input type="text" id="adm-b-latency" placeholder="12.4 ms" />
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>SRAM Footprint</label>
+                                            <label for="adm-b-sram">SRAM Footprint</label>
                                             <input type="text" id="adm-b-sram" placeholder="48 KB" />
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>Flash Usage</label>
+                                            <label for="adm-b-flash">Flash Usage</label>
                                             <input type="text" id="adm-b-flash" placeholder="1.2 MB" />
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>FPS / Tần Số</label>
+                                            <label for="adm-b-fps">FPS / Tần Số</label>
                                             <input type="text" id="adm-b-fps" placeholder="30 FPS" />
                                         </div>
                                     </div>
 
                                     <!-- Row 6: UART Logs -->
-                                    <div class="admin-section-title">📟 NHẬT KÝ UART BOOT SERIAL (1 dòng/log)</div>
+                                    <div class="admin-section-title">NHẬT KÝ UART BOOT SERIAL (1 dòng/log)</div>
                                     <div class="admin-form-group">
                                         <textarea id="adm-p-uart" rows="3" placeholder="[BOOT] ESP32-S3 System Initialized&#10;[DMA] Buffer allocated 64KB&#10;[TINY] Model inference latency: 12ms"></textarea>
                                     </div>
 
                                     <!-- Row 7: Architecture -->
-                                    <div class="admin-section-title">📐 KIẾN TRÚC & MÃ NGUỒN C/C++ MẪU</div>
+                                    <div class="admin-section-title">KIẾN TRÚC &amp; MÃ NGUỒN C/C++ MẪU</div>
                                     <div class="admin-form-row">
                                         <div class="admin-form-group">
-                                            <label>Thách Thức Kỹ Thuật (Problem)</label>
+                                            <label for="adm-arch-problem">Thách Thức Kỹ Thuật (Problem)</label>
                                             <textarea id="adm-arch-problem" rows="2"></textarea>
                                         </div>
                                         <div class="admin-form-group">
-                                            <label>Giải Pháp Thiết Kế (Solution)</label>
+                                            <label for="adm-arch-solution">Giải Pháp Thiết Kế (Solution)</label>
                                             <textarea id="adm-arch-solution" rows="2"></textarea>
                                         </div>
                                     </div>
                                     <div class="admin-form-group">
-                                        <label>Code C/C++ Thuật Toán Cốt Lõi</label>
-                                        <textarea id="adm-code-snippet" rows="4" style="font-family: monospace; font-size: 11px;" placeholder="// Hàm tính toán tối ưu SIMD..."></textarea>
+                                        <label for="adm-code-snippet">Code C/C++ Thuật Toán Cốt Lõi</label>
+                                        <textarea id="adm-code-snippet" rows="4" style="font-family: var(--font-mono); font-size: var(--text-xs);" placeholder="// Hàm tính toán tối ưu SIMD..."></textarea>
                                     </div>
 
                                     <!-- Bottom Action Buttons -->
                                     <div class="admin-footer-actions">
-                                        <button type="submit" class="admin-btn-save" id="btn-admin-save">
-                                            💾 Lưu &amp; Xem Trước Tức Thì
+                                        <button type="submit" class="cm-btn cm-btn--primary" id="btn-admin-save">
+                                            ${svgIcon('check', 14)}
+                                            <span>Lưu &amp; Xem Trước Tức Thì</span>
                                         </button>
-                                        <button type="button" class="admin-btn-export" id="btn-admin-export">
-                                            📋 Xuất Mã Nguồn JS
+                                        <button type="button" class="cm-btn" id="btn-admin-export">
+                                            ${svgIcon('copy', 14)}
+                                            <span>Xuất Mã Nguồn JS</span>
                                         </button>
-                                        <button type="button" class="admin-btn-json" id="btn-admin-json">
-                                            📥 Tải File JSON
+                                        <button type="button" class="cm-btn" id="btn-admin-json">
+                                            ${svgIcon('download', 14)}
+                                            <span>Tải File JSON</span>
                                         </button>
-                                        <button type="button" class="admin-btn-delete" id="btn-admin-delete" style="display: none;">
-                                            🗑️ Xóa Đồ Án
+                                        <button type="button" class="cm-btn cm-btn--danger admin-btn-delete-push" id="btn-admin-delete" style="display: none;">
+                                            ${svgIcon('trash', 14)}
+                                            <span>Xóa Đồ Án</span>
                                         </button>
                                     </div>
                                 </form>

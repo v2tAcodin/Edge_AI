@@ -676,29 +676,34 @@
             const inspectorEl = document.getElementById("galaxy-node-inspector");
             if (!inspectorEl) return;
 
+            const svgIcon = (name, size = 14) =>
+                (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                    ? window.cmIcon(name, size)
+                    : '';
+
             const portData = root.PortfolioData || (typeof window !== 'undefined' ? window.PortfolioData : null) || {};
             const allProjects = portData.projects || [];
             const project = data.projectId ? allProjects.find(p => p.id === data.projectId) : null;
 
             // 1. Badge & Type
-            let badgeClass = "badge-root";
-            let badgeText = "🏛️ GỐC RỄ NỀN TẢNG // ROOT CORE";
+            let badgeClass = "cm-badge cm-badge--mono";
+            let badgeText = "GỐC RỄ NỀN TẢNG // ROOT CORE";
             if (data.type === 'branch') {
-                badgeClass = "badge-branch";
-                badgeText = "🌿 NHÁNH KỸ NĂNG // BRANCH";
+                badgeClass = "cm-badge cm-badge--mono cm-badge--accent";
+                badgeText = "NHÁNH KỸ NĂNG // BRANCH";
             } else if (data.type === 'project') {
-                badgeClass = "badge-project";
-                badgeText = "🏆 ĐỒ ÁN THỰC CHIẾN // CAPSTONE";
+                badgeClass = "cm-badge cm-badge--mono cm-badge--success";
+                badgeText = "ĐỒ ÁN THỰC CHIẾN // CAPSTONE";
             }
 
             // 2. Breadcrumb
-            let breadcrumbHtml = `<span>🏛️ C/C++ Core</span>`;
+            let breadcrumbHtml = `<span>C/C++ Core</span>`;
             if (data.type === 'branch') {
-                breadcrumbHtml += ` <span>&gt;</span> <span style="color: var(--accent);">${data.label || data.name}</span>`;
+                breadcrumbHtml += ` <span>/</span> <span style="color: var(--accent);">${data.label || data.name}</span>`;
             } else if (data.type === 'project') {
                 const parentBranch = this.nodesMap[data.parent]?.data;
                 const branchName = parentBranch ? (parentBranch.label || parentBranch.name) : 'Nhánh Chuyên Sâu';
-                breadcrumbHtml += ` <span>&gt;</span> <span>${branchName}</span> <span>&gt;</span> <span style="color: var(--success);">${data.label || data.name}</span>`;
+                breadcrumbHtml += ` <span>/</span> <span>${branchName}</span> <span>/</span> <span style="color: var(--success);">${data.label || data.name}</span>`;
             }
 
             // 3. Title & Summary
@@ -717,7 +722,7 @@
                 ? ["C/C++ Bare-Metal", "ESP-IDF", "FreeRTOS", "DMA Direct Access", "Xtensa PIE SIMD", "Memory Hygiene"]
                 : (data.type === 'branch' ? ["Embedded AI", "Signal Processing", "Firmware Architecture", "Edge Optimization"] : []);
             const skills = project ? (project.tags || []) : (data.skills && data.skills.length ? data.skills : defaultSkills);
-            const tagsHtml = skills.map(s => `<span class="inspector-tag">${s}</span>`).join('');
+            const tagsHtml = skills.map(s => `<span class="cm-tag">${s}</span>`).join('');
 
             // 5. Child Nodes (if root or branch)
             let childNodesHtml = '';
@@ -731,17 +736,17 @@
 
             if (childNodes.length > 0) {
                 childNodesHtml = `
-                    <div class="inspector-section-label" style="margin-top: 10px;">🔗 LIÊN KẾT TRỰC THUỘC (${childNodes.length})</div>
+                    <div class="inspector-section-label">LIÊN KẾT TRỰC THUỘC (${childNodes.length})</div>
                     <div class="inspector-children-list">
                         ${childNodes.map(c => `
-                            <div class="inspector-child-item" onclick="cyberTree3D.selectNodeById('${c.id}')">
-                                <div class="inspector-child-dot" style="background: ${c.color || '#00f0ff'}; color: ${c.color || '#00f0ff'};"></div>
-                                <div class="inspector-child-info">
-                                    <div class="inspector-child-name">${c.label || c.name}</div>
-                                    <div class="inspector-child-type">${c.type === 'project' ? '🏆 Đồ Án Thực Chiến' : '🌿 Nhánh Kỹ Năng'}</div>
-                                </div>
-                                <button type="button" class="inspector-child-jump-btn">Bay tới 🎯</button>
-                            </div>
+                            <button type="button" class="inspector-child-item" onclick="cyberTree3D.selectNodeById('${c.id}')">
+                                <span class="inspector-child-dot" style="background: ${c.color || 'var(--accent)'};"></span>
+                                <span class="inspector-child-info">
+                                    <span class="inspector-child-name" style="display: block;">${c.label || c.name}</span>
+                                    <span class="inspector-child-type">${c.type === 'project' ? 'Đồ Án Thực Chiến' : 'Nhánh Kỹ Năng'}</span>
+                                </span>
+                                ${svgIcon('arrowRight', 14)}
+                            </button>
                         `).join('')}
                     </div>
                 `;
@@ -753,26 +758,26 @@
 
             if (project) {
                 metricsHtml = `
-                    <div class="inspector-section-label" style="margin-top: 10px;">📊 THÔNG SỐ VẬN HÀNH (BENCHMARKS)</div>
+                    <div class="inspector-section-label">THÔNG SỐ VẬN HÀNH (BENCHMARKS)</div>
                     <div class="inspector-benchmarks-grid">
-                        <div class="inspector-bench-card">
-                            <span class="bench-label">TRẠNG THÁI</span>
-                            <span class="bench-val" style="color: ${project.badgeColor || '#00ff88'};">${project.status || 'Completed'}</span>
+                        <div class="cm-stat">
+                            <span class="cm-stat-label">TRẠNG THÁI</span>
+                            <span class="cm-stat-value" style="font-size: var(--text-xs); color: var(--success);">${project.status || 'Completed'}</span>
                         </div>
-                        <div class="inspector-bench-card">
-                            <span class="bench-label">CHUYÊN NGÀNH</span>
-                            <span class="bench-val">${project.category?.toUpperCase() || 'EDGE AI'}</span>
+                        <div class="cm-stat">
+                            <span class="cm-stat-label">CHUYÊN NGÀNH</span>
+                            <span class="cm-stat-value" style="font-size: var(--text-xs);">${project.category?.toUpperCase() || 'EDGE AI'}</span>
                         </div>
                         ${project.benchmarks?.latency ? `
-                            <div class="inspector-bench-card">
-                                <span class="bench-label">LATENCY</span>
-                                <span class="bench-val" style="color: var(--accent);">${project.benchmarks.latency}</span>
+                            <div class="cm-stat">
+                                <span class="cm-stat-label">LATENCY</span>
+                                <span class="cm-stat-value" style="font-size: var(--text-xs); color: var(--accent);">${project.benchmarks.latency}</span>
                             </div>
                         ` : ''}
                         ${project.benchmarks?.sramFootprint ? `
-                            <div class="inspector-bench-card">
-                                <span class="bench-label">SRAM</span>
-                                <span class="bench-val" style="color: var(--warning);">${project.benchmarks.sramFootprint}</span>
+                            <div class="cm-stat">
+                                <span class="cm-stat-label">SRAM</span>
+                                <span class="cm-stat-value" style="font-size: var(--text-xs);">${project.benchmarks.sramFootprint}</span>
                             </div>
                         ` : ''}
                     </div>
@@ -780,33 +785,37 @@
 
                 actionsHtml = `
                     <div class="inspector-actions">
-                        <button type="button" class="inspector-btn-launch" onclick="PortfolioHUD ? PortfolioHUD.open('${project.id}') : (PortfolioController && PortfolioController.selectProject('${project.id}'))">
-                            ⚡ Mở Deep-Dive HUD &amp; UART Console
+                        <button type="button" class="cm-btn cm-btn--primary cm-btn--block" onclick="PortfolioHUD ? PortfolioHUD.open('${project.id}') : (PortfolioController && PortfolioController.selectProject('${project.id}'))">
+                            ${svgIcon('terminal', 14)}
+                            <span>Mở Deep-Dive HUD &amp; UART Console</span>
                         </button>
-                        <button type="button" class="inspector-btn-grid" onclick="PortfolioController && PortfolioController.switchView('grid')">
-                            📋 Xem trong Lưới Đồ Án (Grid View)
+                        <button type="button" class="cm-btn cm-btn--block" onclick="PortfolioController && PortfolioController.switchView('grid')">
+                            ${svgIcon('grid', 14)}
+                            <span>Xem trong Lưới Đồ Án (Grid View)</span>
                         </button>
                     </div>
                 `;
             } else if (data.type === 'branch') {
                 actionsHtml = `
                     <div class="inspector-actions">
-                        <button type="button" class="inspector-btn-launch" onclick="PortfolioController ? (PortfolioController.switchView('grid'), PortfolioController.filterCategory('${data.category || 'all'}')) : null">
-                            📋 Lọc Đồ Án Nhánh Này trên Grid View
+                        <button type="button" class="cm-btn cm-btn--primary cm-btn--block" onclick="PortfolioController ? (PortfolioController.switchView('grid'), PortfolioController.filterCategory('${data.category || 'all'}')) : null">
+                            ${svgIcon('grid', 14)}
+                            <span>Lọc Đồ Án Nhánh Này trên Grid View</span>
                         </button>
                         ${data.parent ? `
-                            <button type="button" class="inspector-btn-grid" onclick="cyberTree3D.selectNodeById('${data.parent}')">
-                                ⬆️ Về Gốc Rễ Nền Tảng (C/C++ Core)
+                            <button type="button" class="cm-btn cm-btn--block" onclick="cyberTree3D.selectNodeById('${data.parent}')">
+                                ${svgIcon('rotate', 14)}
+                                <span>Về Gốc Rễ Nền Tảng (C/C++ Core)</span>
                             </button>
                         ` : ''}
                     </div>
                 `;
             } else {
-                // Root Core Node
                 actionsHtml = `
                     <div class="inspector-actions">
-                        <button type="button" class="inspector-btn-grid" onclick="PortfolioController ? (PortfolioController.switchView('grid'), PortfolioController.filterCategory('all')) : null">
-                            📋 Xem Toàn Bộ Đồ Án trên Lưới (Grid View)
+                        <button type="button" class="cm-btn cm-btn--block" onclick="PortfolioController ? (PortfolioController.switchView('grid'), PortfolioController.filterCategory('all')) : null">
+                            ${svgIcon('grid', 14)}
+                            <span>Xem Toàn Bộ Đồ Án trên Lưới (Grid View)</span>
                         </button>
                     </div>
                 `;
@@ -814,14 +823,16 @@
 
             inspectorEl.innerHTML = `
                 <div class="inspector-header">
-                    <span class="inspector-badge ${badgeClass}">${badgeText}</span>
-                    <button type="button" class="inspector-close-btn" onclick="cyberTree3D.hideInspector()" title="Đóng bảng thanh tra">✕</button>
+                    <span class="${badgeClass}">${badgeText}</span>
+                    <button type="button" class="cm-btn cm-btn--ghost cm-btn--icon cm-btn--sm" onclick="cyberTree3D.hideInspector()" title="Đóng bảng thanh tra" aria-label="Đóng bảng thanh tra">
+                        ${svgIcon('close', 15)}
+                    </button>
                 </div>
                 <div class="inspector-breadcrumb">${breadcrumbHtml}</div>
-                <h3 class="inspector-title" style="color: ${data.color || '#00f0ff'};">${title}</h3>
+                <h3 class="inspector-title">${title}</h3>
                 <div class="inspector-summary">${summary}</div>
                 ${tagsHtml ? `
-                    <div class="inspector-section-label">🛠️ KỸ NĂNG &amp; CÔNG NGHỆ CỐT LÕI</div>
+                    <div class="inspector-section-label">KỸ NĂNG &amp; CÔNG NGHỆ CỐT LÕI</div>
                     <div class="inspector-tags">${tagsHtml}</div>
                 ` : ''}
                 ${metricsHtml}
@@ -864,7 +875,10 @@
             const btn = document.getElementById("btn-toggle-orbit");
             if (btn && btn.classList) {
                 btn.classList.toggle("active", this.autoOrbit);
-                btn.innerText = this.autoOrbit ? "🌀 Auto-Orbit: ON" : "⏸ Auto-Orbit: OFF";
+                const svgIcon = (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+                    ? window.cmIcon(this.autoOrbit ? 'compass' : 'pause', 14)
+                    : '';
+                btn.innerHTML = `${svgIcon}<span>${this.autoOrbit ? "Auto-Orbit: ON" : "Auto-Orbit: OFF"}</span>`;
             }
             return this.autoOrbit;
         }
@@ -877,8 +891,8 @@
             const tt = document.getElementById("galaxy-node-tooltip");
             if (!tt || !tt.style) return;
             const badgeText = data.type === 'project' 
-                ? '🏆 Đồ Án Sản Xuất' 
-                : (data.type === 'branch' ? '🌿 Nhánh Kỹ Năng' : '🏛️ Gốc Rễ Nền Tảng');
+                ? 'Đồ Án Sản Xuất' 
+                : (data.type === 'branch' ? 'Nhánh Kỹ Năng' : 'Gốc Rễ Nền Tảng');
 
             // Scientific mini spectral wheel
             const skills = data.skills || [];

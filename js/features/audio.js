@@ -695,10 +695,16 @@ const AudioEngine = (() => {
     // 🎛️ UI CONTROLS & EVENT BINDINGS
     // ══════════════════════════════════════════
 
+    function svgIcon(name, size = 14) {
+        return (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+            ? window.cmIcon(name, size)
+            : '';
+    }
+
     function togglePanel() {
         panelOpen = !panelOpen;
         const panel = document.getElementById('audio-control-panel');
-        const btn = document.getElementById('audio-fab-btn');
+        const btn = document.getElementById('btn-audio-header');
         if (panel) {
             panel.classList.toggle('open', panelOpen);
         }
@@ -719,35 +725,29 @@ const AudioEngine = (() => {
         const musicSlider = document.getElementById('audio-music-vol');
         const sfxSlider = document.getElementById('audio-sfx-vol');
         const bpmDisplay = document.getElementById('audio-bpm-display');
-        const fabIcon = document.getElementById('audio-fab-icon');
-        const visualizer = document.getElementById('audio-visualizer');
 
-        // Header and Auth controls
         const headerBtn = document.getElementById('btn-audio-header');
-        const headerIcon = document.getElementById('header-audio-icon');
-        const headerLabel = document.getElementById('header-audio-label');
-        const authBtn = document.getElementById('btn-audio-auth');
 
-        if (playBtn) playBtn.innerHTML = isPlaying ? '⏸ Tạm Dừng' : '▶ Phát Nhạc';
-        if (playBtn) playBtn.classList.toggle('playing', isPlaying);
+        if (playBtn) {
+            playBtn.innerHTML = isPlaying
+                ? `${svgIcon('pause', 14)}<span>Tạm Dừng</span>`
+                : `${svgIcon('play', 14)}<span>Phát Nhạc</span>`;
+            playBtn.classList.toggle('cm-btn--primary', isPlaying);
+            playBtn.classList.toggle('cm-btn--secondary', !isPlaying);
+        }
         if (statusDot) statusDot.classList.toggle('active', isPlaying);
         if (statusText) statusText.textContent = isPlaying ? 'ĐANG PHÁT' : 'TẮT';
         if (sfxBtn) {
-            sfxBtn.innerHTML = sfxEnabled ? '🔊 SFX: BẬT' : '🔇 SFX: TẮT';
+            sfxBtn.innerHTML = `${svgIcon('volume', 14)}<span>${sfxEnabled ? 'SFX: BẬT' : 'SFX: TẮT'}</span>`;
             sfxBtn.classList.toggle('off', !sfxEnabled);
         }
         if (musicSlider) musicSlider.value = musicVolume * 100;
         if (sfxSlider) sfxSlider.value = sfxVolume * 100;
         if (bpmDisplay) bpmDisplay.textContent = currentBPM + ' BPM';
-        if (fabIcon) fabIcon.textContent = isPlaying ? '🎵' : '🎶';
-        if (visualizer) visualizer.classList.toggle('active', isPlaying);
 
-        if (headerBtn) headerBtn.classList.toggle('playing', isPlaying);
-        if (headerIcon) headerIcon.textContent = isPlaying ? '🔊' : '🎵';
-        if (headerLabel) headerLabel.textContent = isPlaying ? 'Nhạc: BẬT' : 'Nhạc';
-        if (authBtn) {
-            authBtn.textContent = isPlaying ? '🔊' : '🎵';
-            authBtn.classList.toggle('active', isPlaying);
+        if (headerBtn) {
+            headerBtn.classList.toggle('playing', isPlaying);
+            headerBtn.innerHTML = isPlaying ? svgIcon('volume', 15) : svgIcon('music', 15);
         }
     }
 
@@ -798,22 +798,16 @@ const AudioEngine = (() => {
         });
     }
 
-    // ── Inject Floating Panel & FAB HTML ──
+    // ── Inject Clean Topbar-Anchored Audio Popover (No Floating FAB) ──
     function injectPanel() {
-        if (document.getElementById('audio-fab-btn')) return;
+        if (document.getElementById('audio-control-panel')) return;
 
         const html = `
-        <!-- Audio FAB (Floating Action Button) -->
-        <button type="button" class="audio-fab" id="audio-fab-btn" onclick="AudioEngine.togglePanel()" title="Bảng điều khiển Âm thanh (Nhạc Lo-Fi & SFX)" aria-label="Bảng điều khiển Âm thanh Lo-Fi" aria-expanded="false" aria-controls="audio-control-panel">
-            <span class="audio-fab-icon" id="audio-fab-icon" aria-hidden="true">🎶</span>
-            <div class="audio-fab-pulse" id="audio-visualizer" aria-hidden="true"></div>
-        </button>
-
-        <!-- Audio Control Panel -->
         <div class="audio-panel" id="audio-control-panel" role="region" aria-label="Bảng điều khiển âm thanh Lo-Fi">
             <div class="audio-panel-header">
                 <div class="audio-panel-title">
-                    <span aria-hidden="true">🎧</span> AUDIO ENGINE
+                    ${svgIcon('music', 14)}
+                    <span>AUDIO ENGINE</span>
                 </div>
                 <div class="audio-status">
                     <span class="audio-status-dot" id="audio-status-dot" aria-hidden="true"></span>
@@ -822,69 +816,76 @@ const AudioEngine = (() => {
             </div>
 
             <div class="audio-panel-body">
-                <!-- Music Section -->
                 <div class="audio-section">
-                    <div class="audio-section-label">🎶 Nhạc Nền Lo-Fi (Web Audio API)</div>
-                    <button type="button" class="audio-btn audio-play-btn" id="audio-music-toggle" onclick="AudioEngine.toggleMusic()">
-                        ▶ Phát Nhạc
+                    <div class="audio-section-label">Nhạc Nền Lo-Fi (Web Audio API)</div>
+                    <button type="button" class="cm-btn cm-btn--secondary cm-btn--block" id="audio-music-toggle" onclick="AudioEngine.toggleMusic()">
+                        ${svgIcon('play', 14)}
+                        <span>Phát Nhạc</span>
                     </button>
                     <div class="audio-slider-group">
-                        <label for="audio-music-vol">🔉 Âm lượng Nhạc</label>
+                        <label for="audio-music-vol">Âm lượng Nhạc</label>
                         <input type="range" min="0" max="100" value="55" class="audio-slider" id="audio-music-vol"
                             oninput="AudioEngine.setMusicVolume(this.value)">
                     </div>
                     <div class="audio-bpm-control">
-                        <button type="button" class="audio-bpm-btn" aria-label="Giảm BPM" onclick="AudioEngine.setBPM(${currentBPM} - 5)">−</button>
+                        <button type="button" class="cm-btn cm-btn--sm cm-btn--icon audio-bpm-btn" aria-label="Giảm BPM">−</button>
                         <span class="audio-bpm-display" id="audio-bpm-display">${currentBPM} BPM</span>
-                        <button type="button" class="audio-bpm-btn" aria-label="Tăng BPM" onclick="AudioEngine.setBPM(${currentBPM} + 5)">+</button>
+                        <button type="button" class="cm-btn cm-btn--sm cm-btn--icon audio-bpm-btn" aria-label="Tăng BPM">+</button>
                     </div>
                 </div>
 
-                <!-- SFX Section -->
                 <div class="audio-section">
-                    <div class="audio-section-label">🔊 Hiệu Ứng Âm Thanh (SFX)</div>
-                    <button type="button" class="audio-btn audio-sfx-btn" id="audio-sfx-toggle" onclick="AudioEngine.toggleSfx()">
-                        🔊 SFX: BẬT
+                    <div class="audio-section-label">Hiệu Ứng Âm Thanh (SFX)</div>
+                    <button type="button" class="cm-btn cm-btn--secondary cm-btn--block" id="audio-sfx-toggle" onclick="AudioEngine.toggleSfx()">
+                        ${svgIcon('volume', 14)}
+                        <span>SFX: BẬT</span>
                     </button>
                     <div class="audio-slider-group">
-                        <label for="audio-sfx-vol">🔉 Âm lượng SFX</label>
+                        <label for="audio-sfx-vol">Âm lượng SFX</label>
                         <input type="range" min="0" max="100" value="75" class="audio-slider" id="audio-sfx-vol"
                             oninput="AudioEngine.setSfxVolume(this.value)">
                     </div>
                 </div>
 
-                <!-- SFX Test Grid -->
                 <div class="audio-section">
-                    <div class="audio-section-label">🧪 Thử Âm Thanh</div>
+                    <div class="audio-section-label">Thử Âm Thanh</div>
                     <div class="audio-test-grid">
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('click')">Click</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('success')">Success</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('error')">Error</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('xp')">+XP</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('levelup')">Level Up</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('complete')">Complete</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('notify')">Notify</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('whoosh')">Whoosh</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('boot')">Boot</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('tab')">Tab</button>
-                        <button class="audio-test-btn" onclick="AudioEngine.playSFX('toast')">Toast</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('click')">Click</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('success')">Success</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('error')">Error</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('xp')">+XP</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('levelup')">Level Up</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('complete')">Complete</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('notify')">Notify</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('whoosh')">Whoosh</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('boot')">Boot</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('tab')">Tab</button>
+                        <button type="button" class="cm-btn cm-btn--sm" onclick="AudioEngine.playSFX('toast')">Toast</button>
                     </div>
                 </div>
             </div>
 
             <div class="audio-panel-footer">
-                <span>⚡ Web Audio API • Offline Ready • No MP3s</span>
+                <span>Web Audio API • Offline Ready • No MP3s</span>
             </div>
         </div>
         `;
 
         document.body.insertAdjacentHTML('beforeend', html);
 
-        // Dynamic BPM listeners
         document.querySelectorAll('.audio-bpm-btn').forEach((btn, idx) => {
             btn.onclick = () => {
                 AudioEngine.setBPM(currentBPM + (idx === 0 ? -5 : 5));
             };
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!panelOpen) return;
+            const panel = document.getElementById('audio-control-panel');
+            const btn = document.getElementById('btn-audio-header');
+            if (panel && !panel.contains(e.target) && (!btn || !btn.contains(e.target))) {
+                togglePanel();
+            }
         });
     }
 

@@ -7,6 +7,12 @@
 (function(root) {
     'use strict';
 
+    function svgIcon(name, size = 15) {
+        return (typeof window !== 'undefined' && typeof window.cmIcon === 'function')
+            ? window.cmIcon(name, size)
+            : '';
+    }
+
     function renderProfileView() {
         const data = root.PortfolioData || (typeof window !== 'undefined' ? window.PortfolioData : null);
         if (!data || !data.engineerProfile) return;
@@ -26,11 +32,11 @@
         const statusEl = document.getElementById("hero-badge-status");
         if (statusEl) {
             const statusText = eng.status || eng.statusBadge || 'Open for Engineering Challenges';
-            statusEl.innerHTML = `<span class="status-pulse-dot status-pulse-dot--success"></span> ${statusText}`;
+            statusEl.innerHTML = `<span class="cm-status-dot" aria-hidden="true"></span><span>${statusText}</span>`;
         }
 
         const avatarEl = document.getElementById("profile-avatar-icon");
-        if (avatarEl) avatarEl.innerText = eng.avatar || "🤖";
+        if (avatarEl) avatarEl.innerHTML = svgIcon('cpu', 26);
 
         // 2. Connect Links
         const connectEl = document.getElementById("profile-connect-links");
@@ -39,14 +45,14 @@
             const linkedinUrl = (eng.connect && eng.connect.linkedin) || eng.linkedin || "https://linkedin.com";
             const emailAddr = (eng.connect && eng.connect.email) || eng.email || "v2t.embedded@gmail.com";
             connectEl.innerHTML = `
-                <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="connect-chip">
-                    <span>🐙</span> GitHub
+                <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="cm-btn cm-btn--sm">
+                    ${svgIcon('github', 14)}<span>GitHub</span>
                 </a>
-                <a href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" class="connect-chip">
-                    <span>💼</span> LinkedIn
+                <a href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" class="cm-btn cm-btn--sm">
+                    ${svgIcon('external', 14)}<span>LinkedIn</span>
                 </a>
-                <a href="mailto:${emailAddr}?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI" class="connect-chip">
-                    <span>✉️</span> ${emailAddr}
+                <a href="mailto:${emailAddr}?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI" class="cm-btn cm-btn--sm">
+                    ${svgIcon('mail', 14)}<span>${emailAddr}</span>
                 </a>
             `;
         }
@@ -54,11 +60,12 @@
         // 3. Core Principles
         const principlesEl = document.getElementById("profile-principles-container");
         if (principlesEl && Array.isArray(eng.principles)) {
-            principlesEl.innerHTML = eng.principles.map(p => `
-                <div class="principle-card">
-                    <div class="principle-icon">⚡</div>
-                    <div class="principle-title">${p.title}</div>
-                    <div class="principle-desc">${p.desc}</div>
+            const principleIcons = ['zap', 'activity', 'shield'];
+            principlesEl.innerHTML = eng.principles.map((p, idx) => `
+                <div class="cm-card cm-principle-card">
+                    <div class="cm-principle-icon">${svgIcon(principleIcons[idx % principleIcons.length], 16)}</div>
+                    <h3 class="cm-card-title">${p.title}</h3>
+                    <p class="cm-card-subtitle" style="font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-normal);">${p.desc}</p>
                 </div>
             `).join('');
         }
@@ -74,7 +81,7 @@
                 <div class="profile-proj-card" tabindex="0" role="button" onclick="if(window.PortfolioController) PortfolioController.selectProject('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(window.PortfolioController) PortfolioController.selectProject('${p.id}')}">
                     <div class="pp-header">
                         <span class="pp-title">${p.title}</span>
-                        <span class="pp-badge">${p.status}</span>
+                        <span class="cm-badge cm-badge--success">${p.status}</span>
                     </div>
                     <div class="pp-summary">${p.summary}</div>
                     <div class="pp-metric">FPS: ${p.benchmarks ? (p.benchmarks.fps || 'Real-Time') : 'N/A'} • Latency: ${p.benchmarks ? p.benchmarks.latency : 'N/A'}</div>
@@ -124,10 +131,10 @@ ${projectsText}
             return;
         }
 
-        const size = 380;
+        const size = 400;
         const cx = size / 2;
         const cy = size / 2;
-        const R = 125;
+        const R = 115;
 
         // 4 Axes: Top (-PI/2), Right (0), Bottom (PI/2), Left (PI)
         const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
@@ -140,14 +147,14 @@ ${projectsText}
                 const y = cy + R * lvl * Math.sin(a);
                 return `${x.toFixed(1)},${y.toFixed(1)}`;
             }).join(' ');
-            return `<polygon points="${pts}" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />`;
+            return `<polygon points="${pts}" fill="none" stroke="var(--border-default)" stroke-width="1" />`;
         }).join('');
 
         // 4 Axis radial lines
         const axisLines = angles.map(a => {
             const x = cx + R * Math.cos(a);
             const y = cy + R * Math.sin(a);
-            return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.2" stroke-dasharray="3,3" />`;
+            return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border-default)" stroke-width="1" stroke-dasharray="3,3" />`;
         }).join('');
 
         // Data polygon points
@@ -162,21 +169,17 @@ ${projectsText}
 
         const polygonPointsStr = dataPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
-        // Glowing vertex dots
-        const vertexDots = dataPoints.map(p => 
-            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#00ff88" stroke="#ffffff" stroke-width="1.5" />`
+        // Crisp vertex dots (Calm Minimal cobalt + surface ring)
+        const vertexDots = dataPoints.map(p =>
+            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg-surface)" stroke-width="2" />`
         ).join('');
 
-        // Perimeter Labels
+        // Perimeter Labels (Theme-aware text-primary)
         const labelsSvg = [
-            // Top: Embedded Core
-            `<text x="${cx}" y="${cy - R - 14}" text-anchor="middle" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">Embedded Core (${radarData[0] ? radarData[0].score : 95}%)</text>`,
-            // Right: Edge AI
-            `<text x="${cx + R + 10}" y="${cy + 4}" text-anchor="start" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">Edge AI & TinyML (${radarData[1] ? radarData[1].score : 90}%)</text>`,
-            // Bottom: Hardware Protocols
-            `<text x="${cx}" y="${cy + R + 22}" text-anchor="middle" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">Hardware Protocols (${radarData[2] ? radarData[2].score : 88}%)</text>`,
-            // Left: System Optimization
-            `<text x="${cx - R - 10}" y="${cy + 4}" text-anchor="end" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">Optimization (${radarData[3] ? radarData[3].score : 92}%)</text>`
+            `<text x="${cx}" y="${cy - R - 16}" text-anchor="middle" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">Embedded Core (${radarData[0] ? radarData[0].score : 95}%)</text>`,
+            `<text x="${cx + R + 10}" y="${cy + 4}" text-anchor="start" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">Edge AI (${radarData[1] ? radarData[1].score : 90}%)</text>`,
+            `<text x="${cx}" y="${cy + R + 24}" text-anchor="middle" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">Protocols (${radarData[2] ? radarData[2].score : 88}%)</text>`,
+            `<text x="${cx - R - 10}" y="${cy + 4}" text-anchor="end" fill="var(--text-primary)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">Optimize (${radarData[3] ? radarData[3].score : 92}%)</text>`
         ].join('');
 
         // Detailed pillar cards underneath
@@ -196,16 +199,10 @@ ${projectsText}
         container.innerHTML = `
             <div class="radar-wrapper">
                 <div class="radar-svg-box">
-                    <svg viewBox="0 0 ${size} ${size}" class="skills-radar-svg">
-                        <defs>
-                            <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.4" />
-                                <stop offset="100%" stop-color="#0072ff" stop-opacity="0.1" />
-                            </radialGradient>
-                        </defs>
+                    <svg viewBox="0 0 ${size} ${size}" class="skills-radar-svg" role="img" aria-label="Skills Radar Matrix">
                         ${webPolygons}
                         ${axisLines}
-                        <polygon points="${polygonPointsStr}" fill="url(#radarGlow)" stroke="#00f0ff" stroke-width="2.5" />
+                        <polygon points="${polygonPointsStr}" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2" />
                         ${vertexDots}
                         ${labelsSvg}
                     </svg>
@@ -224,7 +221,7 @@ ${projectsText}
         if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
                 if (typeof root.showToast === 'function') {
-                    root.showToast("📋 Đã sao chép đoạn CV Kỹ Sư vào Clipboard!");
+                    root.showToast("Đã sao chép đoạn CV Kỹ Sư vào Clipboard!");
                 }
             }).catch(() => {});
         }
@@ -236,7 +233,7 @@ ${projectsText}
         if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url).then(() => {
                 if (typeof root.showToast === 'function') {
-                    root.showToast("🔗 Đã sao chép link Portfolio Online!");
+                    root.showToast("Đã sao chép link Portfolio Online!");
                 }
             }).catch(() => {});
         }

@@ -1,7 +1,7 @@
-// Version: 7.0.0 // Project Thai // Calm Minimal Design System
+// Version: 7.1.0 // Project Thai // Calm Minimal Screens Rebuild
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v7.0.0';
+const CACHE_NAME = 'project-thai-showcase-v7.1.0';
 
 const PRECACHE_ASSETS = [
     './',
@@ -20,6 +20,7 @@ const PRECACHE_ASSETS = [
     './css/ds/tokens.css',
     './css/ds/base.css',
     './css/ds/components.css',
+    './css/ds/screens.css',
     // CSS Base (legacy until Phase D/E cleanup)
     './css/base/tokens.css',
     './css/base/reset.css',

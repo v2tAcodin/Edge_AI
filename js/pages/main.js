@@ -2,6 +2,7 @@
 // PROJECT THAI — MAIN ENTRY POINT (index.html)
 // Living Portfolio & 3D Interactive Showcase HUD
 // ==========================================
+import "../core/icons.js";
 import { showToast } from "../core/utils.js";
 import { initTheme, toggleTheme } from "../core/theme.js";
 import { initPwa } from "../core/pwa.js";
@@ -66,9 +67,21 @@ function ensureThreeAndInitTree() {
 }
 
 export function switchTab(tabId) {
+    const normalized = (tabId === "galaxy" || tabId === "tree3d")
+        ? "tree3d"
+        : (tabId === "projects" || tabId === "grid")
+        ? "grid"
+        : tabId;
+
     document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.remove("active");
+        b.classList.remove("active", "is-active");
         b.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".cm-bottom-nav-item[data-mobile-tab]").forEach((b) => {
+        const isCurrent = b.getAttribute("data-mobile-tab") === normalized;
+        b.classList.toggle("is-active", isCurrent);
+        b.classList.toggle("active", isCurrent);
+        b.setAttribute("aria-selected", String(isCurrent));
     });
     document.querySelectorAll("#view-tree3d, #view-galaxy, #view-grid, #view-profile, #view-projects").forEach((v) => {
         if (v) {
@@ -85,10 +98,10 @@ export function switchTab(tabId) {
         el.classList.add("view-enter");
     }
 
-    if (tabId === "tree3d" || tabId === "galaxy") {
+    if (normalized === "tree3d") {
         const tabEl = document.getElementById("tab-tree3d");
         if (tabEl) {
-            tabEl.classList.add("active");
+            tabEl.classList.add("active", "is-active");
             tabEl.setAttribute("aria-selected", "true");
         }
         showView("view-tree3d");
@@ -97,10 +110,10 @@ export function switchTab(tabId) {
             window.PortfolioController.activeView = "tree3d";
         }
         ensureThreeAndInitTree();
-    } else if (tabId === "grid" || tabId === "projects") {
+    } else if (normalized === "grid") {
         const tabEl = document.getElementById("tab-grid");
         if (tabEl) {
-            tabEl.classList.add("active");
+            tabEl.classList.add("active", "is-active");
             tabEl.setAttribute("aria-selected", "true");
         }
         showView("view-grid");
@@ -112,10 +125,10 @@ export function switchTab(tabId) {
             window.PortfolioGrid.init();
             window.PortfolioGrid.render();
         }
-    } else if (tabId === "profile") {
+    } else if (normalized === "profile") {
         const tabEl = document.getElementById("tab-profile");
         if (tabEl) {
-            tabEl.classList.add("active");
+            tabEl.classList.add("active", "is-active");
             tabEl.setAttribute("aria-selected", "true");
         }
         showView("view-profile");
@@ -150,7 +163,7 @@ function initScrollProgress() {
 }
 
 function initTabKeyboardNav() {
-    const tablist = document.querySelector('.tab-nav[role="tablist"]');
+    const tablist = document.querySelector('[role="tablist"]');
     if (!tablist) return;
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     tablist.addEventListener("keydown", (e) => {
@@ -231,7 +244,7 @@ function initKeyboardShortcuts() {
                     grid: "Projects Grid",
                     profile: "Profile & CV",
                 };
-                showToast(`⌨️ Chuyển tab: ${names[tabMap[e.key]]}`);
+                showToast(`Chuyển tab: ${names[tabMap[e.key]]}`);
             }
         }
     });
