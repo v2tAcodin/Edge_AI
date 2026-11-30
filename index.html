@@ -11,6 +11,7 @@
     <meta name="theme-color" content="#070b14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json">
 
     <!-- Google Fonts -->
@@ -18,20 +19,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- PDF.js Engine for Client-side PDF Reading -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
     <!-- Modular Showcase CSS Stylesheets -->
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/dock.css">
-    <link rel="stylesheet" href="css/galaxy.css">
-    <link rel="stylesheet" href="css/projects.css">
-    <link rel="stylesheet" href="css/portfolio-hud.css?v=4.0.0">
-    <link rel="stylesheet" href="css/profile.css">
-    <link rel="stylesheet" href="css/portfolio-admin.css?v=4.0.0">
-    <link rel="stylesheet" href="css/quick-notes.css?v=4.0.0">
-    <link rel="stylesheet" href="css/audio.css">
-    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/layout.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/nav.css">
+    <link rel="stylesheet" href="css/components/modal-toast.css">
+    <link rel="stylesheet" href="css/components/forms.css">
+    <link rel="stylesheet" href="css/components/search.css">
+    <link rel="stylesheet" href="css/components/audio.css">
+    <link rel="stylesheet" href="css/components/quick-notes.css">
+    <link rel="stylesheet" href="css/pages/skill-tree.css">
+    <link rel="stylesheet" href="css/pages/projects-grid.css">
+    <link rel="stylesheet" href="css/pages/deep-dive-hud.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+    <link rel="stylesheet" href="css/pages/admin.css">
 </head>
 
 <body>
@@ -467,7 +470,7 @@
         <div class="dock-divider"></div>
 
         <!-- Theme Toggle -->
-        <button type="button" class="dock-item" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+        <button type="button" class="dock-item btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
             <span class="dock-icon">🌙</span>
             <span class="dock-label">Theme</span>
         </button>
@@ -510,26 +513,12 @@
     <!-- Toast Notification -->
     <div class="toast" id="toast-msg"></div>
 
-    <!-- Hidden input for JSON restore -->
-    <input type="file" id="restore-file-input" style="display: none;" accept=".json">
-
     <!-- Three.js 3D WebGL Engine & OrbitControls via High-Availability CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-    <!-- Modular Living Portfolio Scripts -->
-    <script src="js/portfolio-data.js?v=4.0.0" defer></script>
-    <script src="js/portfolio-controller.js?v=4.0.0" defer></script>
-    <script src="js/portfolio-grid.js?v=4.0.0" defer></script>
-    <script src="js/cyber-tree3d.js?v=4.0.0" defer></script>
-    <script src="js/serial-monitor.js?v=3.1.5" defer></script>
-    <script src="js/portfolio-hud.js?v=4.0.0" defer></script>
-    <script src="js/portfolio-admin.js?v=4.0.0" defer></script>
-    <script src="js/profile.js?v=4.0.0" defer></script>
-    <script src="js/quick-notes.js?v=4.0.0" defer></script>
-    <script src="js/audio.js?v=3.1.5" defer></script>
-    <script src="js/search.js?v=4.0.0" defer></script>
-    <script src="js/app.js?v=4.0.0" defer></script>
+    <!-- Living Portfolio ES Module Entry Point -->
+    <script type="module" src="js/pages/main.js"></script>
 </body>
 
 </html>

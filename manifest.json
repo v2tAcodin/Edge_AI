@@ -1,17 +1,17 @@
 {
-  "name": "Project Thai // Personal Mastery HUD",
+  "name": "Project Thai // Living Portfolio & 3D Showcase",
   "short_name": "ProjectThai",
-  "description": "Nền tảng rèn luyện & phát triển tự thân kỹ sư nhúng chuyên sâu & kiến trúc sư giải pháp TinyML / Edge AI ESP32-S3",
+  "description": "Living Portfolio & 3D Interactive Engineering Showcase của Kỹ sư Thai chuyên sâu về Embedded Systems, ESP32-S3, FreeRTOS và Edge AI / TinyML.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#06080e",
   "theme_color": "#00f0ff",
-  "categories": ["education", "developer", "productivity"],
+  "categories": ["developer", "productivity", "technology"],
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "assets/icons/icon.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
@@ -19,32 +19,32 @@
   ],
   "shortcuts": [
     {
-      "name": "Phòng Lab & Sim",
-      "short_name": "Lab",
-      "description": "Mô phỏng phần cứng ESP32-S3 & thanh ghi",
-      "url": "./index.html#simulator",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "96x96" }]
+      "name": "3D Skill Tree",
+      "short_name": "Skill Tree",
+      "description": "Không gian 3D Cybernetic Skill Tree & Project Constellation",
+      "url": "./index.html#tree3d",
+      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
     },
     {
-      "name": "Lộ Trình Học",
-      "short_name": "Lộ Trình",
-      "description": "Lộ trình 14 giai đoạn kỹ sư TinyML",
-      "url": "./index.html#learning",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "96x96" }]
+      "name": "Projects Grid",
+      "short_name": "Dự Án",
+      "description": "6 dự án thực chiến ESP32-S3 & Edge AI",
+      "url": "./index.html#grid",
+      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
     },
     {
-      "name": "Đấu Trường Code C",
-      "short_name": "Code C",
-      "description": "72 bài toán thuật toán nhúng & DSP",
-      "url": "./index.html#practice",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "96x96" }]
+      "name": "Hồ Sơ Kỹ Sư Thai (CV 3.0)",
+      "short_name": "CV 3.0",
+      "description": "Skills Radar Matrix và hồ sơ năng lực kỹ sư",
+      "url": "./index.html#profile",
+      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
     },
     {
-      "name": "Phỏng Vấn Tuyển Dụng",
-      "short_name": "Phỏng Vấn",
-      "description": "25+ câu hỏi phỏng vấn kỹ sư nhúng",
-      "url": "./index.html#interview",
-      "icons": [{ "src": "icons/icon.svg", "sizes": "96x96" }]
+      "name": "Sổ Ghi Chú Nhanh",
+      "short_name": "Ghi Chú",
+      "description": "Sổ ghi chú ngoại tuyến cá nhân",
+      "url": "./notes.html",
+      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
     }
   ]
 }

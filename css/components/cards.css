@@ -1,0 +1,94 @@
+/* ================================================= */
+/* PROJECT THAI — CARDS & BADGES                     */
+/* ================================================= */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    letter-spacing: -0.01em;
+}
+
+.card-title-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Badges */
+.badge {
+    font-size: 10.5px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.03em;
+}
+
+.badge-live {
+    background: var(--green-dim);
+    color: var(--green);
+    border-color: rgba(0, 255, 157, 0.25);
+}
+
+.badge-ai {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border-color: rgba(0, 240, 255, 0.25);
+}
+
+.badge-gold {
+    background: var(--amber-dim);
+    color: var(--amber);
+    border-color: rgba(255, 180, 0, 0.25);
+}
+
+.badge-danger {
+    background: var(--red-dim);
+    color: var(--red);
+    border-color: rgba(255, 51, 102, 0.25);
+}
+
+/* Light Theme */
+[data-theme="light"] .card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .card-title {
+    color: #1a202c;
+}
+
+[data-theme="light"] .badge {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.06);
+}

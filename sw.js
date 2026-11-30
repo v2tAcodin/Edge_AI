@@ -1,50 +1,71 @@
-// Version: 5.2.0 // Project Thai // Living Portfolio & Showcase HUD
+// Version: 6.0.0 // Project Thai // Living Portfolio & Showcase HUD
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v5.2.0';
+const CACHE_NAME = 'project-thai-showcase-v6.0.0';
 
 const PRECACHE_ASSETS = [
     './',
     './index.html',
-    './manifest.json',
-    './icons/icon.svg',
-    // CSS Modular Files
-    './css/base.css',
-    './css/dock.css',
-    './css/galaxy.css',
-    './css/projects.css',
-    './css/portfolio-hud.css',
-    './css/profile.css',
-    './css/portfolio-admin.css',
-    './css/quick-notes.css',
-    './css/audio.css',
-    './css/search.css',
     './notes.html',
-    // JS Modular Files
-    './js/portfolio-data.js',
-    './js/portfolio-controller.js',
-    './js/portfolio-grid.js',
-    './js/cyber-tree3d.js',
-    './js/serial-monitor.js',
-    './js/portfolio-hud.js',
-    './js/portfolio-admin.js',
-    './js/profile.js',
-    './js/quick-notes.js',
-    './js/audio.js',
-    './js/search.js',
-    './js/app.js',
-    // Three.js 3D WebGL Engine & OrbitControls
+    './manifest.json',
+    './assets/icons/icon.svg',
+    // CSS Base
+    './css/base/reset.css',
+    './css/base/layout.css',
+    // CSS Components
+    './css/components/buttons.css',
+    './css/components/cards.css',
+    './css/components/nav.css',
+    './css/components/modal-toast.css',
+    './css/components/forms.css',
+    './css/components/search.css',
+    './css/components/audio.css',
+    './css/components/quick-notes.css',
+    // CSS Pages
+    './css/pages/skill-tree.css',
+    './css/pages/projects-grid.css',
+    './css/pages/deep-dive-hud.css',
+    './css/pages/profile.css',
+    './css/pages/admin.css',
+    './css/pages/notes-page.css',
+    // JS Core & Data
+    './js/core/utils.js',
+    './js/core/theme.js',
+    './js/core/pwa.js',
+    './js/core/portfolio-controller.js',
+    './js/data/portfolio-data.js',
+    // JS Features
+    './js/features/cyber-tree3d.js',
+    './js/features/portfolio-grid.js',
+    './js/features/portfolio-hud.js',
+    './js/features/portfolio-admin.js',
+    './js/features/profile.js',
+    './js/features/quick-notes.js',
+    './js/features/audio.js',
+    './js/features/search.js',
+    // JS Page Entries
+    './js/pages/main.js',
+    './js/pages/notes.js'
+];
+
+// External CDN assets cached best-effort so offline/blocked CDNs never abort local precache
+const CDN_ASSETS = [
     'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
     'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'
 ];
 
-// --- Install Event: Pre-cache Core Assets ---
+// --- Install Event: Pre-cache Local Assets + Best-Effort CDN ---
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-                console.warn('[SW] Precache asset fetch failure:', err);
-            });
+        caches.open(CACHE_NAME).then(async (cache) => {
+            await cache.addAll(PRECACHE_ASSETS);
+            await Promise.allSettled(
+                CDN_ASSETS.map((url) =>
+                    cache.add(url).catch((err) => {
+                        console.warn('[SW] Optional CDN precache skipped:', url, err);
+                    })
+                )
+            );
         }).then(() => self.skipWaiting())
     );
 });
@@ -68,7 +89,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
 
-    // Chỉ cache GET requests
+    // Only cache GET requests
     if (request.method !== 'GET') return;
 
     const url = new URL(request.url);
@@ -85,7 +106,7 @@ self.addEventListener('fetch', (event) => {
                     return networkResponse;
                 })
                 .catch(async () => {
-                    const cachedResponse = await caches.match(request);
+                    const cachedResponse = await caches.match(request, { ignoreSearch: true });
                     if (cachedResponse) return cachedResponse;
                     return caches.match('./index.html');
                 })
@@ -93,7 +114,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 2. Code Assets (JS, CSS): Network first, fallback to Cache (đảm bảo code luôn mới nhất)
+    // 2. Code Assets (JS, CSS): Network first, fallback to Cache
     const isCodeAsset = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
     if (isCodeAsset) {
         event.respondWith(
@@ -105,14 +126,14 @@ self.addEventListener('fetch', (event) => {
                     }
                     return networkResponse;
                 })
-                .catch(() => caches.match(request))
+                .catch(() => caches.match(request, { ignoreSearch: true }))
         );
         return;
     }
 
-    // 3. Media & Static Assets (Fonts, Images, Audio, Icons): Cache First with Background Update (Stale-While-Revalidate)
+    // 3. Media & Static Assets (Fonts, Images, Audio, Icons): Stale-While-Revalidate
     event.respondWith(
-        caches.match(request).then((cachedResponse) => {
+        caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
             const fetchPromise = fetch(request)
                 .then((networkResponse) => {
                     if (networkResponse && networkResponse.status === 200) {

@@ -1,0 +1,65 @@
+/* ================================================= */
+/* PROJECT THAI — FORMS & CODE BLOCKS                */
+/* ================================================= */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-size: 11.5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    background: #03060c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan-dim);
+}
+
+/* Light Theme */
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group textarea,
+[data-theme="light"] .form-group select {
+    background: #f5f7fa;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .form-group input:focus,
+[data-theme="light"] .form-group textarea:focus,
+[data-theme="light"] .form-group select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(8, 145, 178, 0.15);
+}
+
+[data-theme="light"] code {
+    background: rgba(0, 0, 0, 0.05);
+    color: #0891b2;
+}
+
+[data-theme="light"] pre {
+    background: #1e293b;
+    color: #e2e8f0;
+}

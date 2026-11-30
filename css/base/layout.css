@@ -1,0 +1,161 @@
+/* ================================================= */
+/* PROJECT THAI — LAYOUT & HUD HEADER                */
+/* ================================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: rgba(10, 14, 24, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 14px 22px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hud-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(0, 255, 157, 0.05));
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 16px var(--cyan-dim);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-logo:hover {
+    transform: scale(1.05);
+}
+
+.brand-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-telemetry {
+    font-size: 10.5px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--cyan);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px var(--cyan);
+    animation: pulse 2.2s infinite ease-in-out;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.header-kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* Light Theme */
+[data-theme="light"] header {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] header::before {
+    background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+[data-theme="light"] .brand-name {
+    color: #1a202c;
+}
+
+[data-theme="light"] .hud-logo {
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.12), rgba(5, 150, 105, 0.06));
+    border-color: rgba(8, 145, 178, 0.3);
+    box-shadow: 0 0 12px rgba(8, 145, 178, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+
+    .brand-name {
+        font-size: 13px;
+    }
+
+    .hud-logo {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}

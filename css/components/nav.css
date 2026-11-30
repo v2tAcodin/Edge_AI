@@ -1,0 +1,235 @@
+/* ================================================= */
+/* PROJECT THAI — TAB NAV & RECRUITER QUICK DOCK     */
+/* ================================================= */
+.tab-nav {
+    display: flex;
+    background: rgba(10, 14, 24, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 22px;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+}
+
+.tab-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 125px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    user-select: none;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(0, 255, 157, 0.04));
+    color: var(--cyan);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.12);
+    font-weight: 700;
+}
+
+.tab-badge {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active .tab-badge {
+    background: rgba(0, 240, 255, 0.18);
+    color: var(--cyan);
+    border-color: rgba(0, 240, 255, 0.35);
+}
+
+.tab-badge-gold {
+    color: var(--amber);
+}
+
+.tab-btn.active .tab-badge-gold {
+    background: rgba(255, 180, 0, 0.18);
+    color: var(--amber);
+    border-color: rgba(255, 180, 0, 0.35);
+}
+
+/* Light Theme Tabs */
+[data-theme="light"] .tab-nav {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .tab-btn:hover {
+    color: #1a202c;
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .tab-btn.active {
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(5, 150, 105, 0.04));
+    color: var(--cyan);
+    border-color: rgba(8, 145, 178, 0.3);
+    box-shadow: 0 0 12px rgba(8, 145, 178, 0.08);
+}
+
+/* ================================================= */
+/* RECRUITER QUICK DOCK                              */
+/* ================================================= */
+.floating-toolkit-dock {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 850;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: rgba(10, 14, 24, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    border-radius: 40px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 240, 255, 0.16);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: calc(100vw - 32px);
+}
+
+.floating-toolkit-dock:hover {
+    border-color: rgba(0, 240, 255, 0.5);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.28);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.dock-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.dock-item:hover {
+    background: rgba(0, 240, 255, 0.14);
+    border-color: rgba(0, 240, 255, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 240, 255, 0.25);
+}
+
+.dock-item:active {
+    transform: translateY(0);
+}
+
+.dock-item .dock-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.dock-item .dock-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.dock-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 0 2px;
+}
+
+body {
+    padding-bottom: 90px !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .floating-toolkit-dock {
+        bottom: 12px;
+        padding: 5px 8px;
+        gap: 5px;
+        border-radius: 20px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dock-item {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .dock-item .dock-label {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .tab-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-radius: 0 0 14px 14px;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 6px 8px;
+    }
+
+    .tab-btn {
+        min-width: 90px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-btn {
+        min-width: 70px;
+        padding: 7px 8px;
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .tab-badge {
+        display: none;
+    }
+}

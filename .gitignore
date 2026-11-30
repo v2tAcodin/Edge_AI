@@ -1,0 +1,18 @@
+# Scratch & agent temporary artifacts
+.scratch/
+.claude/
+agent/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+node_modules/
