@@ -33,17 +33,16 @@ Then open `http://localhost:8080` (or `http://localhost:8080/notes.html`).
 ├── manifest.json                 # PWA Web App Manifest
 ├── sw.js                         # Service Worker (offline caching)
 ├── assets/
-│   └── icons/                    # App icons (SVG)
+│   ├── fonts/                    # Self-hosted Inter & JetBrains Mono variable WOFF2 fonts
+│   └── icons/                    # App icons (SVG, PNG 192 & 512)
 ├── css/
-│   ├── base/                     # Reset, variables, shared layout & header
-│   ├── components/               # Reusable UI (buttons, cards, nav, dock, modals, search, audio, notes)
-│   └── pages/                    # Page/view-specific styles (skill-tree, grid, deep-dive HUD, profile, admin, notes)
+│   └── ds/                       # Calm Minimal Design System (tokens, base, components, screens)
 ├── js/
-│   ├── core/                     # Shared utilities, theme, PWA registration, portfolio controller
+│   ├── core/                     # Shared utilities, SVG icon set, theme, PWA registration, controller
 │   ├── data/                     # Portfolio & skill tree dataset (portfolio-data.js)
 │   ├── features/                 # Feature modules (3D tree, grid, HUD, admin, profile, notes, audio, search)
 │   └── pages/                    # ES module page entry points (main.js, notes.js)
-├── docs/1
+├── docs/
 │   ├── adr/                      # Architecture Decision Records
 │   ├── agents/                   # Agent workflow docs referenced by AGENTS.md
 │   └── specs/                    # Feature specifications

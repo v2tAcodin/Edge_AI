@@ -1,7 +1,7 @@
-// Version: 7.1.0 // Project Thai // Calm Minimal Screens Rebuild
+// Version: 7.2.0 // Project Thai // Calm Minimal Polish & Legacy CSS Cleanup
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v7.1.0';
+const CACHE_NAME = 'project-thai-showcase-v7.2.0';
 
 const PRECACHE_ASSETS = [
     './',
@@ -21,26 +21,6 @@ const PRECACHE_ASSETS = [
     './css/ds/base.css',
     './css/ds/components.css',
     './css/ds/screens.css',
-    // CSS Base (legacy until Phase D/E cleanup)
-    './css/base/tokens.css',
-    './css/base/reset.css',
-    './css/base/layout.css',
-    // CSS Components
-    './css/components/buttons.css',
-    './css/components/cards.css',
-    './css/components/nav.css',
-    './css/components/modal-toast.css',
-    './css/components/forms.css',
-    './css/components/search.css',
-    './css/components/audio.css',
-    './css/components/quick-notes.css',
-    // CSS Pages
-    './css/pages/skill-tree.css',
-    './css/pages/projects-grid.css',
-    './css/pages/deep-dive-hud.css',
-    './css/pages/profile.css',
-    './css/pages/admin.css',
-    './css/pages/notes-page.css',
     // JS Core & Data
     './js/core/utils.js',
     './js/core/icons.js',

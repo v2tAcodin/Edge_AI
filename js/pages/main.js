@@ -81,7 +81,11 @@ export function switchTab(tabId) {
         const isCurrent = b.getAttribute("data-mobile-tab") === normalized;
         b.classList.toggle("is-active", isCurrent);
         b.classList.toggle("active", isCurrent);
-        b.setAttribute("aria-selected", String(isCurrent));
+        if (isCurrent) {
+            b.setAttribute("aria-current", "page");
+        } else {
+            b.removeAttribute("aria-current");
+        }
     });
     document.querySelectorAll("#view-tree3d, #view-galaxy, #view-grid, #view-profile, #view-projects").forEach((v) => {
         if (v) {
