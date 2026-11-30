@@ -1,7 +1,7 @@
-// Version: 6.3.0 // Project Thai // Living Portfolio & Showcase HUD
+// Version: 7.0.0 // Project Thai // Calm Minimal Design System
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v6.3.0';
+const CACHE_NAME = 'project-thai-showcase-v7.0.0';
 
 const PRECACHE_ASSETS = [
     './',
@@ -11,7 +11,16 @@ const PRECACHE_ASSETS = [
     './assets/icons/icon.svg',
     './assets/icons/icon-192.png',
     './assets/icons/icon-512.png',
-    // CSS Base
+    // Self-Hosted Offline Fonts (Inter + JetBrains Mono)
+    './assets/fonts/inter-latin.woff2',
+    './assets/fonts/inter-vietnamese.woff2',
+    './assets/fonts/jetbrains-mono-latin.woff2',
+    './assets/fonts/jetbrains-mono-vietnamese.woff2',
+    // Calm Minimal Design System
+    './css/ds/tokens.css',
+    './css/ds/base.css',
+    './css/ds/components.css',
+    // CSS Base (legacy until Phase D/E cleanup)
     './css/base/tokens.css',
     './css/base/reset.css',
     './css/base/layout.css',
@@ -33,6 +42,7 @@ const PRECACHE_ASSETS = [
     './css/pages/notes-page.css',
     // JS Core & Data
     './js/core/utils.js',
+    './js/core/icons.js',
     './js/core/theme.js',
     './js/core/pwa.js',
     './js/core/portfolio-controller.js',

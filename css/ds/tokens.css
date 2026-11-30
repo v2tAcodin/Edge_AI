@@ -1,0 +1,290 @@
+/* ========================================================================== */
+/* PROJECT THAI — CALM MINIMAL DESIGN SYSTEM TOKENS                           */
+/* Self-hosted offline fonts + Light (default) & Dark palette + full scales   */
+/* ========================================================================== */
+
+/* ── Self-Hosted Variable Fonts (Offline-First, font-display: swap) ── */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../../assets/fonts/inter-vietnamese.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../../assets/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../../assets/fonts/jetbrains-mono-vietnamese.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ── Calm Minimal: Light Palette (Default) & Structural Scales ── */
+:root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --bg-canvas: #fafafa;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f4f4f5;
+    --bg-elevated: #ffffff;
+    --bg-hover: #f4f4f5;
+    --bg-active: #e4e4e7;
+    --bg-glass: rgba(255, 255, 255, 0.86);
+    --bg-overlay: rgba(24, 24, 27, 0.42);
+    --bg-code: #121216;
+    --bg-code-bar: #1a1a20;
+
+    /* Borders (Hairline) */
+    --border-width: 1px;
+    --border-subtle: #e4e4e7;
+    --border-default: #d4d4d8;
+    --border-strong: #a1a1aa;
+
+    /* Text (WCAG AA >= 4.5:1 verified) */
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #65656e;
+    --text-code: #e4e4e7;
+    --text-code-muted: #a1a1aa;
+    --text-terminal: #4ade80;
+
+    /* Single Primary Accent — Calm Cobalt */
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-muted: #dbeafe;
+    --accent-border: #bfdbfe;
+    --on-accent: #ffffff;
+
+    /* Semantic Status Colors */
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --success-border: #bbf7d0;
+
+    --warning: #a16207;
+    --warning-soft: #fefce8;
+    --warning-border: #fef08a;
+
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --danger-border: #fecaca;
+
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+
+    /* Shadows (Minimal, Zero Glow) */
+    --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-md: 0 4px 12px rgba(24, 24, 27, 0.06), 0 1px 3px rgba(24, 24, 27, 0.04);
+    --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.1), 0 2px 6px rgba(24, 24, 27, 0.05);
+    --shadow-xl: 0 24px 56px rgba(24, 24, 27, 0.16);
+
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --text-2xs: 0.6875rem;  /* 11px */
+    --text-xs: 0.75rem;     /* 12px */
+    --text-sm: 0.875rem;    /* 14px */
+    --text-base: 0.9375rem; /* 15px */
+    --text-md: 1.0625rem;   /* 17px */
+    --text-lg: 1.25rem;     /* 20px */
+    --text-xl: 1.5rem;      /* 24px */
+    --text-2xl: 1.875rem;   /* 30px */
+    --text-3xl: 2.25rem;    /* 36px */
+
+    --leading-tight: 1.2;
+    --leading-snug: 1.38;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.75;
+
+    --tracking-tight: -0.025em;
+    --tracking-normal: -0.005em;
+    --tracking-wide: 0.04em;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Spacing Scale (4px rhythm) */
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+
+    /* Border Radius */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* Layout Metrics */
+    --topbar-height: 56px;
+    --bottom-nav-height: 60px;
+    --content-max-width: 1140px;
+
+    /* Motion */
+    --duration-fast: 120ms;
+    --duration-base: 180ms;
+    --duration-slow: 260ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: var(--duration-fast) var(--ease-standard);
+    --transition-base: var(--duration-base) var(--ease-standard);
+    --transition-slow: var(--duration-slow) var(--ease-out);
+
+    /* Z-Index Scale */
+    --z-base: 1;
+    --z-hud: 10;
+    --z-tooltip: 40;
+    --z-inspector: 50;
+    --z-sticky: 100;
+    --z-bottom-nav: 200;
+    --z-popover: 300;
+    --z-modal: 400;
+    --z-drawer-backdrop: 500;
+    --z-drawer: 510;
+    --z-search: 600;
+    --z-toast: 700;
+    --z-progress: 800;
+}
+
+/* ── Dark Mode via OS Preference ── */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --bg-canvas: #0b0b0d;
+        --bg-surface: #121216;
+        --bg-subtle: #1a1a20;
+        --bg-elevated: #1c1c23;
+        --bg-hover: #1e1e26;
+        --bg-active: #27272e;
+        --bg-glass: rgba(18, 18, 22, 0.86);
+        --bg-overlay: rgba(0, 0, 0, 0.65);
+        --bg-code: #09090b;
+        --bg-code-bar: #141419;
+
+        --border-subtle: #27272e;
+        --border-default: #33333d;
+        --border-strong: #52525e;
+
+        --text-primary: #f4f4f5;
+        --text-secondary: #a1a1aa;
+        --text-muted: #85858f;
+
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --accent-muted: rgba(96, 165, 250, 0.24);
+        --accent-border: rgba(96, 165, 250, 0.36);
+        --on-accent: #09090b;
+
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.12);
+        --success-border: rgba(74, 222, 128, 0.3);
+
+        --warning: #facc15;
+        --warning-soft: rgba(250, 204, 21, 0.12);
+        --warning-border: rgba(250, 204, 21, 0.3);
+
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
+        --danger-border: rgba(248, 113, 113, 0.3);
+
+        --purple: #c084fc;
+        --purple-soft: rgba(192, 132, 252, 0.12);
+        --purple-border: rgba(192, 132, 252, 0.3);
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+        --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+}
+
+/* ── Explicit Manual Dark Mode Toggle Override ── */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-canvas: #0b0b0d;
+    --bg-surface: #121216;
+    --bg-subtle: #1a1a20;
+    --bg-elevated: #1c1c23;
+    --bg-hover: #1e1e26;
+    --bg-active: #27272e;
+    --bg-glass: rgba(18, 18, 22, 0.86);
+    --bg-overlay: rgba(0, 0, 0, 0.65);
+    --bg-code: #09090b;
+    --bg-code-bar: #141419;
+
+    --border-subtle: #27272e;
+    --border-default: #33333d;
+    --border-strong: #52525e;
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #85858f;
+
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-muted: rgba(96, 165, 250, 0.24);
+    --accent-border: rgba(96, 165, 250, 0.36);
+    --on-accent: #09090b;
+
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.12);
+    --success-border: rgba(74, 222, 128, 0.3);
+
+    --warning: #facc15;
+    --warning-soft: rgba(250, 204, 21, 0.12);
+    --warning-border: rgba(250, 204, 21, 0.3);
+
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.12);
+    --danger-border: rgba(248, 113, 113, 0.3);
+
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.12);
+    --purple-border: rgba(192, 132, 252, 0.3);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+}

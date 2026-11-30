@@ -43,7 +43,7 @@ Then open `http://localhost:8080` (or `http://localhost:8080/notes.html`).
 │   ├── data/                     # Portfolio & skill tree dataset (portfolio-data.js)
 │   ├── features/                 # Feature modules (3D tree, grid, HUD, admin, profile, notes, audio, search)
 │   └── pages/                    # ES module page entry points (main.js, notes.js)
-├── docs/
+├── docs/1
 │   ├── adr/                      # Architecture Decision Records
 │   ├── agents/                   # Agent workflow docs referenced by AGENTS.md
 │   └── specs/                    # Feature specifications
