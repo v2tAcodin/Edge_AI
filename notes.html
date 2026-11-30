@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/layout.css">
     <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/nav.css">
     <link rel="stylesheet" href="css/components/modal-toast.css">
     <link rel="stylesheet" href="css/components/forms.css">
     <link rel="stylesheet" href="css/components/quick-notes.css">
@@ -52,6 +54,26 @@
                 </a>
             </div>
         </header>
+
+        <!-- Shared Navigation Bar (consistent with index.html) -->
+        <nav class="tab-nav">
+            <a href="index.html#tree3d" class="tab-btn">
+                <span>🌌 3D Skill Tree</span>
+                <span class="tab-badge tab-badge--accent">Universe</span>
+            </a>
+            <a href="index.html#grid" class="tab-btn">
+                <span>🏆 Projects Grid</span>
+                <span class="tab-badge tab-badge-gold">6 Dự Án</span>
+            </a>
+            <a href="index.html#profile" class="tab-btn">
+                <span>👤 Kỹ Sư Thai</span>
+                <span class="tab-badge tab-badge--success">CV 3.0</span>
+            </a>
+            <a href="notes.html" class="tab-btn active">
+                <span>📝 Sổ Ghi Chú</span>
+                <span class="tab-badge">Offline</span>
+            </a>
+        </nav>
 
         <!-- Hidden input for JSON import -->
         <input type="file" id="qn-file-import" hidden accept=".json" onchange="QuickNotes.handleFileImport(event)">
@@ -108,11 +130,11 @@
 
                             <div class="qn-compose-footer">
                                 <div class="qn-category-selector">
-                                    <span class="qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">📌 Chung</span>
-                                    <span class="qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">⚡ Cần nhớ gấp</span>
-                                    <span class="qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">📋 Việc cần làm</span>
-                                    <span class="qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">💡 Ý tưởng</span>
-                                    <span class="qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">💻 Lệnh / Code</span>
+                                    <button type="button" class="qn-cat-pill selected" data-cat="general" onclick="QuickNotes.selectCategory('general')">📌 Chung</button>
+                                    <button type="button" class="qn-cat-pill" data-cat="urgent" onclick="QuickNotes.selectCategory('urgent')">⚡ Cần nhớ gấp</button>
+                                    <button type="button" class="qn-cat-pill" data-cat="todo" onclick="QuickNotes.selectCategory('todo')">📋 Việc cần làm</button>
+                                    <button type="button" class="qn-cat-pill" data-cat="idea" onclick="QuickNotes.selectCategory('idea')">💡 Ý tưởng</button>
+                                    <button type="button" class="qn-cat-pill" data-cat="code" onclick="QuickNotes.selectCategory('code')">💻 Lệnh / Code</button>
                                 </div>
                                 <div class="qn-compose-actions">
                                     <button type="button" class="qn-pin-toggle" id="qn-new-pin-btn" onclick="QuickNotes.toggleNewPin()">

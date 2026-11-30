@@ -16,7 +16,7 @@
     pointer-events: none;
     transition: opacity var(--transition-base), transform var(--transition-base);
     transform: scale(0.98);
-    padding: var(--space-5);
+    padding: var(--space-2);
 }
 
 .deepdive-hud-overlay.active {
@@ -28,11 +28,11 @@
 .deepdive-hud-modal {
     width: 100%;
     max-width: 1120px;
-    height: 88vh;
+    height: 94vh;
     max-height: 860px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xl);
     display: flex;
     flex-direction: column;
@@ -43,13 +43,32 @@
 /* Modal Header */
 .hud-modal-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--space-5) var(--space-6);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-4);
     background: var(--bg-surface-subtle);
     border-bottom: 1px solid var(--border-subtle);
     flex-shrink: 0;
-    gap: var(--space-4);
+    gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .deepdive-hud-overlay {
+        padding: var(--space-5);
+    }
+
+    .deepdive-hud-modal {
+        height: 88vh;
+        border-radius: var(--radius-xl);
+    }
+
+    .hud-modal-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-5) var(--space-6);
+        gap: var(--space-4);
+    }
 }
 
 .hud-modal-header-left {
@@ -202,16 +221,17 @@
     line-height: var(--leading-relaxed);
 }
 
-/* Architecture Tab Layout */
+/* Architecture Tab Layout (Mobile-first 1 col -> Desktop 2:1) */
 .pane-arch {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
 }
 
-@media (max-width: 900px) {
+@media (min-width: 900px) {
     .pane-arch {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: var(--space-5);
     }
 }
 

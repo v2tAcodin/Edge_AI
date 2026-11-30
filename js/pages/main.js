@@ -194,6 +194,7 @@ function boot() {
     }
 
     handleInitialHashRoute();
+    window.addEventListener("hashchange", handleInitialHashRoute);
 }
 
 // Expose switchTab globally for HTML onclick handlers

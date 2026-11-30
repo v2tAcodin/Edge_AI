@@ -56,7 +56,7 @@
             this.defaultCamPos = { x: 0, y: 40, z: 140 };
             this.defaultLookAt = { x: 0, y: 30, z: 0 };
 
-            this.autoOrbit = true;
+            this.autoOrbit = !(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
             this.autoOrbitSpeed = 0.002;
             this.initialized = false;
             this.is2DFallback = false;

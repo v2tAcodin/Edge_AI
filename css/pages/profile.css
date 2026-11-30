@@ -20,28 +20,51 @@
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: var(--space-6);
+    padding: var(--space-4);
     position: relative;
     box-shadow: var(--shadow-sm);
 }
 
 .profile-hero-grid {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
     align-items: center;
+    text-align: center;
 }
 
 .profile-hero-actions {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
+    .profile-hero {
+        padding: var(--space-6);
+    }
+
     .profile-hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
+        grid-template-columns: auto minmax(0, 1fr);
+        text-align: left;
+        gap: var(--space-5);
+    }
+
+    .profile-hero-actions {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .profile-hero-grid {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .profile-hero-actions {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
     }
 }
 
@@ -80,14 +103,15 @@
     color: var(--text-primary);
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
     flex-wrap: wrap;
     font-family: var(--font-mono);
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
     .profile-info h2 {
-        justify-content: center;
+        justify-content: flex-start;
     }
 }
 
@@ -179,17 +203,18 @@
     line-height: var(--leading-normal);
 }
 
-/* Skills Radar Matrix */
+/* Skills Radar Matrix (Mobile-first 1 col -> Desktop side-by-side) */
 .radar-wrapper {
     display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
     align-items: center;
 }
 
-@media (max-width: 860px) {
+@media (min-width: 900px) {
     .radar-wrapper {
-        grid-template-columns: 1fr;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: var(--space-6);
     }
 }
 

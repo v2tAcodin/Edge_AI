@@ -1,14 +1,15 @@
 /* ========================================================================== */
-/* PROJECT THAI — LO-FI AUDIO ENGINE PANEL & FAB                              */
+/* PROJECT THAI — LO-FI AUDIO ENGINE PANEL & FAB (MOBILE-FIRST)               */
+/* Positioned cleanly above the Recruiter Quick Dock on mobile viewports      */
 /* ========================================================================== */
 
 .audio-fab {
     position: fixed;
-    bottom: var(--space-6);
-    right: var(--space-6);
+    bottom: 66px;
+    right: var(--space-3);
     z-index: var(--z-fab);
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-full);
     border: 1px solid var(--border-default);
     background: var(--bg-glass);
@@ -18,9 +19,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     box-shadow: var(--shadow-md);
-    transition: all var(--transition-base);
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
     overflow: hidden;
 }
 
@@ -28,6 +29,10 @@
     transform: scale(1.06);
     border-color: var(--accent-border);
     box-shadow: var(--shadow-lg), var(--shadow-accent);
+}
+
+.audio-fab:active {
+    transform: scale(0.96);
 }
 
 .audio-fab.active {
@@ -61,14 +66,15 @@
     70%, 100% { transform: scale(1.45); opacity: 0; }
 }
 
-/* Control Panel */
+/* Control Panel (Mobile-first full-width sheet above FAB) */
 .audio-panel {
     position: fixed;
-    bottom: 86px;
-    right: var(--space-6);
+    bottom: 120px;
+    right: var(--space-3);
+    left: var(--space-3);
     z-index: var(--z-panel);
-    width: 320px;
-    max-height: 70vh;
+    width: auto;
+    max-height: 60vh;
     overflow-y: auto;
     border-radius: var(--radius-xl);
     border: 1px solid var(--border-default);
@@ -79,7 +85,7 @@
     opacity: 0;
     visibility: hidden;
     transform: translateY(16px) scale(0.96);
-    transition: all var(--transition-base);
+    transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
     pointer-events: none;
 }
 
@@ -88,6 +94,29 @@
     visibility: visible;
     transform: translateY(0) scale(1);
     pointer-events: all;
+}
+
+@media (min-width: 768px) {
+    .audio-panel {
+        left: auto;
+        width: 320px;
+        max-height: 70vh;
+    }
+}
+
+@media (min-width: 1024px) {
+    .audio-fab {
+        bottom: var(--space-6);
+        right: var(--space-6);
+        width: 52px;
+        height: 52px;
+        font-size: var(--text-xl);
+    }
+
+    .audio-panel {
+        bottom: 88px;
+        right: var(--space-6);
+    }
 }
 
 .audio-panel-header {
@@ -166,7 +195,8 @@
 .audio-btn {
     display: block;
     width: 100%;
-    padding: var(--space-3) var(--space-4);
+    min-height: 38px;
+    padding: var(--space-2) var(--space-4);
     margin-bottom: var(--space-3);
     border-radius: var(--radius-md);
     border: 1px solid var(--accent-border);
@@ -255,8 +285,8 @@
 }
 
 .audio-bpm-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: var(--radius-md);
     border: 1px solid var(--accent-border);
     background: var(--accent-soft);
@@ -287,7 +317,13 @@
 .audio-test-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-1);
+}
+
+@media (min-width: 768px) {
+    .audio-test-grid {
+        gap: var(--space-2);
+    }
 }
 
 .audio-test-btn {
@@ -332,26 +368,4 @@
     border-color: var(--success-border);
     color: var(--success);
     background: var(--success-soft);
-}
-
-@media (max-width: 480px) {
-    .audio-fab {
-        bottom: var(--space-4);
-        right: var(--space-4);
-        width: 46px;
-        height: 46px;
-        font-size: var(--text-lg);
-    }
-
-    .audio-panel {
-        bottom: 72px;
-        right: var(--space-3);
-        left: var(--space-3);
-        width: auto;
-        max-height: 60vh;
-    }
-
-    .audio-test-grid {
-        gap: var(--space-1);
-    }
 }

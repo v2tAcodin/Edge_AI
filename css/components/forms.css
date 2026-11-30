@@ -1,5 +1,5 @@
 /* ========================================================================== */
-/* PROJECT THAI — FORMS & CODE BLOCKS                                         */
+/* PROJECT THAI — FORMS, INPUTS & CODE BLOCKS                                 */
 /* ========================================================================== */
 
 .form-group {
@@ -21,6 +21,7 @@
 .form-group input,
 .form-group textarea,
 .form-group select {
+    min-height: 38px;
     background: var(--bg-surface-subtle);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
@@ -29,7 +30,13 @@
     font-family: inherit;
     font-size: var(--text-sm);
     outline: none;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border-color: var(--border-strong);
 }
 
 .form-group input:focus,
@@ -37,6 +44,7 @@
 .form-group select:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--bg-surface);
 }
 
 code {
