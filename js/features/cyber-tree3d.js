@@ -694,11 +694,11 @@
             // 2. Breadcrumb
             let breadcrumbHtml = `<span>🏛️ C/C++ Core</span>`;
             if (data.type === 'branch') {
-                breadcrumbHtml += ` <span>&gt;</span> <span style="color: #00f0ff;">${data.label || data.name}</span>`;
+                breadcrumbHtml += ` <span>&gt;</span> <span style="color: var(--accent);">${data.label || data.name}</span>`;
             } else if (data.type === 'project') {
                 const parentBranch = this.nodesMap[data.parent]?.data;
                 const branchName = parentBranch ? (parentBranch.label || parentBranch.name) : 'Nhánh Chuyên Sâu';
-                breadcrumbHtml += ` <span>&gt;</span> <span>${branchName}</span> <span>&gt;</span> <span style="color: #00ff88;">${data.label || data.name}</span>`;
+                breadcrumbHtml += ` <span>&gt;</span> <span>${branchName}</span> <span>&gt;</span> <span style="color: var(--success);">${data.label || data.name}</span>`;
             }
 
             // 3. Title & Summary
@@ -766,13 +766,13 @@
                         ${project.benchmarks?.latency ? `
                             <div class="inspector-bench-card">
                                 <span class="bench-label">LATENCY</span>
-                                <span class="bench-val" style="color: #00f0ff;">${project.benchmarks.latency}</span>
+                                <span class="bench-val" style="color: var(--accent);">${project.benchmarks.latency}</span>
                             </div>
                         ` : ''}
                         ${project.benchmarks?.sramFootprint ? `
                             <div class="inspector-bench-card">
                                 <span class="bench-label">SRAM</span>
-                                <span class="bench-val" style="color: #ffd700;">${project.benchmarks.sramFootprint}</span>
+                                <span class="bench-val" style="color: var(--warning);">${project.benchmarks.sramFootprint}</span>
                             </div>
                         ` : ''}
                     </div>
@@ -892,10 +892,10 @@
                 }).join(', ');
 
                 radarHtml = `
-                    <div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 8px;">
-                        <div style="width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(${gradStops}); border: 1px solid rgba(0, 240, 255, 0.45); box-shadow: 0 0 8px rgba(0,240,255,0.3); flex-shrink: 0;" title="Scientific Skill Radar Wheel"></div>
-                        <div style="font-size: 9px; color: #94a3b8; line-height: 1.2;">
-                            <span style="color: #00f0ff; font-weight: 700; letter-spacing: 0.5px;">SPECTRUM // ${skills.length}D</span><br/>
+                    <div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(${gradStops}); border: 1px solid var(--accent-border); flex-shrink: 0;" title="Scientific Skill Radar Wheel"></div>
+                        <div style="font-size: 9px; color: var(--text-secondary); line-height: 1.2;">
+                            <span style="color: var(--accent); font-weight: 700; letter-spacing: 0.5px;">SPECTRUM // ${skills.length}D</span><br/>
                             <span>Vector Matrix Analysis</span>
                         </div>
                     </div>
@@ -903,11 +903,11 @@
             }
 
             tt.innerHTML = `
-                <div style="font-weight: 700; color: #00f0ff; margin-bottom: 2px; font-size: 11px;">${data.label || data.name}</div>
-                <div style="font-size: 10px; color: #94a3b8; display: flex; align-items: center; gap: 4px;">
+                <div style="font-weight: 700; color: var(--accent); margin-bottom: 2px; font-size: 11px;">${data.label || data.name}</div>
+                <div style="font-size: 10px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px;">
                     <span>${badgeText}</span>
-                    <span style="color: #64748b;">•</span>
-                    <span style="color: #38bdf8;">Nhấp để thanh tra</span>
+                    <span style="color: var(--text-muted);">•</span>
+                    <span style="color: var(--accent);">Nhấp để thanh tra</span>
                 </div>
                 ${radarHtml}
             `;

@@ -35,7 +35,7 @@ export function applyTheme(theme, { persist = true } = {}) {
     // Update meta theme-color for mobile browsers
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-        meta.setAttribute("content", theme === "light" ? "#f0f2f7" : "#070b14");
+        meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#090d16");
     }
 }
 

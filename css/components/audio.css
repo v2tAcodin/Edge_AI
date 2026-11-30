@@ -1,62 +1,54 @@
-/* ================================================= */
-/* 🎵 AUDIO ENGINE — FLOATING CONTROL PANEL          */
-/* Premium Glassmorphism + Cyber Aesthetic            */
-/* ================================================= */
+/* ========================================================================== */
+/* PROJECT THAI — LO-FI AUDIO ENGINE PANEL & FAB                              */
+/* ========================================================================== */
 
-/* ── FAB (Floating Action Button) ── */
 .audio-fab {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9998;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(0, 240, 255, 0.35);
-    background: linear-gradient(135deg, rgba(10, 14, 23, 0.95), rgba(0, 240, 255, 0.08));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    bottom: var(--space-6);
+    right: var(--space-6);
+    z-index: var(--z-fab);
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-default);
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    box-shadow:
-        0 4px 20px rgba(0, 0, 0, 0.5),
-        0 0 15px rgba(0, 240, 255, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: var(--text-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
     overflow: hidden;
 }
 
 .audio-fab:hover {
-    transform: scale(1.1);
-    border-color: rgba(0, 240, 255, 0.6);
-    box-shadow:
-        0 6px 28px rgba(0, 0, 0, 0.5),
-        0 0 25px rgba(0, 240, 255, 0.3);
+    transform: scale(1.06);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-lg), var(--shadow-accent);
 }
 
 .audio-fab.active {
-    border-color: var(--cyan);
-    background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(10, 14, 23, 0.95));
+    border-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .audio-fab-icon {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-base);
     line-height: 1;
 }
 
-/* Pulsing ring when music is playing */
 .audio-fab-pulse {
     position: absolute;
     inset: -4px;
-    border-radius: 50%;
-    border: 2px solid rgba(0, 240, 255, 0.4);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--accent-border);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--transition-base);
 }
 
 .audio-fab-pulse.active {
@@ -65,46 +57,29 @@
 }
 
 @keyframes audio-pulse-ring {
-    0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    70% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
+    0% { transform: scale(1); opacity: 0.6; }
+    70%, 100% { transform: scale(1.45); opacity: 0; }
 }
 
-/* ── Control Panel ── */
+/* Control Panel */
 .audio-panel {
     position: fixed;
-    bottom: 90px;
-    right: 24px;
-    z-index: 9997;
+    bottom: 86px;
+    right: var(--space-6);
+    z-index: var(--z-panel);
     width: 320px;
     max-height: 70vh;
     overflow-y: auto;
-    border-radius: 16px;
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    background: linear-gradient(165deg,
-        rgba(10, 14, 23, 0.96) 0%,
-        rgba(6, 8, 14, 0.98) 100%);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    box-shadow:
-        0 12px 48px rgba(0, 0, 0, 0.6),
-        0 0 30px rgba(0, 240, 255, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-
-    /* Hidden by default */
+    box-shadow: var(--shadow-xl);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(20px) scale(0.95);
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(16px) scale(0.96);
+    transition: all var(--transition-base);
     pointer-events: none;
 }
 
@@ -115,59 +90,45 @@
     pointer-events: all;
 }
 
-/* Scrollbar */
-.audio-panel::-webkit-scrollbar {
-    width: 4px;
-}
-.audio-panel::-webkit-scrollbar-track {
-    background: transparent;
-}
-.audio-panel::-webkit-scrollbar-thumb {
-    background: rgba(0, 240, 255, 0.2);
-    border-radius: 4px;
-}
-
-/* ── Panel Header ── */
 .audio-panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 18px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: var(--space-4) var(--space-5) var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .audio-panel-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--cyan);
-    letter-spacing: 1.2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--accent);
+    letter-spacing: 0.08em;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-2);
 }
 
 .audio-status {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    gap: var(--space-2);
+    font-size: var(--text-2xs);
+    font-family: var(--font-mono);
     color: var(--text-muted);
-    letter-spacing: 0.8px;
+    letter-spacing: 0.06em;
 }
 
 .audio-status-dot {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
-    background: #475569;
-    transition: background 0.3s, box-shadow 0.3s;
+    border-radius: var(--radius-full);
+    background: var(--text-muted);
+    transition: background var(--transition-base);
 }
 
 .audio-status-dot.active {
-    background: var(--green);
-    box-shadow: 0 0 8px rgba(0, 255, 157, 0.6);
+    background: var(--success);
     animation: audio-dot-blink 1.5s ease-in-out infinite;
 }
 
@@ -176,81 +137,76 @@
     50% { opacity: 0.5; }
 }
 
-/* ── Panel Body ── */
 .audio-panel-body {
-    padding: 12px 16px 8px;
+    padding: var(--space-3) var(--space-4) var(--space-2);
 }
 
-/* ── Section ── */
 .audio-section {
-    margin-bottom: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .audio-section:last-child {
     border-bottom: none;
-    margin-bottom: 6px;
-    padding-bottom: 6px;
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-2);
 }
 
 .audio-section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     color: var(--text-muted);
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-3);
 }
 
-/* ── Buttons ── */
 .audio-btn {
     display: block;
     width: 100%;
-    padding: 10px 16px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    background: rgba(0, 240, 255, 0.06);
-    color: var(--text);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
     text-align: center;
 }
 
 .audio-btn:hover {
-    background: rgba(0, 240, 255, 0.12);
-    border-color: rgba(0, 240, 255, 0.4);
+    background: var(--accent-muted);
+    border-color: var(--accent);
     transform: translateY(-1px);
 }
 
 .audio-play-btn.playing {
-    background: rgba(0, 255, 157, 0.1);
-    border-color: rgba(0, 255, 157, 0.3);
-    color: var(--green);
+    background: var(--success-soft);
+    border-color: var(--success-border);
+    color: var(--success);
 }
 
 .audio-sfx-btn.off {
-    background: rgba(255, 51, 102, 0.06);
-    border-color: rgba(255, 51, 102, 0.2);
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
     color: var(--text-muted);
 }
 
-/* ── Slider ── */
 .audio-slider-group {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
 }
 
 .audio-slider-group label {
     display: block;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
 }
 
 .audio-slider {
@@ -258,8 +214,8 @@
     appearance: none;
     width: 100%;
     height: 6px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    background: var(--border-default);
     outline: none;
     cursor: pointer;
 }
@@ -269,282 +225,133 @@
     appearance: none;
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    background: var(--cyan);
-    border: 2px solid rgba(10, 14, 23, 0.8);
-    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    border: 2px solid var(--bg-surface);
+    box-shadow: var(--shadow-xs);
     cursor: pointer;
-    transition: transform 0.15s ease;
+    transition: transform var(--transition-fast);
 }
 
 .audio-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+    transform: scale(1.18);
 }
 
 .audio-slider::-moz-range-thumb {
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    background: var(--cyan);
-    border: 2px solid rgba(10, 14, 23, 0.8);
-    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    border: 2px solid var(--bg-surface);
     cursor: pointer;
 }
 
-/* ── BPM Control ── */
 .audio-bpm-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-top: 8px;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
 }
 
 .audio-bpm-btn {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    background: rgba(0, 240, 255, 0.06);
-    color: var(--cyan);
-    font-size: 16px;
-    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s ease;
+    transition: all var(--transition-fast);
 }
 
 .audio-bpm-btn:hover {
-    background: rgba(0, 240, 255, 0.15);
-    border-color: rgba(0, 240, 255, 0.4);
+    background: var(--accent-muted);
+    border-color: var(--accent);
 }
 
 .audio-bpm-display {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    min-width: 70px;
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    min-width: 72px;
     text-align: center;
 }
 
-/* ── Test SFX Grid ── */
 .audio-test-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: var(--space-2);
 }
 
 .audio-test-btn {
-    padding: 7px 4px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
+    padding: 7px var(--space-1);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all var(--transition-fast);
     text-align: center;
 }
 
 .audio-test-btn:hover {
-    background: rgba(0, 240, 255, 0.08);
-    border-color: rgba(0, 240, 255, 0.25);
-    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text-primary);
     transform: translateY(-1px);
 }
 
 .audio-test-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
-/* ── Panel Footer ── */
 .audio-panel-footer {
-    padding: 10px 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border-subtle);
     text-align: center;
 }
 
 .audio-panel-footer span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: var(--text-dim);
-    letter-spacing: 0.8px;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
 }
 
-/* ══════════════════════════════════════════ */
-/* 🌞 LIGHT THEME OVERRIDES                  */
-/* ══════════════════════════════════════════ */
-[data-theme="light"] .audio-fab {
-    border-color: rgba(59, 130, 246, 0.35);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(59, 130, 246, 0.08));
-    box-shadow:
-        0 4px 20px rgba(0, 0, 0, 0.1),
-        0 0 15px rgba(59, 130, 246, 0.1);
+.btn-audio-header.playing {
+    border-color: var(--success-border);
+    color: var(--success);
+    background: var(--success-soft);
 }
 
-[data-theme="light"] .audio-fab:hover {
-    border-color: rgba(59, 130, 246, 0.6);
-    box-shadow:
-        0 6px 28px rgba(0, 0, 0, 0.12),
-        0 0 25px rgba(59, 130, 246, 0.2);
-}
-
-[data-theme="light"] .audio-fab.active {
-    border-color: #3b82f6;
-}
-
-[data-theme="light"] .audio-fab-pulse.active {
-    border-color: rgba(59, 130, 246, 0.4);
-}
-
-[data-theme="light"] .audio-panel {
-    border-color: rgba(59, 130, 246, 0.15);
-    background: linear-gradient(165deg,
-        rgba(255, 255, 255, 0.97) 0%,
-        rgba(240, 242, 247, 0.98) 100%);
-    box-shadow:
-        0 12px 48px rgba(0, 0, 0, 0.12),
-        0 0 30px rgba(59, 130, 246, 0.05);
-}
-
-[data-theme="light"] .audio-panel-header {
-    border-bottom-color: rgba(0, 0, 0, 0.06);
-}
-
-[data-theme="light"] .audio-panel-title {
-    color: #3b82f6;
-}
-
-[data-theme="light"] .audio-section {
-    border-bottom-color: rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .audio-btn {
-    border-color: rgba(59, 130, 246, 0.2);
-    background: rgba(59, 130, 246, 0.06);
-    color: #1e293b;
-}
-
-[data-theme="light"] .audio-btn:hover {
-    background: rgba(59, 130, 246, 0.12);
-    border-color: rgba(59, 130, 246, 0.35);
-}
-
-[data-theme="light"] .audio-play-btn.playing {
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.3);
-    color: #059669;
-}
-
-[data-theme="light"] .audio-slider {
-    background: rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="light"] .audio-slider::-webkit-slider-thumb {
-    background: #3b82f6;
-    border-color: white;
-}
-
-[data-theme="light"] .audio-slider::-moz-range-thumb {
-    background: #3b82f6;
-    border-color: white;
-}
-
-[data-theme="light"] .audio-bpm-btn {
-    border-color: rgba(59, 130, 246, 0.2);
-    background: rgba(59, 130, 246, 0.06);
-    color: #3b82f6;
-}
-
-[data-theme="light"] .audio-test-btn {
-    border-color: rgba(0, 0, 0, 0.08);
-    background: rgba(0, 0, 0, 0.02);
-    color: #64748b;
-}
-
-[data-theme="light"] .audio-test-btn:hover {
-    background: rgba(59, 130, 246, 0.08);
-    border-color: rgba(59, 130, 246, 0.2);
-    color: #1e293b;
-}
-
-[data-theme="light"] .audio-panel-footer {
-    border-top-color: rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .audio-status-dot.active {
-    background: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
-}
-
-/* ══════════════════════════════════════════ */
-/* 📱 RESPONSIVE                              */
-/* ══════════════════════════════════════════ */
 @media (max-width: 480px) {
     .audio-fab {
-        bottom: 16px;
-        right: 16px;
-        width: 48px;
-        height: 48px;
-        font-size: 20px;
+        bottom: var(--space-4);
+        right: var(--space-4);
+        width: 46px;
+        height: 46px;
+        font-size: var(--text-lg);
     }
 
     .audio-panel {
-        bottom: 74px;
-        right: 12px;
-        left: 12px;
+        bottom: 72px;
+        right: var(--space-3);
+        left: var(--space-3);
         width: auto;
         max-height: 60vh;
     }
 
     .audio-test-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
-    }
-
-    .audio-test-btn {
-        padding: 6px 3px;
-        font-size: 9px;
+        gap: var(--space-1);
     }
 }
-
-/* ══════════════════════════════════════════ */
-/* 🎧 HEADER & AUTH BUTTON STYLES             */
-/* ══════════════════════════════════════════ */
-.btn-audio-header {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    transition: all 0.25s ease;
-}
-
-.btn-audio-header.playing {
-    border-color: var(--green) !important;
-    color: var(--green) !important;
-    background: rgba(0, 255, 157, 0.12) !important;
-    box-shadow: 0 0 14px rgba(0, 255, 157, 0.35) !important;
-    animation: audio-header-pulse 2s ease-in-out infinite;
-}
-
-@keyframes audio-header-pulse {
-    0%, 100% {
-        box-shadow: 0 0 8px rgba(0, 255, 157, 0.3);
-    }
-    50% {
-        box-shadow: 0 0 18px rgba(0, 255, 157, 0.65);
-    }
-}
-
-.btn-audio-auth.active {
-    border-color: var(--green) !important;
-    color: var(--green) !important;
-    background: rgba(0, 255, 157, 0.15) !important;
-    box-shadow: 0 0 12px rgba(0, 255, 157, 0.4) !important;
-}
-

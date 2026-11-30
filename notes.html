@@ -6,18 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sổ Ghi Chú // Project Thai - Edge AI &amp; Personal Mastery</title>
 
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#090d16">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Modular CSS -->
+    <!-- Design System & Modular CSS -->
+    <link rel="stylesheet" href="css/base/tokens.css">
     <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/layout.css">
     <link rel="stylesheet" href="css/components/buttons.css">
@@ -47,6 +43,9 @@
                 </button>
                 <button type="button" class="btn btn-secondary" onclick="QuickNotes.triggerImportJson()" title="Nhập file JSON">
                     📤 Nhập File
+                </button>
+                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+                    🌙
                 </button>
                 <a href="index.html" class="btn-hud-return" title="Quay lại giao diện chính Project Thai">
                     ⚡ Về Project Thai HUD ↗

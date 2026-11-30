@@ -1,7 +1,7 @@
-// Version: 6.0.0 // Project Thai // Living Portfolio & Showcase HUD
+// Version: 6.1.0 // Project Thai // Living Portfolio & Showcase HUD
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v6.0.0';
+const CACHE_NAME = 'project-thai-showcase-v6.1.0';
 
 const PRECACHE_ASSETS = [
     './',
@@ -10,6 +10,7 @@ const PRECACHE_ASSETS = [
     './manifest.json',
     './assets/icons/icon.svg',
     // CSS Base
+    './css/base/tokens.css',
     './css/base/reset.css',
     './css/base/layout.css',
     // CSS Components

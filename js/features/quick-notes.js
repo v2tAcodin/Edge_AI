@@ -525,7 +525,7 @@
                         <div class="qn-card-meta">
                             <span class="qn-badge-tag ${catInfo.class}">${catInfo.text}</span>
                             <span class="qn-card-date">${dateStr}</span>
-                            ${note.pinned ? '<span style="color: #fbbf24; font-size: 11px;" title="Ghi chú được ghim">★ Ghim</span>' : ''}
+                            ${note.pinned ? '<span style="color: var(--warning); font-size: 11px;" title="Ghi chú được ghim">★ Ghim</span>' : ''}
                         </div>
                         <div class="qn-card-btns">
                             <button type="button" class="qn-card-btn pin-btn ${note.pinned ? 'active' : ''}" onclick="QuickNotes.togglePin('${note.id}')" title="${note.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}">

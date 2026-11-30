@@ -26,7 +26,7 @@
         const statusEl = document.getElementById("hero-badge-status");
         if (statusEl) {
             const statusText = eng.status || eng.statusBadge || 'Open for Engineering Challenges';
-            statusEl.innerHTML = `<span class="status-pulse-dot" style="background: #00ff88;"></span> ${statusText}`;
+            statusEl.innerHTML = `<span class="status-pulse-dot status-pulse-dot--success"></span> ${statusText}`;
         }
 
         const avatarEl = document.getElementById("profile-avatar-icon");
@@ -120,7 +120,7 @@ ${projectsText}
         if (!container) return;
 
         if (!Array.isArray(radarData) || radarData.length === 0) {
-            container.innerHTML = '<div style="color: #64748b; text-align: center; padding: 20px;">Đang tải dữ liệu radar...</div>';
+            container.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 20px;">Đang tải dữ liệu radar...</div>';
             return;
         }
 

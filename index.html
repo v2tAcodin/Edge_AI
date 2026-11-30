@@ -8,18 +8,14 @@
     <meta name="description" content="Living Portfolio & 3D Interactive Engineering Showcase của Kỹ sư Thai chuyên sâu về Embedded Systems, ESP32-S3, FreeRTOS và Edge AI / TinyML.">
 
     <!-- PWA & Mobile Meta Tags -->
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#090d16">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Modular Showcase CSS Stylesheets -->
+    <!-- Design System & Modular CSS -->
+    <link rel="stylesheet" href="css/base/tokens.css">
     <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/layout.css">
     <link rel="stylesheet" href="css/components/buttons.css">
@@ -102,7 +98,7 @@
         <nav class="tab-nav">
             <button class="tab-btn active" id="tab-tree3d" onclick="switchTab('tree3d')">
                 <span>🌌 3D Skill Tree</span>
-                <span class="tab-badge" style="background: rgba(0, 240, 255, 0.2); color: #00f0ff;">Universe</span>
+                <span class="tab-badge tab-badge--accent">Universe</span>
             </button>
             <button class="tab-btn" id="tab-grid" onclick="switchTab('grid')">
                 <span>🏆 Projects Grid</span>
@@ -110,7 +106,7 @@
             </button>
             <button class="tab-btn" id="tab-profile" onclick="switchTab('profile')">
                 <span>👤 Kỹ Sư Thai</span>
-                <span class="tab-badge" style="background: rgba(0, 255, 136, 0.2); color: #00ff88;">CV 3.0</span>
+                <span class="tab-badge tab-badge--success">CV 3.0</span>
             </button>
         </nav>
 
@@ -140,7 +136,7 @@
                             </button>
                         </div>
 
-                        <div style="display: flex; gap: 8px;">
+                        <div class="galaxy-hud-actions">
                             <button type="button" class="galaxy-hud-btn" id="btn-toggle-orbit" onclick="cyberTree3D.toggleAutoOrbit()">
                                 🌀 Auto-Orbit: ON
                             </button>
@@ -163,7 +159,7 @@
 
                     <!-- 2D Fallback Container -->
                     <div class="galaxy-2d-fallback" id="galaxy-2d-fallback">
-                        <div style="margin-bottom: 16px; color: var(--cyan); font-weight: bold;">
+                        <div class="galaxy-2d-title">
                             🗺️ BẢN ĐỒ CHÒM SAO KỸ NĂNG 2D (CHẾ ĐỘ TỐC ĐỘ CAO)
                         </div>
                         <div class="galaxy-2d-grid" id="galaxy-2d-grid"></div>
@@ -173,8 +169,8 @@
                     <div class="galaxy-hud-bottom">
                         <div class="galaxy-telemetry-card">
                             <span class="galaxy-telemetry-title">⚡ TELEMETRY MẠNG LƯỚI SKILL TREE</span>
-                            <div>Làm Chủ: <strong id="telem-galaxy-count" style="color: #34d399;">6 / 6 Đồ Án</strong> (<span id="telem-galaxy-pct" style="color: #38bdf8;">100%</span>)</div>
-                            <div style="font-size: 10px; color: #64748b;">Render Engine: Three.js WebGL • 60 FPS • Particle Streams</div>
+                            <div>Làm Chủ: <strong id="telem-galaxy-count" class="galaxy-telemetry-count">6 / 6 Đồ Án</strong> (<span id="telem-galaxy-pct" class="galaxy-telemetry-pct">100%</span>)</div>
+                            <div class="galaxy-telemetry-meta">Render Engine: Three.js WebGL • 60 FPS • Particle Streams</div>
                         </div>
 
                         <div class="galaxy-instructions-card">
@@ -216,11 +212,11 @@
                                 <div class="pstat-lbl">Dự Án Trưng Bày</div>
                             </div>
                             <div class="pstat-card">
-                                <div class="pstat-val" id="projects-stat-xp" style="color: var(--gold);">ESP-IDF</div>
+                                <div class="pstat-val pstat-val--warning" id="projects-stat-xp">ESP-IDF</div>
                                 <div class="pstat-lbl">Framework Chuẩn</div>
                             </div>
                             <div class="pstat-card">
-                                <div class="pstat-val" style="color: var(--accent);">ESP32-S3</div>
+                                <div class="pstat-val pstat-val--success">ESP32-S3</div>
                                 <div class="pstat-lbl">Xtensa PIE SIMD</div>
                             </div>
                         </div>
@@ -279,7 +275,7 @@
                             <h2>
                                 <span id="hero-name-display">Kỹ Sư Thai</span>
                                 <span class="badge badge-ai" id="hero-badge-status">
-                                    <span class="status-pulse-dot" style="background: #00ff88;"></span> Open for Engineering Challenges
+                                    <span class="status-pulse-dot status-pulse-dot--success"></span> Open for Engineering Challenges
                                 </span>
                             </h2>
                             <div class="profile-role" id="hero-role-display">
@@ -289,10 +285,10 @@
                                 Nghiên cứu và triển khai các hệ thống nhúng thông minh, tối ưu hóa suy luận mô hình Deep Learning trực tiếp trên vi điều khiển ESP32-S3 với tập lệnh SIMD, RTOS đa nhiệm và lượng tử hóa INT8.
                             </p>
                             <div class="connect-chips-row" id="profile-connect-links">
-                                <!-- Rendered dynamically by js/profile.js -->
+                                <!-- Rendered dynamically by js/features/profile.js -->
                             </div>
                         </div>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="profile-hero-actions">
                             <button type="button" class="btn btn-accent" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ sư chuẩn tuyển dụng">
                                 📄 Tải CV Bản Đẹp (PDF)
                             </button>
@@ -311,11 +307,11 @@
 
                 <!-- Core Engineering Principles -->
                 <div>
-                    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #f8fafc;">
+                    <h3 class="profile-section-heading">
                         🛡️ NGUYÊN TẮC THIẾT KẾ HỆ THỐNG CỦA KỸ SƯ THAI
                     </h3>
                     <div class="principles-grid" id="profile-principles-container">
-                        <!-- Rendered by js/profile.js -->
+                        <!-- Rendered by js/features/profile.js -->
                     </div>
                 </div>
 
@@ -323,12 +319,12 @@
                 <div class="card">
                     <div class="card-title">
                         <span class="card-title-text">📊 MA TRẬN NĂNG LỰC CỐT LÕI (SKILLS RADAR MATRIX - 4 TRỤC CHUYÊN SÂU)</span>
-                        <span style="font-size: 12px; color: #00f0ff; font-weight: 600;">
+                        <span class="card-title-meta card-title-meta--accent">
                             4 Trụ Cột: Firmware • Edge AI • Hardware • SIMD Optimization
                         </span>
                     </div>
                     <div id="skills-radar-container">
-                        <!-- Rendered dynamically by js/profile.js via SVG -->
+                        <!-- Rendered dynamically by js/features/profile.js via SVG -->
                     </div>
                 </div>
 
@@ -336,12 +332,12 @@
                 <div class="card">
                     <div class="card-title">
                         <span class="card-title-text">🏆 TỔNG QUAN 6 ĐỒ ÁN SẢN XUẤT TIÊU BIỂU (PRODUCTION SHOWCASE)</span>
-                        <span style="font-size: 12px; color: #94a3b8;">
+                        <span class="card-title-meta">
                             Nhấp vào bất kỳ dự án nào để mở Deep-Dive HUD &amp; UART Telemetry
                         </span>
                     </div>
                     <div class="profile-projects-grid" id="profile-projects-summary">
-                        <!-- Rendered by js/profile.js -->
+                        <!-- Rendered by js/features/profile.js -->
                     </div>
                 </div>
 
@@ -349,7 +345,7 @@
                 <div class="card">
                     <div class="card-title">
                         <span class="card-title-text">📝 HỒ SƠ ỨNG VIÊN BẢN VĂN BẢN (RECRUITER-READY CV SUMMARY)</span>
-                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 5px 12px;" onclick="copyAutoIntroduction()">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyAutoIntroduction()">
                             📋 Sao chép Markdown
                         </button>
                     </div>
@@ -374,14 +370,14 @@
                         <span>SỔ GHI CHÚ NHANH</span>
                         <span class="qn-count-pill" id="qn-header-count-pill">0 ghi chú</span>
                     </div>
-                    <div style="font-size: 11px; color: #64748b;">Tự động lưu ngoại tuyến • Phím tắt Alt+N</div>
+                    <div class="qn-subtitle">Tự động lưu ngoại tuyến • Phím tắt Alt+N</div>
                 </div>
             </div>
             <div class="qn-header-actions">
                 <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportMarkdown()" title="Xuất file Markdown (.md)">📥</button>
                 <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportJson()" title="Sao lưu file JSON">💾</button>
                 <button type="button" class="qn-btn-icon" onclick="QuickNotes.triggerImportJson()" title="Nhập file sao lưu JSON">📤</button>
-                <a href="notes.html" target="_blank" class="qn-btn-icon" title="Mở trang ghi chú toàn màn hình" style="text-decoration: none;">⛶</a>
+                <a href="notes.html" target="_blank" class="qn-btn-icon" title="Mở trang ghi chú toàn màn hình">⛶</a>
                 <button type="button" class="qn-btn-icon qn-btn-close" onclick="QuickNotes.close()" title="Đóng (ESC)">✕</button>
             </div>
         </div>

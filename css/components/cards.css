@@ -1,94 +1,89 @@
-/* ================================================= */
-/* PROJECT THAI — CARDS & BADGES                     */
-/* ================================================= */
+/* ========================================================================== */
+/* PROJECT THAI — CARDS & BADGES                                              */
+/* ========================================================================== */
+
 .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-5);
     position: relative;
-    transition: border-color 0.25s, box-shadow 0.25s;
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
 }
 
 .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #f8fafc;
-    margin-bottom: 14px;
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: var(--space-3);
     letter-spacing: -0.01em;
 }
 
 .card-title-text {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
+}
+
+.card-title-meta {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+.card-title-meta--accent {
+    color: var(--accent);
+    font-weight: var(--weight-semibold);
 }
 
 /* Badges */
 .badge {
-    font-size: 10.5px;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 2px 8px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-muted);
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    font-weight: 600;
+    font-size: var(--text-2xs);
+    font-family: var(--font-mono);
+    padding: 2px var(--space-2);
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    font-weight: var(--weight-semibold);
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
     letter-spacing: 0.03em;
 }
 
 .badge-live {
-    background: var(--green-dim);
-    color: var(--green);
-    border-color: rgba(0, 255, 157, 0.25);
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: var(--success-border);
 }
 
 .badge-ai {
-    background: var(--cyan-dim);
-    color: var(--cyan);
-    border-color: rgba(0, 240, 255, 0.25);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
 }
 
 .badge-gold {
-    background: var(--amber-dim);
-    color: var(--amber);
-    border-color: rgba(255, 180, 0, 0.25);
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: var(--warning-border);
 }
 
 .badge-danger {
-    background: var(--red-dim);
-    color: var(--red);
-    border-color: rgba(255, 51, 102, 0.25);
-}
-
-/* Light Theme */
-[data-theme="light"] .card {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-}
-
-[data-theme="light"] .card:hover {
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="light"] .card-title {
-    color: #1a202c;
-}
-
-[data-theme="light"] .badge {
-    background: rgba(0, 0, 0, 0.04);
-    border-color: rgba(0, 0, 0, 0.06);
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger-border);
 }

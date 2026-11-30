@@ -1,26 +1,41 @@
-/* ================================================= */
-/* MINIMALIST + HI-TECH PROFILE & PORTFOLIO CSS      */
-/* ================================================= */
+/* ========================================================================== */
+/* PROJECT THAI — PROFILE, CV 3.0 & SKILLS RADAR MATRIX                       */
+/* ========================================================================== */
+
 .profile-container {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    animation: fadeIn 0.25s ease;
+    gap: var(--space-5);
+    animation: fadeIn var(--duration-base) var(--ease-out);
+}
+
+.profile-section-heading {
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+    margin-bottom: var(--space-3);
+    color: var(--text-primary);
 }
 
 .profile-hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
     position: relative;
+    box-shadow: var(--shadow-sm);
 }
 
 .profile-hero-grid {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    gap: 20px;
+    gap: var(--space-5);
     align-items: center;
+}
+
+.profile-hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
 }
 
 @media (max-width: 768px) {
@@ -32,42 +47,42 @@
 
 .avatar-wrap {
     position: relative;
-    width: 76px;
-    height: 76px;
-    border-radius: 12px;
-    background: #04060b;
-    border: 1px solid rgba(0, 240, 255, 0.3);
+    width: 78px;
+    height: 78px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--accent-border);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 34px;
-    box-shadow: 0 0 16px var(--cyan-dim);
+    box-shadow: var(--shadow-xs);
     margin: 0 auto;
 }
 
 .avatar-rank-badge {
     position: absolute;
-    bottom: -5px;
-    right: -5px;
-    background: #020306;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-    font-size: 9.5px;
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace;
+    bottom: -6px;
+    right: -6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-extrabold);
+    padding: 1px 6px;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
 }
 
 .profile-info h2 {
-    font-size: 19px;
-    font-weight: 800;
-    color: #f8fafc;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-extrabold);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     flex-wrap: wrap;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 @media (max-width: 768px) {
@@ -77,290 +92,98 @@
 }
 
 .profile-role {
-    font-size: 12.5px;
-    color: var(--cyan);
-    font-weight: 600;
-    margin-top: 2px;
-    margin-bottom: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--text-sm);
+    color: var(--accent);
+    font-weight: var(--weight-semibold);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-mono);
 }
 
 .profile-bio {
-    font-size: 13px;
-    color: var(--text-muted);
-    max-width: 620px;
-    line-height: 1.5;
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    max-width: 640px;
+    line-height: var(--leading-normal);
 }
 
-.profile-metrics-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-@media (max-width: 640px) {
-    .profile-metrics-bar {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-.metric-box {
-    background: #04060b;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    text-align: center;
-}
-
-.metric-value {
-    font-size: 17px;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--cyan);
-}
-
-.metric-label {
-    font-size: 10.5px;
-    color: var(--text-dim);
-    margin-top: 2px;
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-/* 6 Domain Progress Cards */
-.domain-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.domain-card {
-    background: #04060b;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    transition: all 0.15s ease;
-}
-
-.domain-card:hover {
-    border-color: var(--cyan);
-}
-
-.domain-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-
-.domain-name {
-    font-size: 12px;
-    font-weight: 700;
-    color: #f8fafc;
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.domain-stat {
-    font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--cyan);
-    font-weight: 700;
-}
-
-.domain-bar {
-    height: 4px;
-    background: #020306;
-    border-radius: 2px;
-    overflow: hidden;
-    margin-top: 6px;
-}
-
-.domain-bar-fill {
-    height: 100%;
-    background: var(--cyan);
-    border-radius: 2px;
-    transition: width 0.3s ease;
-}
-
-/* Verified Skills Matrix */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 8px;
-}
-
-.skill-pill {
-    background: #04060b;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 9px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.15s ease;
-}
-
-.skill-pill.unlocked {
-    border-color: rgba(0, 255, 157, 0.3);
-    background: rgba(0, 255, 157, 0.03);
-}
-
-.skill-pill.unlocked .skill-name {
-    color: #f8fafc;
-    font-weight: 600;
-}
-
-.skill-pill.locked {
-    opacity: 0.45;
-}
-
-.skill-pill-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.skill-icon {
-    font-size: 13px;
-}
-
-.skill-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.skill-name {
-    font-size: 11.5px;
-    color: var(--text-dim);
-}
-
-.skill-category {
-    font-size: 9.5px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text-dim);
-}
-
-.skill-badge {
-    font-size: 9px;
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-}
-
-.badge-verified {
-    background: var(--green-dim);
-    color: var(--green);
-    border: 1px solid rgba(0, 255, 157, 0.3);
-}
-
-.badge-locked {
-    background: rgba(255, 255, 255, 0.02);
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-}
-
-/* Auto-generated Intro Box */
-.cv-intro-box {
-    background: #020306;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px;
-}
-
-.cv-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: #cbd5e1;
-    white-space: pre-wrap;
-}
-
-/* ================================================= */
-/* LIVING PORTFOLIO 3.0 // RADAR MATRIX & CV PRINT   */
-/* ================================================= */
-
+/* Connect Chips */
 .connect-chips-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
 }
 
 .connect-chip {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #cbd5e1;
-    font-size: 12.5px;
-    font-weight: 600;
+    gap: var(--space-2);
+    padding: 6px var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 .connect-chip:hover {
-    background: rgba(0, 240, 255, 0.15);
-    border-color: #00f0ff;
-    color: #00f0ff;
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
     transform: translateY(-1px);
 }
 
-/* Core Principles Grid */
+/* Core Engineering Principles */
 .principles-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: var(--space-4);
 }
 
 .principle-card {
-    background: rgba(13, 20, 36, 0.7);
-    border: 1px solid rgba(0, 240, 255, 0.15);
-    border-radius: 12px;
-    padding: 18px;
-    transition: all 0.2s ease;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-xs);
+    transition: all var(--transition-fast);
 }
 
 .principle-card:hover {
-    border-color: rgba(0, 240, 255, 0.35);
+    border-color: var(--accent-border);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-md);
 }
 
 .principle-icon {
-    font-size: 20px;
-    color: #ffd700;
-    margin-bottom: 8px;
+    font-size: var(--text-xl);
+    color: var(--warning);
+    margin-bottom: var(--space-2);
 }
 
 .principle-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f8fafc;
-    margin-bottom: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-mono);
 }
 
 .principle-desc {
-    font-size: 12.5px;
-    color: #94a3b8;
-    line-height: 1.55;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
 }
 
-/* Radar Matrix Layout */
+/* Skills Radar Matrix */
 .radar-wrapper {
     display: grid;
     grid-template-columns: 380px 1fr;
-    gap: 24px;
+    gap: var(--space-6);
     align-items: center;
 }
 
@@ -374,11 +197,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(2, 6, 23, 0.8);
-    border: 1px solid rgba(0, 240, 255, 0.15);
-    border-radius: 14px;
-    padding: 12px;
-    backdrop-filter: blur(10px);
+    background: var(--bg-code);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
 }
 
 .skills-radar-svg {
@@ -391,125 +213,143 @@
 .radar-pillars-grid {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-3);
 }
 
 .radar-pillar-card {
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 14px;
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
 }
 
 .rpc-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
 }
 
 .rpc-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #f8fafc;
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
 }
 
 .rpc-score {
-    font-size: 13px;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', monospace;
-    color: #00ff88;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-extrabold);
+    font-family: var(--font-mono);
+    color: var(--accent);
 }
 
 .rpc-bar {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
+    background: var(--border-default);
+    border-radius: var(--radius-full);
     overflow: hidden;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2);
 }
 
 .rpc-fill {
     height: 100%;
-    background: linear-gradient(90deg, #00f0ff, #00ff88);
-    border-radius: 999px;
+    background: var(--accent);
+    border-radius: var(--radius-full);
 }
 
 .rpc-desc {
-    font-size: 12px;
-    color: #94a3b8;
-    line-height: 1.45;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
 }
 
 /* Profile Projects Summary */
 .profile-projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
-    margin-top: 14px;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
 }
 
 .profile-proj-card {
-    background: rgba(13, 20, 36, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 14px;
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 .profile-proj-card:hover {
-    border-color: #00f0ff;
+    border-color: var(--accent-border);
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-sm);
 }
 
 .pp-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
 }
 
 .pp-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #f8fafc;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
 }
 
 .pp-badge {
-    font-size: 10px;
+    font-size: var(--text-2xs);
     padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(0, 255, 136, 0.15);
-    color: #00ff88;
-    font-weight: 700;
+    border-radius: var(--radius-xs);
+    background: var(--success-soft);
+    color: var(--success);
+    font-weight: var(--weight-bold);
 }
 
 .pp-summary {
-    font-size: 11.5px;
-    color: #94a3b8;
-    line-height: 1.4;
-    margin-bottom: 8px;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    margin-bottom: var(--space-2);
 }
 
 .pp-metric {
-    font-size: 10.5px;
-    font-family: 'JetBrains Mono', monospace;
-    color: #00f0ff;
+    font-size: var(--text-2xs);
+    font-family: var(--font-mono);
+    color: var(--accent);
 }
 
-/* ================================================= */
-/* PRINT MEDIA STYLES (CLEAN RECRUITER CV FORMAT)    */
-/* ================================================= */
+/* Auto-Generated Markdown CV Box */
+.cv-intro-box {
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+}
+
+.cv-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+/* ========================================================================== */
+/* PRINT MEDIA STYLES (CLEAN RECRUITER CV FORMAT)                             */
+/* ========================================================================== */
 @media print {
     body, html {
         background: #ffffff !important;
         color: #0f172a !important;
     }
     header, nav, .floating-toolkit-dock, .recruiter-quick-dock, .search-overlay,
-    .auth-overlay, #view-tree3d, #view-grid, .btn, button, .modal-overlay,
+    .audio-fab, .audio-panel, .quick-notes-drawer, .qn-backdrop, .toast,
+    #view-tree3d, #view-grid, .btn, button, .modal-overlay,
     .galaxy-section-wrapper, .btn-hud-close, .hud-tab-nav {
         display: none !important;
     }
@@ -522,32 +362,20 @@
         display: block !important;
         width: 100% !important;
     }
-    .profile-hero {
+    .profile-hero, .card, .hud-card, .principle-card, .radar-pillar-card, .profile-proj-card {
         background: #ffffff !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid #cbd5e1 !important;
         color: #0f172a !important;
         box-shadow: none !important;
     }
-    .profile-info h2 {
+    .profile-info h2, .card-title-text, .rpc-name, .principle-title, .pp-title, .cv-text {
         color: #0f172a !important;
     }
     .profile-role, .profile-bio {
         color: #334155 !important;
     }
-    .card, .hud-card, .principle-card, .radar-pillar-card, .profile-proj-card {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        box-shadow: none !important;
-    }
-    .card-title-text, .rpc-name, .principle-title, .pp-title {
-        color: #0f172a !important;
-    }
     .cv-intro-box {
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
-    }
-    .cv-text {
-        color: #0f172a !important;
     }
 }

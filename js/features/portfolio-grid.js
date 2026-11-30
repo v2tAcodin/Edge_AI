@@ -51,9 +51,9 @@
 
             if (projects.length === 0) {
                 this.container.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #94a3b8;">
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--text-secondary);">
                         <div style="font-size: 32px; margin-bottom: 12px;">🔍</div>
-                        <div style="font-size: 16px; font-weight: 600; color: #f8fafc;">Không tìm thấy dự án trong danh mục này</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Không tìm thấy dự án trong danh mục này</div>
                         <div style="font-size: 13px; margin-top: 6px;">Vui lòng chọn danh mục khác trên thanh lọc.</div>
                     </div>
                 `;
