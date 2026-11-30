@@ -95,9 +95,9 @@
     width: 100%;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: #090b10;
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-xs);
 }
 
 .galaxy-viewport-container {
@@ -106,6 +106,7 @@
     height: 460px;
     cursor: grab;
     overflow: hidden;
+    background: radial-gradient(ellipse at 50% 44%, var(--bg-surface) 0%, var(--bg-subtle) 100%);
 }
 
 .galaxy-viewport-container:active {
@@ -119,15 +120,151 @@
     outline: none;
 }
 
+/* Projected 3D Floating Node Labels (Calm Minimal Pills) */
+.cm-tree-labels-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: var(--z-hud);
+}
+
+.cm-tree-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: var(--radius-full);
+    background: var(--bg-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-xs);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), opacity var(--transition-base);
+}
+
+.cm-tree-label:hover,
+.cm-tree-label.is-hovered {
+    border-color: var(--accent);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+    z-index: 20 !important;
+}
+
+.cm-tree-label.is-selected {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-md);
+    font-weight: var(--weight-semibold);
+    z-index: 25 !important;
+}
+
+.cm-tree-label.is-selected .cm-tree-label-dot {
+    background: var(--on-accent) !important;
+}
+
+.cm-tree-label.is-root {
+    font-weight: var(--weight-semibold);
+    padding: 4px 11px;
+    font-size: 11.5px;
+    border-color: var(--accent-border);
+}
+
+.cm-tree-label.is-dimmed {
+    opacity: 0.22 !important;
+    pointer-events: none;
+}
+
+.cm-tree-label-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.cm-tree-label-tier {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+}
+
+.cm-tree-label.is-selected .cm-tree-label-tier {
+    color: var(--on-accent);
+    opacity: 0.85;
+}
+
+/* Subtle Architectural Tier Legend (Top-Left of Stage) */
+.cm-tree-legend {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: calc(var(--z-hud) + 5);
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 5px var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--bg-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.cm-tree-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cm-tree-legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+}
+
 @media (min-width: 768px) {
     .galaxy-viewport-container {
         height: 580px;
+    }
+
+    .cm-tree-legend {
+        display: inline-flex;
     }
 }
 
 @media (min-width: 1280px) {
     .galaxy-viewport-container {
         height: 640px;
+    }
+}
+
+@media (max-width: 639px) {
+    .cm-tree-label {
+        font-size: 10px;
+        padding: 2px 7px;
+    }
+
+    .cm-tree-label-tier {
+        display: none;
     }
 }
 

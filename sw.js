@@ -1,7 +1,7 @@
-// Version: 7.2.0 // Project Thai // Calm Minimal Polish & Legacy CSS Cleanup
+// Version: 7.3.0 // Project Thai // Redesigned Calm Minimal 3D Skill Tree
 // ==========================================
 
-const CACHE_NAME = 'project-thai-showcase-v7.2.0';
+const CACHE_NAME = 'project-thai-showcase-v7.3.0';
 
 const PRECACHE_ASSETS = [
     './',
