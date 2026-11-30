@@ -17,6 +17,7 @@
         init() {
             if (typeof document === 'undefined') return;
             this.container = document.getElementById("projects-grid-container");
+            if (this.initialized) return;
             this.initialized = true;
 
             // Listen to global filter changes from PortfolioController
@@ -88,7 +89,7 @@
             ).join('');
 
             return `
-                <div class="project-showcase-card" id="card-${p.id}" onclick="PortfolioGrid.onCardClick('${p.id}')">
+                <article class="project-showcase-card" id="card-${p.id}" tabindex="0" role="button" onclick="PortfolioGrid.onCardClick('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PortfolioGrid.onCardClick('${p.id}')}">
                     <div class="card-header-bar">
                         <div class="card-cat-badge">
                             <span>${categoryMeta.icon}</span>
@@ -117,7 +118,7 @@
                             <span class="arrow-glyph">→</span>
                         </button>
                     </div>
-                </div>
+                </article>
             `;
         }
 

@@ -18,8 +18,58 @@ import "../features/quick-notes.js";
 import "../features/audio.js";
 import { openGlobalSearch, closeGlobalSearch } from "../features/search.js";
 
+// Lazy-load Three.js & OrbitControls asynchronously so initial paint is never blocked
+const THREE_URLS = [
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+    "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
+];
+
+let threeLoadPromise = null;
+
+function loadExternalScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(script);
+    });
+}
+
+function ensureThreeAndInitTree() {
+    if (!window.skillGalaxy3D) return;
+    if (typeof window.THREE !== "undefined") {
+        window.skillGalaxy3D.init();
+        if (typeof window.skillGalaxy3D.onWindowResize === "function") {
+            window.skillGalaxy3D.onWindowResize();
+        }
+        return;
+    }
+
+    if (!threeLoadPromise) {
+        threeLoadPromise = loadExternalScript(THREE_URLS[0])
+            .then(() => loadExternalScript(THREE_URLS[1]))
+            .catch(() => {
+                // Offline or blocked CDN: CyberTree3D will activate 2D fallback gracefully
+            });
+    }
+
+    threeLoadPromise.then(() => {
+        if (window.skillGalaxy3D) {
+            window.skillGalaxy3D.init();
+            if (typeof window.skillGalaxy3D.onWindowResize === "function") {
+                window.skillGalaxy3D.onWindowResize();
+            }
+        }
+    });
+}
+
 export function switchTab(tabId) {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+    });
     document.querySelectorAll("#view-tree3d, #view-galaxy, #view-grid, #view-profile, #view-projects").forEach((v) => {
         if (v) {
             v.style.display = "none";
@@ -37,34 +87,37 @@ export function switchTab(tabId) {
 
     if (tabId === "tree3d" || tabId === "galaxy") {
         const tabEl = document.getElementById("tab-tree3d");
-        if (tabEl) tabEl.classList.add("active");
+        if (tabEl) {
+            tabEl.classList.add("active");
+            tabEl.setAttribute("aria-selected", "true");
+        }
         showView("view-tree3d");
         showView("view-galaxy");
         if (window.PortfolioController) {
             window.PortfolioController.activeView = "tree3d";
         }
-        if (window.skillGalaxy3D) {
-            window.skillGalaxy3D.init();
-            window.skillGalaxy3D.onWindowResize();
-            window.skillGalaxy3D.refreshNodeVisuals();
-        }
+        ensureThreeAndInitTree();
     } else if (tabId === "grid" || tabId === "projects") {
         const tabEl = document.getElementById("tab-grid");
-        if (tabEl) tabEl.classList.add("active");
+        if (tabEl) {
+            tabEl.classList.add("active");
+            tabEl.setAttribute("aria-selected", "true");
+        }
         showView("view-grid");
         showView("view-projects");
         if (window.PortfolioController) {
             window.PortfolioController.activeView = "grid";
         }
         if (window.PortfolioGrid) {
-            if (!window.PortfolioGrid.initialized) {
-                window.PortfolioGrid.init();
-            }
+            window.PortfolioGrid.init();
             window.PortfolioGrid.render();
         }
     } else if (tabId === "profile") {
         const tabEl = document.getElementById("tab-profile");
-        if (tabEl) tabEl.classList.add("active");
+        if (tabEl) {
+            tabEl.classList.add("active");
+            tabEl.setAttribute("aria-selected", "true");
+        }
         showView("view-profile");
         if (window.PortfolioController) {
             window.PortfolioController.activeView = "profile";
@@ -94,6 +147,26 @@ function initScrollProgress() {
         },
         { passive: true }
     );
+}
+
+function initTabKeyboardNav() {
+    const tablist = document.querySelector('.tab-nav[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    tablist.addEventListener("keydown", (e) => {
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            tabs[nextIdx].click();
+        }
+    });
 }
 
 function initKeyboardShortcuts() {
@@ -168,8 +241,9 @@ function handleInitialHashRoute() {
     const hash = window.location.hash.replace("#", "").trim().toLowerCase();
     if (hash === "grid" || hash === "projects" || hash === "profile") {
         switchTab(hash);
-    } else if (window.skillGalaxy3D) {
-        window.skillGalaxy3D.init();
+    } else {
+        const scheduleInit = window.requestIdleCallback || ((cb) => setTimeout(cb, 50));
+        scheduleInit(() => ensureThreeAndInitTree());
     }
 }
 
@@ -177,6 +251,7 @@ function boot() {
     initTheme();
     initPwa();
     initScrollProgress();
+    initTabKeyboardNav();
     initKeyboardShortcuts();
 
     if (window.PortfolioData && window.PortfolioController) {

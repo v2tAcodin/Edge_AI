@@ -35,6 +35,9 @@
                 el = document.createElement('div');
                 el.id = 'project-deepdive-hud';
                 el.className = 'deepdive-hud-overlay';
+                el.setAttribute('role', 'dialog');
+                el.setAttribute('aria-modal', 'true');
+                el.setAttribute('aria-label', 'Project Deep-Dive HUD');
                 if (document.body) {
                     document.body.appendChild(el);
                 }
@@ -105,8 +108,8 @@
                 this.overlay.classList.remove('active');
             }
 
-            // Smoothly reset 3D camera if available
-            const tree = root.CyberTree3D || (typeof window !== 'undefined' ? window.CyberTree3D : null);
+            // Smoothly reset 3D camera if available (instance is window.cyberTree3D)
+            const tree = root.cyberTree3D || (typeof window !== 'undefined' ? window.cyberTree3D : null);
             if (tree && typeof tree.resetCameraFocus === 'function') {
                 tree.resetCameraFocus();
             }

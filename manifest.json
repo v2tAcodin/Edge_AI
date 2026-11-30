@@ -11,10 +11,22 @@
   "categories": ["developer", "productivity", "technology"],
   "icons": [
     {
-      "src": "assets/icons/icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -23,28 +35,28 @@
       "short_name": "Skill Tree",
       "description": "Không gian 3D Cybernetic Skill Tree & Project Constellation",
       "url": "./index.html#tree3d",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Projects Grid",
       "short_name": "Dự Án",
       "description": "6 dự án thực chiến ESP32-S3 & Edge AI",
       "url": "./index.html#grid",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Hồ Sơ Kỹ Sư Thai (CV 3.0)",
       "short_name": "CV 3.0",
       "description": "Skills Radar Matrix và hồ sơ năng lực kỹ sư",
       "url": "./index.html#profile",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Sổ Ghi Chú Nhanh",
       "short_name": "Ghi Chú",
       "description": "Sổ ghi chú ngoại tuyến cá nhân",
       "url": "./notes.html",
-      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "96x96", "type": "image/svg+xml" }]
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

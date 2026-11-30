@@ -95,7 +95,7 @@ const AudioEngine = (() => {
         const unlock = () => {
             init();
             if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
+                audioCtx.resume().catch(() => { });
             }
             window.removeEventListener('pointerdown', unlock, true);
             window.removeEventListener('keydown', unlock, true);
@@ -419,7 +419,7 @@ const AudioEngine = (() => {
         if (audioCtx.state === 'suspended') {
             audioCtx.resume().then(() => {
                 _triggerSFX(type);
-            }).catch(() => {});
+            }).catch(() => { });
             return;
         }
 
@@ -704,6 +704,7 @@ const AudioEngine = (() => {
         }
         if (btn) {
             btn.classList.toggle('active', panelOpen);
+            btn.setAttribute('aria-expanded', String(panelOpen));
         }
         if (panelOpen) {
             playSFX('whoosh');
@@ -803,19 +804,19 @@ const AudioEngine = (() => {
 
         const html = `
         <!-- Audio FAB (Floating Action Button) -->
-        <button class="audio-fab" id="audio-fab-btn" onclick="AudioEngine.togglePanel()" title="Bảng điều khiển Âm thanh (Nhạc Lo-Fi & SFX)">
-            <span class="audio-fab-icon" id="audio-fab-icon">🎶</span>
-            <div class="audio-fab-pulse" id="audio-visualizer"></div>
+        <button type="button" class="audio-fab" id="audio-fab-btn" onclick="AudioEngine.togglePanel()" title="Bảng điều khiển Âm thanh (Nhạc Lo-Fi & SFX)" aria-label="Bảng điều khiển Âm thanh Lo-Fi" aria-expanded="false" aria-controls="audio-control-panel">
+            <span class="audio-fab-icon" id="audio-fab-icon" aria-hidden="true">🎶</span>
+            <div class="audio-fab-pulse" id="audio-visualizer" aria-hidden="true"></div>
         </button>
 
         <!-- Audio Control Panel -->
-        <div class="audio-panel" id="audio-control-panel">
+        <div class="audio-panel" id="audio-control-panel" role="region" aria-label="Bảng điều khiển âm thanh Lo-Fi">
             <div class="audio-panel-header">
                 <div class="audio-panel-title">
-                    <span>🎧</span> AUDIO ENGINE
+                    <span aria-hidden="true">🎧</span> AUDIO ENGINE
                 </div>
                 <div class="audio-status">
-                    <span class="audio-status-dot" id="audio-status-dot"></span>
+                    <span class="audio-status-dot" id="audio-status-dot" aria-hidden="true"></span>
                     <span class="audio-status-text" id="audio-status-text">TẮT</span>
                 </div>
             </div>
@@ -824,29 +825,29 @@ const AudioEngine = (() => {
                 <!-- Music Section -->
                 <div class="audio-section">
                     <div class="audio-section-label">🎶 Nhạc Nền Lo-Fi (Web Audio API)</div>
-                    <button class="audio-btn audio-play-btn" id="audio-music-toggle" onclick="AudioEngine.toggleMusic()">
+                    <button type="button" class="audio-btn audio-play-btn" id="audio-music-toggle" onclick="AudioEngine.toggleMusic()">
                         ▶ Phát Nhạc
                     </button>
                     <div class="audio-slider-group">
-                        <label>🔉 Âm lượng Nhạc</label>
+                        <label for="audio-music-vol">🔉 Âm lượng Nhạc</label>
                         <input type="range" min="0" max="100" value="55" class="audio-slider" id="audio-music-vol"
                             oninput="AudioEngine.setMusicVolume(this.value)">
                     </div>
                     <div class="audio-bpm-control">
-                        <button class="audio-bpm-btn" onclick="AudioEngine.setBPM(${currentBPM} - 5)">−</button>
+                        <button type="button" class="audio-bpm-btn" aria-label="Giảm BPM" onclick="AudioEngine.setBPM(${currentBPM} - 5)">−</button>
                         <span class="audio-bpm-display" id="audio-bpm-display">${currentBPM} BPM</span>
-                        <button class="audio-bpm-btn" onclick="AudioEngine.setBPM(${currentBPM} + 5)">+</button>
+                        <button type="button" class="audio-bpm-btn" aria-label="Tăng BPM" onclick="AudioEngine.setBPM(${currentBPM} + 5)">+</button>
                     </div>
                 </div>
 
                 <!-- SFX Section -->
                 <div class="audio-section">
                     <div class="audio-section-label">🔊 Hiệu Ứng Âm Thanh (SFX)</div>
-                    <button class="audio-btn audio-sfx-btn" id="audio-sfx-toggle" onclick="AudioEngine.toggleSfx()">
+                    <button type="button" class="audio-btn audio-sfx-btn" id="audio-sfx-toggle" onclick="AudioEngine.toggleSfx()">
                         🔊 SFX: BẬT
                     </button>
                     <div class="audio-slider-group">
-                        <label>🔉 Âm lượng SFX</label>
+                        <label for="audio-sfx-vol">🔉 Âm lượng SFX</label>
                         <input type="range" min="0" max="100" value="75" class="audio-slider" id="audio-sfx-vol"
                             oninput="AudioEngine.setSfxVolume(this.value)">
                     </div>

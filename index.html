@@ -12,42 +12,60 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Design System & Modular CSS -->
+    <!-- Critical Above-the-Fold CSS -->
     <link rel="stylesheet" href="css/base/tokens.css">
     <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/layout.css">
     <link rel="stylesheet" href="css/components/buttons.css">
     <link rel="stylesheet" href="css/components/cards.css">
     <link rel="stylesheet" href="css/components/nav.css">
-    <link rel="stylesheet" href="css/components/modal-toast.css">
-    <link rel="stylesheet" href="css/components/forms.css">
-    <link rel="stylesheet" href="css/components/search.css">
-    <link rel="stylesheet" href="css/components/audio.css">
-    <link rel="stylesheet" href="css/components/quick-notes.css">
     <link rel="stylesheet" href="css/pages/skill-tree.css">
-    <link rel="stylesheet" href="css/pages/projects-grid.css">
-    <link rel="stylesheet" href="css/pages/deep-dive-hud.css">
-    <link rel="stylesheet" href="css/pages/profile.css">
-    <link rel="stylesheet" href="css/pages/admin.css">
+
+    <!-- Deferred Non-Critical / Secondary View & Modal CSS -->
+    <link rel="stylesheet" href="css/components/modal-toast.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/components/forms.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/components/search.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/components/audio.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/components/quick-notes.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pages/projects-grid.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pages/deep-dive-hud.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pages/profile.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pages/admin.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/components/modal-toast.css">
+        <link rel="stylesheet" href="css/components/forms.css">
+        <link rel="stylesheet" href="css/components/search.css">
+        <link rel="stylesheet" href="css/components/audio.css">
+        <link rel="stylesheet" href="css/components/quick-notes.css">
+        <link rel="stylesheet" href="css/pages/projects-grid.css">
+        <link rel="stylesheet" href="css/pages/deep-dive-hud.css">
+        <link rel="stylesheet" href="css/pages/profile.css">
+        <link rel="stylesheet" href="css/pages/admin.css">
+    </noscript>
 </head>
 
 <body>
+    <!-- Skip Link for Keyboard Navigation -->
+    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
     <!-- Scroll Progress Bar -->
-    <div class="scroll-progress" id="scroll-progress-bar" style="width: 0%;"></div>
+    <div class="scroll-progress" id="scroll-progress-bar" aria-hidden="true" style="width: 0%;"></div>
 
     <!-- Global Search Overlay (Ctrl+K) -->
-    <div class="search-overlay" id="search-overlay">
+    <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục">
         <div class="search-modal">
             <div class="search-header">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <label for="search-input" class="sr-only">Tìm kiếm dự án, kỹ năng, ghi chú</label>
                 <input type="text" id="search-input" class="search-input" placeholder="Tìm kiếm dự án, kỹ năng, ghi chú... (Ctrl+K)" autocomplete="off">
                 <kbd class="search-kbd">ESC</kbd>
             </div>
-            <div class="search-results" id="search-results">
+            <div class="search-results" id="search-results" role="listbox" aria-label="Kết quả tìm kiếm">
                 <div class="search-empty" id="search-empty">
-                    <div class="search-empty-icon">⌨️</div>
+                    <div class="search-empty-icon" aria-hidden="true">⌨️</div>
                     <div>Gõ để tìm kiếm dự án, năng lực hoặc mở ghi chú...</div>
                     <div class="search-shortcuts-hint">
                         <span><kbd>1</kbd>-<kbd>3</kbd> Chuyển tab</span>
@@ -65,11 +83,11 @@
         <header>
             <div class="header-left">
                 <div class="brand-hud">
-                    <div class="hud-logo" title="Project Thai • Living Engineering Portfolio">⚡</div>
+                    <div class="hud-logo" title="Project Thai • Living Engineering Portfolio" aria-hidden="true">⚡</div>
                     <div class="brand-title-wrap">
                         <div class="brand-name">
-                            <span>PROJECT THAI</span>
-                            <span class="pulse-dot"></span>
+                            <h1 class="brand-name-heading">PROJECT THAI</h1>
+                            <span class="pulse-dot" aria-hidden="true"></span>
                             <span class="badge badge-gold" id="header-xp-badge">ARCHITECT // THAI</span>
                             <span class="badge badge-ai" id="header-level-badge">ESP32-S3 CORE</span>
                         </div>
@@ -79,41 +97,42 @@
             </div>
 
             <div class="header-actions">
-                <button class="btn btn-secondary" id="btn-install-pwa" style="display: none;" onclick="installPwaApp()">
+                <button type="button" class="btn btn-secondary" id="btn-install-pwa" style="display: none;" onclick="installPwaApp()">
                     💻 Cài App
                 </button>
-                <button class="btn btn-secondary" onclick="openGlobalSearch()" title="Tìm kiếm toàn cục (Ctrl+K)">
+                <button type="button" class="btn btn-secondary" onclick="openGlobalSearch()" title="Tìm kiếm toàn cục (Ctrl+K)" aria-label="Tìm kiếm toàn cục">
                     🔍 Tìm <kbd class="header-kbd">Ctrl+K</kbd>
                 </button>
-                <button class="btn btn-secondary btn-quick-notes" onclick="QuickNotes.open()" title="Sổ Ghi Chú Nhanh (Alt+N)">
+                <button type="button" class="btn btn-secondary btn-quick-notes" onclick="QuickNotes.open()" title="Sổ Ghi Chú Nhanh (Alt+N)">
                     📝 Ghi Chú <span class="notes-header-counter" id="notes-header-counter" style="display: none;">0</span>
                 </button>
-                <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
                     🌙
                 </button>
             </div>
         </header>
 
         <!-- Minimalist Hi-Tech Navigation Dock (Living Portfolio) -->
-        <nav class="tab-nav">
-            <button class="tab-btn active" id="tab-tree3d" onclick="switchTab('tree3d')">
+        <nav class="tab-nav" role="tablist" aria-label="Điều hướng chính">
+            <button type="button" class="tab-btn active" id="tab-tree3d" role="tab" aria-selected="true" aria-controls="view-tree3d" onclick="switchTab('tree3d')">
                 <span>🌌 3D Skill Tree</span>
                 <span class="tab-badge tab-badge--accent">Universe</span>
             </button>
-            <button class="tab-btn" id="tab-grid" onclick="switchTab('grid')">
+            <button type="button" class="tab-btn" id="tab-grid" role="tab" aria-selected="false" aria-controls="view-grid" onclick="switchTab('grid')">
                 <span>🏆 Projects Grid</span>
                 <span class="tab-badge tab-badge-gold" id="tab-grid-count">6 Dự Án</span>
             </button>
-            <button class="tab-btn" id="tab-profile" onclick="switchTab('profile')">
+            <button type="button" class="tab-btn" id="tab-profile" role="tab" aria-selected="false" aria-controls="view-profile" onclick="switchTab('profile')">
                 <span>👤 Kỹ Sư Thai</span>
                 <span class="tab-badge tab-badge--success">CV 3.0</span>
             </button>
         </nav>
 
+        <main id="main-content">
         <!-- ============================================== -->
         <!-- VIEW 1: 3D SKILL TREE (CYBERNETIC CONSTELLATION)-->
         <!-- ============================================== -->
-        <div id="view-tree3d" class="view-tree3d-container" style="display: block;">
+        <div id="view-tree3d" class="view-tree3d-container" role="tabpanel" aria-labelledby="tab-tree3d" style="display: block;">
             <div id="view-galaxy" style="display: block;">
                 <div class="galaxy-section-wrapper">
                     <!-- Top HUD Controls -->
@@ -186,7 +205,7 @@
         <!-- ============================================== -->
         <!-- VIEW 2: CAPSTONE PROJECTS GRID (LIVING PORTFOLIO) -->
         <!-- ============================================== -->
-        <div id="view-grid" class="view-grid-container" style="display: none;">
+        <div id="view-grid" class="view-grid-container" role="tabpanel" aria-labelledby="tab-grid" style="display: none;">
             <div id="view-projects">
                 <div class="projects-container">
                     <!-- Hero Banner -->
@@ -262,7 +281,7 @@
         <!-- ============================================== -->
         <!-- VIEW 3: HỒ SƠ NĂNG LỰC & CV 3.0 (KỸ SƯ THAI)      -->
         <!-- ============================================== -->
-        <div id="view-profile" style="display: none;">
+        <div id="view-profile" role="tabpanel" aria-labelledby="tab-profile" style="display: none;">
             <div class="profile-container">
                 <!-- Hero Profile Card -->
                 <div class="profile-hero">
@@ -355,16 +374,17 @@
                 </div>
             </div>
         </div>
+        </main>
     </div>
 
     <!-- ============================================== -->
     <!-- QUICK NOTES DRAWER & BACKDROP (SCRATCHPAD)     -->
     <!-- ============================================== -->
-    <div class="qn-backdrop" id="qn-backdrop" onclick="QuickNotes.close()"></div>
-    <div class="quick-notes-drawer" id="quick-notes-drawer">
+    <div class="qn-backdrop" id="qn-backdrop" aria-hidden="true" onclick="QuickNotes.close()"></div>
+    <aside class="quick-notes-drawer" id="quick-notes-drawer" role="dialog" aria-modal="true" aria-label="Sổ Ghi Chú Nhanh">
         <div class="qn-header">
             <div class="qn-title-wrap">
-                <div class="qn-icon">📝</div>
+                <div class="qn-icon" aria-hidden="true">📝</div>
                 <div>
                     <div class="qn-title-text">
                         <span>SỔ GHI CHÚ NHANH</span>
@@ -374,21 +394,23 @@
                 </div>
             </div>
             <div class="qn-header-actions">
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportMarkdown()" title="Xuất file Markdown (.md)">📥</button>
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportJson()" title="Sao lưu file JSON">💾</button>
-                <button type="button" class="qn-btn-icon" onclick="QuickNotes.triggerImportJson()" title="Nhập file sao lưu JSON">📤</button>
-                <a href="notes.html" target="_blank" class="qn-btn-icon" title="Mở trang ghi chú toàn màn hình">⛶</a>
-                <button type="button" class="qn-btn-icon qn-btn-close" onclick="QuickNotes.close()" title="Đóng (ESC)">✕</button>
+                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportMarkdown()" title="Xuất file Markdown (.md)" aria-label="Xuất file Markdown">📥</button>
+                <button type="button" class="qn-btn-icon" onclick="QuickNotes.exportJson()" title="Sao lưu file JSON" aria-label="Sao lưu file JSON">💾</button>
+                <button type="button" class="qn-btn-icon" onclick="QuickNotes.triggerImportJson()" title="Nhập file sao lưu JSON" aria-label="Nhập file sao lưu JSON">📤</button>
+                <a href="notes.html" target="_blank" rel="noopener noreferrer" class="qn-btn-icon" title="Mở trang ghi chú toàn màn hình" aria-label="Mở trang ghi chú toàn màn hình">⛶</a>
+                <button type="button" class="qn-btn-icon qn-btn-close" onclick="QuickNotes.close()" title="Đóng (ESC)" aria-label="Đóng sổ ghi chú">✕</button>
             </div>
         </div>
 
         <!-- Hidden input for file import -->
-        <input type="file" id="qn-file-import" style="display: none;" accept=".json" onchange="QuickNotes.handleFileImport(event)">
+        <input type="file" id="qn-file-import" class="sr-only" aria-label="Chọn file sao lưu JSON" accept=".json" onchange="QuickNotes.handleFileImport(event)">
 
         <!-- Compose Box -->
         <div class="qn-compose-section">
             <div class="qn-compose-box">
+                <label for="qn-compose-title" class="sr-only">Tiêu đề ghi chú</label>
                 <input type="text" class="qn-input-title" id="qn-compose-title" placeholder="Tiêu đề ghi chú (VD: Lệnh nạp ESP32, Checklist đồ án...)" autocomplete="off">
+                <label for="qn-compose-content" class="sr-only">Nội dung ghi chú</label>
                 <textarea class="qn-textarea" id="qn-compose-content" placeholder="Nhập nội dung cần ghi nhớ vào đây... (Ctrl+Enter để lưu)" onkeydown="if(event.ctrlKey && event.key === 'Enter') QuickNotes.addNote()"></textarea>
                 
                 <div class="qn-compose-footer">
@@ -414,9 +436,10 @@
         <!-- Search & Filter Bar -->
         <div class="qn-filter-section">
             <div class="qn-search-wrapper">
-                <span class="qn-search-icon">🔍</span>
+                <span class="qn-search-icon" aria-hidden="true">🔍</span>
+                <label for="qn-search-input" class="sr-only">Tìm kiếm trong các ghi chú</label>
                 <input type="text" class="qn-search-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
-                <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()">✕</button>
+                <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">✕</button>
             </div>
             <div class="qn-filter-tabs">
                 <button type="button" class="qn-filter-pill active" data-filter="all" onclick="QuickNotes.setFilter('all')">Tất cả</button>
@@ -438,82 +461,78 @@
             <span id="qn-bottom-status">0 ghi chú</span>
             <div class="qn-bottom-links">
                 <button type="button" class="qn-bottom-link" onclick="QuickNotes.clearAll()">Xóa tất cả</button>
-                <span>•</span>
-                <a href="notes.html" target="_blank" class="qn-bottom-link">Mở toàn màn hình ↗</a>
+                <span aria-hidden="true">•</span>
+                <a href="notes.html" target="_blank" rel="noopener noreferrer" class="qn-bottom-link">Mở toàn màn hình ↗</a>
             </div>
         </div>
-    </div>
+    </aside>
 
     <!-- ============================================== -->
     <!-- RECRUITER QUICK DOCK (FLOATING BOTTOM DOCK)    -->
     <!-- ============================================== -->
-    <div class="floating-toolkit-dock recruiter-quick-dock" id="recruiter-quick-dock">
+    <div class="floating-toolkit-dock recruiter-quick-dock" id="recruiter-quick-dock" role="toolbar" aria-label="Thanh công cụ nhanh">
         <!-- Lo-Fi Audio Toggle -->
-        <button type="button" class="dock-item" id="btn-audio-header" onclick="if(typeof AudioEngine !== 'undefined') AudioEngine.toggleMusic()" title="Bật/Tắt Nhạc Nền Lo-Fi (Web Audio API)">
-            <span class="dock-icon" id="header-audio-icon">🎵</span>
+        <button type="button" class="dock-item" id="btn-audio-header" onclick="if(typeof AudioEngine !== 'undefined') AudioEngine.toggleMusic()" title="Bật/Tắt Nhạc Nền Lo-Fi (Web Audio API)" aria-label="Bật hoặc tắt nhạc nền Lo-Fi">
+            <span class="dock-icon" id="header-audio-icon" aria-hidden="true">🎵</span>
             <span class="dock-label" id="header-audio-label">Lo-Fi</span>
         </button>
 
-        <div class="dock-divider"></div>
+        <div class="dock-divider" aria-hidden="true"></div>
 
         <!-- Quick Notes Drawer Button -->
-        <button type="button" class="dock-item" id="dock-btn-quick-notes" onclick="QuickNotes.open()" title="Mở Sổ Ghi Chú Nhanh (Alt+N)">
-            <span class="dock-icon">📝</span>
+        <button type="button" class="dock-item" id="dock-btn-quick-notes" onclick="QuickNotes.open()" title="Mở Sổ Ghi Chú Nhanh (Alt+N)" aria-label="Mở Sổ Ghi Chú Nhanh">
+            <span class="dock-icon" aria-hidden="true">📝</span>
             <span class="dock-label">Ghi Chú</span>
             <span class="dock-note-badge" id="dock-notes-count-badge" style="display: none;">0</span>
         </button>
 
-        <div class="dock-divider"></div>
+        <div class="dock-divider" aria-hidden="true"></div>
 
         <!-- Theme Toggle -->
-        <button type="button" class="dock-item btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
-            <span class="dock-icon">🌙</span>
+        <button type="button" class="dock-item btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
+            <span class="dock-icon" aria-hidden="true">🌙</span>
             <span class="dock-label">Theme</span>
         </button>
 
-        <div class="dock-divider"></div>
+        <div class="dock-divider" aria-hidden="true"></div>
 
         <!-- Quick CV / Profile View -->
-        <button type="button" class="dock-item" onclick="switchTab('profile')" title="Xem Hồ Sơ &amp; Năng Lực Kỹ Sư Thai (CV 3.0)">
-            <span class="dock-icon">👤</span>
+        <button type="button" class="dock-item" onclick="switchTab('profile')" title="Xem Hồ Sơ &amp; Năng Lực Kỹ Sư Thai (CV 3.0)" aria-label="Xem Hồ Sơ CV">
+            <span class="dock-icon" aria-hidden="true">👤</span>
             <span class="dock-label">Hồ Sơ CV</span>
         </button>
 
         <!-- Print / Save PDF -->
-        <button type="button" class="dock-item" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ Sư">
-            <span class="dock-icon">📄</span>
+        <button type="button" class="dock-item" onclick="window.print()" title="In hoặc lưu file PDF CV Kỹ Sư" aria-label="In hoặc lưu file PDF CV">
+            <span class="dock-icon" aria-hidden="true">📄</span>
             <span class="dock-label">Tải PDF</span>
         </button>
 
-        <div class="dock-divider"></div>
+        <div class="dock-divider" aria-hidden="true"></div>
 
         <!-- Quick Contact Button -->
-        <a href="mailto:v2t.embedded@gmail.com?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI%20-%20Project%20Thai" class="dock-item btn-dock-contact" title="Gửi Email trực tiếp tới Kỹ sư Thai">
-            <span class="dock-icon">✉️</span>
+        <a href="mailto:v2t.embedded@gmail.com?subject=Trao%20đổi%20cơ%20hội%20kỹ%20sư%20Edge%20AI%20-%20Project%20Thai" class="dock-item btn-dock-contact" title="Gửi Email trực tiếp tới Kỹ sư Thai" aria-label="Gửi Email liên hệ">
+            <span class="dock-icon" aria-hidden="true">✉️</span>
             <span class="dock-label">Liên Hệ</span>
         </a>
 
         <!-- GitHub Profile -->
-        <a href="https://github.com/v2tAcodin" target="_blank" rel="noopener noreferrer" class="dock-item" title="Xem GitHub cá nhân của Thai">
-            <span class="dock-icon">🐙</span>
+        <a href="https://github.com/v2tAcodin" target="_blank" rel="noopener noreferrer" class="dock-item" title="Xem GitHub cá nhân của Thai" aria-label="Xem GitHub cá nhân của Thai">
+            <span class="dock-icon" aria-hidden="true">🐙</span>
             <span class="dock-label">GitHub</span> ↗
         </a>
 
         <!-- Admin Project Editor Trigger (Ctrl+Shift+E) -->
-        <button type="button" class="dock-item dock-btn-admin" id="dock-btn-admin" onclick="PortfolioAdmin.open()" title="Admin Project Editor (Ctrl+Shift+E)">
-            <span class="dock-icon">⚙️</span>
+        <button type="button" class="dock-item dock-btn-admin" id="dock-btn-admin" onclick="PortfolioAdmin.open()" title="Admin Project Editor (Ctrl+Shift+E)" aria-label="Mở Admin Project Editor">
+            <span class="dock-icon" aria-hidden="true">⚙️</span>
             <span class="dock-label">Admin</span>
         </button>
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast-msg"></div>
+    <div class="toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Three.js 3D WebGL Engine & OrbitControls via High-Availability CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-    <!-- Living Portfolio ES Module Entry Point -->
+    <!-- Living Portfolio ES Module Entry Point (Three.js lazy-loaded on demand) -->
     <script type="module" src="js/pages/main.js"></script>
 </body>
 

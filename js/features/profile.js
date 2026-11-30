@@ -71,7 +71,7 @@
         const projSummaryEl = document.getElementById("profile-projects-summary");
         if (projSummaryEl && Array.isArray(data.projects)) {
             projSummaryEl.innerHTML = data.projects.map(p => `
-                <div class="profile-proj-card" onclick="if(window.PortfolioController) PortfolioController.selectProject('${p.id}')">
+                <div class="profile-proj-card" tabindex="0" role="button" onclick="if(window.PortfolioController) PortfolioController.selectProject('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(window.PortfolioController) PortfolioController.selectProject('${p.id}')}">
                     <div class="pp-header">
                         <span class="pp-title">${p.title}</span>
                         <span class="pp-badge">${p.status}</span>

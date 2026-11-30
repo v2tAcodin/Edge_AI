@@ -399,18 +399,18 @@
             if (trimmed.startsWith("- [ ]") || trimmed.startsWith("[ ]")) {
                 const text = line.replace(/^-\s*\[ \]/, "").replace(/^\[ \]/, "");
                 html += `
-                    <div class="qn-todo-row" onclick="QuickNotes.toggleTodoLine('${noteId}', ${idx})">
-                        <input type="checkbox" class="qn-todo-check" onclick="event.stopPropagation(); QuickNotes.toggleTodoLine('${noteId}', ${idx})">
+                    <label class="qn-todo-row">
+                        <input type="checkbox" class="qn-todo-check" onchange="QuickNotes.toggleTodoLine('${noteId}', ${idx})">
                         <span>${escapeHtml(text)}</span>
-                    </div>
+                    </label>
                 `;
             } else if (trimmed.startsWith("- [x]") || trimmed.startsWith("[x]")) {
                 const text = line.replace(/^-\s*\[x\]/i, "").replace(/^\[x\]/i, "");
                 html += `
-                    <div class="qn-todo-row qn-todo-done" onclick="QuickNotes.toggleTodoLine('${noteId}', ${idx})">
-                        <input type="checkbox" class="qn-todo-check" checked onclick="event.stopPropagation(); QuickNotes.toggleTodoLine('${noteId}', ${idx})">
+                    <label class="qn-todo-row qn-todo-done">
+                        <input type="checkbox" class="qn-todo-check" checked onchange="QuickNotes.toggleTodoLine('${noteId}', ${idx})">
                         <span>${escapeHtml(text)}</span>
-                    </div>
+                    </label>
                 `;
             } else if (trimmed.startsWith("idf.py") || trimmed.startsWith("git ") || trimmed.startsWith("npm ") || trimmed.startsWith("#include") || trimmed.startsWith("sudo ")) {
                 html += `<div class="qn-card-code">${escapeHtml(line)}</div>`;

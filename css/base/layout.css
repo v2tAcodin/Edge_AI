@@ -7,7 +7,6 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    min-width: 0;
 }
 
 /* Shared Top Header (index.html & notes.html) */
@@ -21,12 +20,10 @@ header {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-subtle);
-    padding: var(--space-3);
+    padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-lg);
     position: relative;
     box-shadow: var(--shadow-sm);
-    max-width: 100%;
-    overflow: hidden;
 }
 
 header::before {
@@ -88,16 +85,25 @@ header::before {
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-2);
+    margin: 0;
+}
+
+.brand-name-heading {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+    line-height: 1.2;
 }
 
 .brand-telemetry {
     font-size: var(--text-2xs);
     font-family: var(--font-mono);
     color: var(--text-muted);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    line-height: 1.35;
-    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pulse-dot {

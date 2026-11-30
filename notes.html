@@ -6,10 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sổ Ghi Chú // Project Thai - Edge AI &amp; Personal Mastery</title>
 
+    <meta name="description" content="Sổ ghi chú nhanh ngoại tuyến cá nhân dành cho kỹ sư hệ thống nhúng ESP32-S3 và Edge AI.">
     <meta name="theme-color" content="#090d16">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
     <!-- Design System & Modular CSS -->
@@ -26,11 +28,12 @@
 </head>
 
 <body class="notes-standalone-body">
+    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
     <div class="notes-app-container">
         <!-- Top Nav -->
         <header class="notes-nav-header">
             <div class="notes-brand">
-                <div class="notes-brand-logo">📝</div>
+                <div class="notes-brand-logo" aria-hidden="true">📝</div>
                 <div class="notes-brand-text">
                     <h1>SỔ GHI CHÚ NHANH // SCRATCHPAD</h1>
                     <div class="notes-brand-sub">TỰ ĐỘNG LƯU TRỮ OFFLINE • DÀNH CHO KỸ SƯ EDGE AI</div>
@@ -46,7 +49,7 @@
                 <button type="button" class="btn btn-secondary" onclick="QuickNotes.triggerImportJson()" title="Nhập file JSON">
                     📤 Nhập File
                 </button>
-                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+                <button type="button" class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
                     🌙
                 </button>
                 <a href="index.html" class="btn-hud-return" title="Quay lại giao diện chính Project Thai">
@@ -56,7 +59,7 @@
         </header>
 
         <!-- Shared Navigation Bar (consistent with index.html) -->
-        <nav class="tab-nav">
+        <nav class="tab-nav" aria-label="Điều hướng chính">
             <a href="index.html#tree3d" class="tab-btn">
                 <span>🌌 3D Skill Tree</span>
                 <span class="tab-badge tab-badge--accent">Universe</span>
@@ -69,18 +72,18 @@
                 <span>👤 Kỹ Sư Thai</span>
                 <span class="tab-badge tab-badge--success">CV 3.0</span>
             </a>
-            <a href="notes.html" class="tab-btn active">
+            <a href="notes.html" class="tab-btn active" aria-current="page">
                 <span>📝 Sổ Ghi Chú</span>
                 <span class="tab-badge">Offline</span>
             </a>
         </nav>
 
         <!-- Hidden input for JSON import -->
-        <input type="file" id="qn-file-import" hidden accept=".json" onchange="QuickNotes.handleFileImport(event)">
+        <input type="file" id="qn-file-import" class="sr-only" aria-label="Nhập file sao lưu JSON" accept=".json" onchange="QuickNotes.handleFileImport(event)">
 
         <div class="standalone-grid">
             <!-- Sidebar -->
-            <aside class="sidebar-panel">
+            <aside class="sidebar-panel" aria-label="Danh mục ghi chú">
                 <div class="sidebar-title">Danh Mục Ghi Chú</div>
                 <div class="sidebar-menu-list">
                     <button type="button" class="sidebar-menu-item active" onclick="setStandaloneFilter('all', this)">
@@ -120,12 +123,14 @@
             </aside>
 
             <!-- Main Content Area -->
-            <main class="standalone-notes-view">
+            <main id="main-content" class="standalone-notes-view">
                 <div class="quick-notes-drawer">
                     <!-- Compose Box -->
                     <div class="qn-compose-section">
                         <div class="qn-compose-box">
+                            <label for="qn-compose-title" class="sr-only">Tiêu đề ghi chú</label>
                             <input type="text" class="qn-input-title" id="qn-compose-title" placeholder="Tiêu đề ghi chú (VD: Lệnh nạp ESP32, Checklist bảo vệ đồ án...)" autocomplete="off">
+                            <label for="qn-compose-content" class="sr-only">Nội dung ghi chú</label>
                             <textarea class="qn-textarea" id="qn-compose-content" placeholder="Nhập nội dung cần ghi nhớ vào đây... (Hỗ trợ checklist - [ ], link web, mã code C, phím tắt... Bấm Ctrl+Enter để lưu)" onkeydown="if(event.ctrlKey && event.key === 'Enter') QuickNotes.addNote()"></textarea>
 
                             <div class="qn-compose-footer">
@@ -151,9 +156,10 @@
                     <!-- Search & Filter Bar -->
                     <div class="qn-filter-section">
                         <div class="qn-search-wrapper">
-                            <span class="qn-search-icon">🔍</span>
+                            <span class="qn-search-icon" aria-hidden="true">🔍</span>
+                            <label for="qn-search-input" class="sr-only">Tìm kiếm trong các ghi chú</label>
                             <input type="text" class="qn-search-input" id="qn-search-input" placeholder="Tìm kiếm nhanh trong các ghi chú..." oninput="QuickNotes.handleSearch(this.value)">
-                            <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()">✕</button>
+                            <button type="button" class="qn-search-clear" id="qn-search-clear" style="display: none;" onclick="QuickNotes.clearSearch()" aria-label="Xóa từ khóa tìm kiếm">✕</button>
                         </div>
                     </div>
 
@@ -167,7 +173,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast-msg">
+    <div class="toast" id="toast-msg" role="status" aria-live="polite" aria-atomic="true">
         <span>✓ Đã lưu thành công!</span>
     </div>
 

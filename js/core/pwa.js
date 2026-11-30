@@ -19,7 +19,7 @@ export function initPwa() {
                 .register("./sw.js")
                 .then((reg) => {
                     console.log("[PWA] Service Worker registered with scope:", reg.scope);
-                    if (reg.update) reg.update();
+                    if (reg.update) reg.update().catch(() => {});
                 })
                 .catch((err) => {
                     console.warn("[PWA] Service Worker registration failed:", err);
